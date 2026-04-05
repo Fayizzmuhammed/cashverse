@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>CASHVERSE — AI Pattern Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#020810;--panel:rgba(10,21,35,0.85);--panel2:rgba(8,18,30,0.9);
+  --border:rgba(0,212,255,0.12);--border2:rgba(0,212,255,0.06);
+  --accent:#00d4ff;--accent2:#00ff88;--red:#ff3b5c;--green:#00ff88;
+  --violet:#b44fff;--gold:#ffd700;--text:#c8e8ff;--text2:#4a7a99;
+  --glass-border:rgba(0,212,255,0.15);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;min-height:100vh;overflow-x:hidden;}
+
+.bg-layer{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse 80% 50% at 20% 10%,rgba(0,212,255,0.06) 0%,transparent 60%),
+             radial-gradient(ellipse 60% 40% at 80% 80%,rgba(0,255,136,0.04) 0%,transparent 60%);
+  animation:bgshift 12s ease-in-out infinite alternate;}
+@keyframes bgshift{from{opacity:0.6;}to{opacity:1;}}
+
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(0,212,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.025) 1px,transparent 1px);
+  background-size:50px 50px;}
+
+.scan-line{position:fixed;top:0;left:0;right:0;height:1px;z-index:999;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(0,212,255,0.2),transparent);
+  animation:scan 8s linear infinite;}
+@keyframes scan{from{transform:translateY(-10px);}to{transform:translateY(100vh);}}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.2;}}
+@keyframes shimmer{from{background-position:0%;}to{background-position:200%;}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+@keyframes pulse{0%,100%{box-shadow:0 0 20px rgba(0,212,255,0.2);}50%{box-shadow:0 0 40px rgba(0,212,255,0.5);}}
+@keyframes gradient-flow{0%{background-position:0%;}100%{background-position:200%;}}
+@keyframes floatUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes statIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes rowIn{from{opacity:0;transform:translateX(-10px);}to{opacity:1;transform:translateX(0);}}
+@keyframes tapPulse{0%{transform:scale(1);}50%{transform:scale(0.92);}100%{transform:scale(1);}}
+
+/* ══ LOGIN ══ */
+#loginScreen{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at center,rgba(0,20,40,0.96) 0%,rgba(2,8,16,0.99) 100%);}
+.login-wrap{width:100%;max-width:420px;padding:20px;animation:fadeInUp 0.7s cubic-bezier(0.16,1,0.3,1);}
+.login-card{background:rgba(8,18,32,0.95);border:1px solid rgba(0,212,255,0.2);border-radius:16px;overflow:hidden;
+  backdrop-filter:blur(20px);box-shadow:0 40px 80px rgba(0,0,0,0.6),inset 0 1px 0 rgba(0,212,255,0.1);position:relative;}
+.login-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),var(--accent),transparent);
+  background-size:200%;animation:shimmer 3s linear infinite;}
+.login-header{padding:36px 32px 24px;text-align:center;
+  background:linear-gradient(180deg,rgba(0,212,255,0.05) 0%,transparent 100%);
+  border-bottom:1px solid rgba(0,212,255,0.08);}
+.login-logo-icon{width:64px;height:64px;background:linear-gradient(135deg,rgba(0,212,255,0.15),rgba(0,255,136,0.1));
+  border:1px solid rgba(0,212,255,0.3);border-radius:16px;display:flex;align-items:center;justify-content:center;
+  margin:0 auto 16px;font-family:'Orbitron',monospace;font-size:22px;font-weight:900;color:var(--accent);
+  box-shadow:0 0 30px rgba(0,212,255,0.2);animation:pulse 2s ease-in-out infinite;
+  cursor:default;user-select:none;transition:transform 0.1s;}
+.login-logo-icon.tapped{animation:tapPulse 0.15s ease;}
+.login-logo{font-family:'Orbitron',monospace;font-size:28px;font-weight:900;letter-spacing:6px;color:var(--accent);
+  text-shadow:0 0 30px rgba(0,212,255,0.6);}
+.login-sub{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--text2);letter-spacing:3px;margin-top:6px;}
+.tap-hint{font-family:'Share Tech Mono',monospace;font-size:9px;color:rgba(255,59,92,0.6);
+  letter-spacing:2px;margin-top:10px;min-height:16px;animation:blink 1s ease-in-out infinite;}
+.login-body{padding:28px 32px;}
+.login-field{margin-bottom:18px;}
+.login-field label{display:block;font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--text2);letter-spacing:2px;margin-bottom:8px;}
+.login-field input{width:100%;background:rgba(0,212,255,0.04);border:1px solid rgba(0,212,255,0.15);
+  border-radius:8px;padding:13px 16px;color:var(--text);font-family:'Share Tech Mono',monospace;font-size:14px;
+  outline:none;transition:all 0.3s;letter-spacing:2px;}
+.login-field input:focus{border-color:rgba(0,212,255,0.5);background:rgba(0,212,255,0.07);box-shadow:0 0 20px rgba(0,212,255,0.1);}
+.login-btn{width:100%;padding:14px;background:linear-gradient(135deg,rgba(0,100,180,0.9),rgba(0,180,220,0.9));
+  border:1px solid rgba(0,212,255,0.3);border-radius:8px;color:white;font-family:'Orbitron',monospace;
+  font-size:11px;font-weight:700;letter-spacing:4px;cursor:pointer;transition:all 0.3s;
+  box-shadow:0 0 20px rgba(0,180,220,0.2);}
+.login-btn:hover,.login-btn:active{box-shadow:0 0 40px rgba(0,212,255,0.5);transform:translateY(-1px);}
+.login-error{background:rgba(255,59,92,0.08);border:1px solid rgba(255,59,92,0.25);border-radius:6px;
+  padding:10px 14px;font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--red);
+  text-align:center;margin-top:12px;display:none;letter-spacing:1px;}
+.login-footer{padding:16px 32px;border-top:1px solid rgba(0,212,255,0.06);text-align:center;
+  font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--text2);letter-spacing:2px;}
+
+/* ══ MAIN APP ══ */
+#mainApp{display:none;position:relative;z-index:1;}
+
+.top-nav{position:sticky;top:0;z-index:500;background:rgba(2,8,16,0.92);
+  border-bottom:1px solid var(--border);backdrop-filter:blur(20px);
+  padding:12px 20px;display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{font-family:'Orbitron',monospace;font-size:18px;font-weight:900;letter-spacing:4px;color:var(--accent);
+  text-shadow:0 0 20px rgba(0,212,255,0.5);cursor:default;user-select:none;}
+.nav-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.nav-time{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text2);letter-spacing:2px;}
+.tg-btn{display:flex;align-items:center;gap:7px;padding:8px 14px;
+  background:linear-gradient(135deg,rgba(0,119,178,0.2),rgba(0,160,220,0.15));
+  border:1px solid rgba(0,136,204,0.35);border-radius:6px;color:#4cb8e8;
+  font-family:'Orbitron',monospace;font-size:9px;font-weight:700;letter-spacing:2px;
+  text-decoration:none;transition:all 0.3s;}
+.tg-btn:hover{box-shadow:0 0 20px rgba(0,136,204,0.3);transform:translateY(-1px);}
+.tg-icon{width:15px;height:15px;fill:#4cb8e8;}
+.logout-btn{padding:7px 12px;background:rgba(255,59,92,0.08);border:1px solid rgba(255,59,92,0.2);
+  border-radius:6px;color:var(--red);font-family:'Share Tech Mono',monospace;font-size:10px;
+  cursor:pointer;letter-spacing:1px;transition:all 0.2s;}
+.logout-btn:hover{background:rgba(255,59,92,0.18);}
+
+.container{max-width:1280px;margin:0 auto;padding:20px 16px;}
+
+/* ══ HEADER ══ */
+.app-header{text-align:center;padding:28px 20px 16px;}
+.header-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;
+  background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);border-radius:20px;
+  font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--accent);letter-spacing:2px;margin-bottom:14px;}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--accent2);
+  box-shadow:0 0 8px var(--accent2);animation:blink 1.5s ease-in-out infinite;}
+.main-title{font-family:'Orbitron',monospace;font-size:clamp(30px,6vw,58px);font-weight:900;letter-spacing:8px;
+  background:linear-gradient(135deg,#00d4ff,#00ff88,#00d4ff);background-size:200%;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:gradient-flow 4s linear infinite;}
+.main-sub{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--text2);letter-spacing:4px;margin-top:6px;}
+.hdivider{display:flex;align-items:center;gap:16px;margin-top:20px;}
+.hdiv-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);}
+.hdiv-diamond{width:8px;height:8px;background:var(--accent);transform:rotate(45deg);box-shadow:0 0 20px rgba(0,212,255,0.5);}
+
+/* ══ DESC ══ */
+.desc-banner{background:linear-gradient(135deg,rgba(0,212,255,0.05),rgba(0,255,136,0.03));
+  border:1px solid rgba(0,212,255,0.15);border-radius:12px;padding:22px 24px;margin:18px 0;
+  backdrop-filter:blur(10px);position:relative;overflow:hidden;}
+.desc-banner::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent);}
+.desc-title{font-family:'Orbitron',monospace;font-size:11px;font-weight:700;color:var(--accent);letter-spacing:3px;margin-bottom:10px;}
+.desc-text{font-size:14px;color:var(--text);line-height:1.7;}
+.desc-text strong{color:var(--accent2);}
+.desc-text em{color:var(--gold);font-style:normal;}
+.desc-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;}
+.desc-tag{font-family:'Share Tech Mono',monospace;font-size:9px;padding:3px 9px;border-radius:3px;
+  border:1px solid rgba(0,212,255,0.2);color:var(--accent);background:rgba(0,212,255,0.05);letter-spacing:1px;}
+
+/* ══ SPONSORED ══ */
+.sponsored-bar{background:rgba(8,18,30,0.8);border:1px solid var(--border);border-radius:10px;
+  padding:12px 18px;margin:14px 0;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  justify-content:center;backdrop-filter:blur(10px);}
+.sp-label{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--text2);letter-spacing:3px;flex-shrink:0;}
+.sp-divider{width:1px;height:22px;background:var(--border);flex-shrink:0;}
+.sp-logos{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;}
+.sp-logo{display:flex;align-items:center;gap:7px;padding:6px 12px;border-radius:6px;
+  border:1px solid var(--border);background:rgba(0,212,255,0.03);transition:all 0.3s;}
+.sp-logo:hover{border-color:rgba(0,212,255,0.3);transform:translateY(-2px);}
+.sp-icon{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;}
+.sp-anti{background:linear-gradient(135deg,#001a2e,#003055);border:1px solid var(--accent);color:var(--accent);font-family:'Orbitron',monospace;}
+.sp-gpt{background:linear-gradient(135deg,#0a5a3f,#10a37f);}
+.sp-gem{background:linear-gradient(135deg,#1a5fb4,#4a8fd4);}
+.sp-name{font-family:'Orbitron',monospace;font-size:9px;font-weight:700;letter-spacing:2px;color:var(--text);}
+
+/* ══ STATS ══ */
+.stats-section{margin:20px 0;}
+.stats-label{font-family:'Orbitron',monospace;font-size:10px;letter-spacing:3px;color:var(--text2);
+  margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+.stats-label::after{content:'';flex:1;height:1px;background:var(--border2);}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+@media(max-width:600px){.stats-grid{grid-template-columns:repeat(2,1fr);}}
+.stat-card{background:linear-gradient(135deg,rgba(10,21,35,0.9),rgba(5,14,25,0.95));
+  border:1px solid var(--glass-border);border-radius:12px;padding:16px;text-align:center;
+  backdrop-filter:blur(20px);position:relative;overflow:hidden;transition:all 0.3s;
+  animation:statIn 0.6s cubic-bezier(0.16,1,0.3,1) both;}
+.stat-card:nth-child(1){animation-delay:0.1s;}.stat-card:nth-child(2){animation-delay:0.2s;}
+.stat-card:nth-child(3){animation-delay:0.3s;}.stat-card:nth-child(4){animation-delay:0.4s;}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+.sc-blue::before{background:linear-gradient(90deg,transparent,var(--accent),transparent);}
+.sc-green::before{background:linear-gradient(90deg,transparent,var(--green),transparent);}
+.sc-gold::before{background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.sc-violet::before{background:linear-gradient(90deg,transparent,var(--violet),transparent);}
+.stat-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,0.4);}
+.stat-icon{font-size:20px;margin-bottom:8px;}
+.stat-val{font-family:'Orbitron',monospace;font-size:20px;font-weight:900;margin-bottom:4px;}
+.sv-blue{color:var(--accent);text-shadow:0 0 20px rgba(0,212,255,0.4);}
+.sv-green{color:var(--green);text-shadow:0 0 20px rgba(0,255,136,0.4);}
+.sv-gold{color:var(--gold);}
+.sv-violet{color:var(--violet);}
+.stat-lbl{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--text2);letter-spacing:2px;}
+
+/* ══ LIVE FEED ══ */
+.live-section{margin:16px 0;}
+.live-header{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);animation:blink 1s ease-in-out infinite;}
+.live-title{font-family:'Orbitron',monospace;font-size:10px;letter-spacing:3px;color:var(--red);}
+.live-feed{background:rgba(8,18,30,0.8);border:1px solid var(--border);border-radius:10px;
+  overflow:hidden;backdrop-filter:blur(10px);height:50px;position:relative;}
+.feed-track{display:flex;white-space:nowrap;position:absolute;top:0;left:0;height:100%;align-items:center;
+  animation:feedscroll 30s linear infinite;}
+@keyframes feedscroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.feed-item{display:inline-flex;align-items:center;gap:10px;padding:0 24px;border-right:1px solid var(--border2);height:50px;flex-shrink:0;}
+.feed-av{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:'Orbitron',monospace;font-size:8px;font-weight:700;flex-shrink:0;color:white;}
+.feed-name{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text);}
+.feed-won{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--text2);}
+.feed-amt{font-family:'Orbitron',monospace;font-size:12px;font-weight:700;color:var(--green);}
+
+/* ══ STATUS ══ */
+.status-bar{display:flex;justify-content:space-between;align-items:center;
+  background:rgba(8,18,30,0.8);border:1px solid var(--border);border-radius:8px;
+  padding:9px 18px;margin:14px 0;font-family:'Share Tech Mono',monospace;font-size:11px;
+  flex-wrap:wrap;gap:8px;backdrop-filter:blur(10px);}
+.status-item{display:flex;align-items:center;gap:7px;}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--accent2);
+  box-shadow:0 0 8px var(--accent2);animation:blink 1.5s ease-in-out infinite;}
+
+/* ══ GLASS PANELS ══ */
+.gpanel{background:linear-gradient(135deg,rgba(10,21,35,0.88),rgba(5,12,22,0.92));
+  border:1px solid var(--glass-border);border-radius:14px;overflow:hidden;position:relative;
+  backdrop-filter:blur(20px);box-shadow:0 8px 32px rgba(0,0,0,0.3),inset 0 1px 0 rgba(255,255,255,0.02);
+  transition:box-shadow 0.3s;}
+.gpanel::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);}
+.gpanel:hover{box-shadow:0 12px 40px rgba(0,0,0,0.4),0 0 0 1px rgba(0,212,255,0.06);}
+.ph{padding:13px 18px;border-bottom:1px solid var(--border2);display:flex;align-items:center;gap:10px;
+  background:linear-gradient(180deg,rgba(0,212,255,0.04) 0%,transparent 100%);}
+.ph-icon{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;
+  background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.14);font-size:13px;}
+.ph-title{font-family:'Orbitron',monospace;font-size:10px;font-weight:700;letter-spacing:3px;color:var(--accent);}
+.pb{padding:18px;}
+
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;}
+@media(max-width:768px){.mgrid{grid-template-columns:1fr;}}
+.fw{grid-column:1/-1;}
+
+/* ══ INPUT ══ */
+.round-row{display:grid;grid-template-columns:1fr 1fr 1fr 28px;gap:8px;align-items:center;
+  animation:rowIn 0.3s ease both;}
+@media(max-width:480px){
+  .round-row{grid-template-columns:1fr 1fr 28px;}
+  .round-row .sz-cell{display:none;}
+}
+.ifield{background:rgba(0,212,255,0.03);border:1px solid rgba(0,212,255,0.1);border-radius:6px;
+  padding:9px 10px;display:flex;flex-direction:column;gap:3px;transition:all 0.2s;}
+.ifield:focus-within{border-color:rgba(0,212,255,0.4);background:rgba(0,212,255,0.06);}
+.ilbl{font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--text2);letter-spacing:1px;}
+.ifield select,.ifield input{background:transparent;border:none;outline:none;color:var(--text);
+  font-family:'Share Tech Mono',monospace;font-size:13px;width:100%;}
+.ifield select option{background:#0a1520;}
+.rm-btn{width:28px;height:100%;min-height:46px;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,59,92,0.08);border:1px solid rgba(255,59,92,0.15);border-radius:6px;
+  color:var(--red);cursor:pointer;font-size:14px;transition:all 0.2s;flex-shrink:0;}
+.rm-btn:hover,.rm-btn:active{background:rgba(255,59,92,0.2);}
+.add-row-btn{width:100%;padding:10px;margin-top:10px;background:rgba(0,212,255,0.04);
+  border:1px dashed rgba(0,212,255,0.2);border-radius:8px;color:var(--accent);
+  font-family:'Share Tech Mono',monospace;font-size:11px;cursor:pointer;transition:all 0.3s;letter-spacing:2px;}
+.add-row-btn:hover,.add-row-btn:active{background:rgba(0,212,255,0.1);}
+.btn-group{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;}
+.btn{font-family:'Orbitron',monospace;font-size:10px;font-weight:700;letter-spacing:3px;
+  padding:12px 20px;border:none;border-radius:8px;cursor:pointer;transition:all 0.3s;}
+.btn-p{background:linear-gradient(135deg,rgba(0,100,180,0.9),rgba(0,180,220,0.9));color:white;
+  border:1px solid rgba(0,212,255,0.3);box-shadow:0 4px 20px rgba(0,180,220,0.2);}
+.btn-p:hover,.btn-p:active{box-shadow:0 4px 30px rgba(0,212,255,0.5);transform:translateY(-1px);}
+.btn-d{background:rgba(255,59,92,0.1);color:var(--red);border:1px solid rgba(255,59,92,0.25);}
+.btn-d:hover,.btn-d:active{background:rgba(255,59,92,0.2);}
+.disclaimer{background:rgba(255,59,92,0.04);border:1px solid rgba(255,59,92,0.12);border-radius:6px;
+  padding:9px 14px;font-family:'Share Tech Mono',monospace;font-size:9px;
+  color:rgba(255,59,92,0.6);text-align:center;margin-top:12px;letter-spacing:1px;}
+
+/* ══ ANALYSIS ══ */
+.ablock{display:none;}.ablock.visible{display:block;animation:fadeIn 0.5s ease;}
+.pred-card{background:linear-gradient(135deg,rgba(0,212,255,0.06),rgba(0,255,136,0.03));
+  border:1px solid rgba(0,212,255,0.2);border-radius:12px;padding:20px;margin-bottom:14px;
+  backdrop-filter:blur(10px);}
+.pred-main{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.pred-item{text-align:center;}
+.pred-lbl{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--text2);letter-spacing:2px;margin-bottom:7px;}
+.pred-val{font-family:'Orbitron',monospace;font-size:20px;font-weight:900;letter-spacing:2px;}
+.pred-pct{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--text2);margin-top:3px;}
+.prob-row{display:flex;align-items:center;gap:9px;margin-bottom:7px;}
+.prob-lbl{font-family:'Share Tech Mono',monospace;font-size:10px;width:74px;flex-shrink:0;}
+.prob-bg{flex:1;height:5px;background:rgba(255,255,255,0.04);border-radius:3px;overflow:hidden;}
+.prob-fill{height:100%;border-radius:3px;transition:width 0.9s cubic-bezier(0.4,0,0.2,1);}
+.pf-r{background:linear-gradient(90deg,rgba(255,59,92,0.4),var(--red));}
+.pf-g{background:linear-gradient(90deg,rgba(0,255,136,0.4),var(--green));}
+.pf-v{background:linear-gradient(90deg,rgba(180,79,255,0.4),var(--violet));}
+.pf-b{background:linear-gradient(90deg,rgba(255,215,0,0.4),var(--gold));}
+.pf-s{background:linear-gradient(90deg,rgba(0,212,255,0.4),var(--accent));}
+.prob-pct{font-family:'Share Tech Mono',monospace;font-size:10px;width:32px;text-align:right;flex-shrink:0;}
+.conf-sec{display:flex;align-items:center;gap:12px;padding:11px 14px;
+  background:rgba(0,212,255,0.03);border:1px solid var(--border2);border-radius:8px;margin-bottom:11px;}
+.conf-lbl{font-family:'Orbitron',monospace;font-size:8px;letter-spacing:2px;color:var(--text2);flex-shrink:0;}
+.conf-dots{display:flex;gap:4px;flex:1;}
+.conf-dot{width:100%;height:5px;border-radius:3px;background:var(--border);transition:all 0.4s;}
+.cd-lo{background:var(--red);box-shadow:0 0 8px var(--red);}
+.cd-md{background:var(--gold);box-shadow:0 0 8px var(--gold);}
+.cd-hi{background:var(--green);box-shadow:0 0 8px var(--green);}
+.conf-txt{font-family:'Orbitron',monospace;font-size:11px;font-weight:700;flex-shrink:0;min-width:80px;text-align:right;}
+.esig{display:flex;align-items:center;gap:11px;padding:13px 16px;border-radius:8px;margin-bottom:11px;
+  font-family:'Orbitron',monospace;font-size:11px;font-weight:700;letter-spacing:2px;}
+.s-enter{background:rgba(0,255,136,0.07);border:1px solid rgba(0,255,136,0.3);color:var(--green);}
+.s-wait{background:rgba(255,215,0,0.07);border:1px solid rgba(255,215,0,0.25);color:var(--gold);}
+.s-skip{background:rgba(255,59,92,0.07);border:1px solid rgba(255,59,92,0.3);color:var(--red);}
+.sig-ico{font-size:17px;}
+.flags-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-bottom:12px;}
+.flag{padding:7px 11px;border-radius:6px;display:flex;align-items:center;gap:7px;
+  font-family:'Share Tech Mono',monospace;font-size:10px;}
+.flag-ok{background:rgba(0,255,136,0.04);border:1px solid rgba(0,255,136,0.12);color:var(--green);}
+.flag-warn{background:rgba(255,59,92,0.04);border:1px solid rgba(255,59,92,0.12);color:var(--red);}
+.plog{background:rgba(0,0,0,0.3);border:1px solid var(--border2);border-radius:8px;padding:13px;
+  font-family:'Share Tech Mono',monospace;font-size:11px;line-height:1.9;max-height:190px;overflow-y:auto;}
+.plog::-webkit-scrollbar{width:3px;}
+.plog::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+.log-row{display:flex;gap:7px;align-items:flex-start;}
+.la{color:var(--accent);flex-shrink:0;}
+.lw{color:var(--red);}.lo{color:var(--green);}.ln{color:var(--gold);}.li{color:var(--text);}
+.risk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;}
+.risk-item{background:rgba(0,212,255,0.03);border:1px solid var(--border2);border-radius:8px;padding:13px;text-align:center;}
+.risk-val{font-family:'Orbitron',monospace;font-size:15px;font-weight:700;}
+.risk-lbl{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--text2);margin-top:4px;letter-spacing:1px;}
+.htbl{width:100%;border-collapse:collapse;font-family:'Share Tech Mono',monospace;font-size:11px;}
+.htbl th{padding:8px 13px;text-align:left;color:var(--text2);font-size:9px;letter-spacing:2px;
+  border-bottom:1px solid var(--border2);font-family:'Orbitron',monospace;}
+.htbl td{padding:8px 13px;border-bottom:1px solid rgba(0,212,255,0.03);}
+.htbl tr:hover td{background:rgba(0,212,255,0.02);}
+.nb{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-weight:700;font-size:12px;}
+.nb-r{background:rgba(255,59,92,0.12);color:var(--red);border:1px solid rgba(255,59,92,0.25);}
+.nb-g{background:rgba(0,255,136,0.08);color:var(--green);border:1px solid rgba(0,255,136,0.18);}
+.nb-v{background:rgba(180,79,255,0.08);color:var(--violet);border:1px solid rgba(180,79,255,0.18);}
+.tag{display:inline-block;padding:2px 7px;border-radius:3px;font-size:9px;letter-spacing:1px;font-weight:700;}
+.t-big{background:rgba(255,215,0,0.08);color:var(--gold);border:1px solid rgba(255,215,0,0.15);}
+.t-sml{background:rgba(0,212,255,0.08);color:var(--accent);border:1px solid rgba(0,212,255,0.15);}
+.t-red{background:rgba(255,59,92,0.08);color:var(--red);border:1px solid rgba(255,59,92,0.15);}
+.t-grn{background:rgba(0,255,136,0.08);color:var(--green);border:1px solid rgba(0,255,136,0.15);}
+.t-vlt{background:rgba(180,79,255,0.08);color:var(--violet);border:1px solid rgba(180,79,255,0.15);}
+.sdiv{display:flex;align-items:center;gap:9px;margin:12px 0;
+  font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--text2);letter-spacing:3px;}
+.sdiv::before,.sdiv::after{content:'';flex:1;height:1px;background:var(--border2);}
+
+/* ══ ADMIN PANEL ══ */
+#adminOverlay{position:fixed;inset:0;z-index:9999;display:none;
+  align-items:center;justify-content:center;
+  background:rgba(2,8,16,0.96);backdrop-filter:blur(20px);}
+#adminOverlay.open{display:flex;}
+.admin-modal{width:100%;max-width:500px;padding:16px;animation:fadeInUp 0.4s cubic-bezier(0.16,1,0.3,1);}
+.admin-card{background:rgba(8,18,32,0.98);border:1px solid rgba(255,59,92,0.3);border-radius:16px;
+  overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,0.8),0 0 60px rgba(255,59,92,0.05);position:relative;}
+.admin-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--red),#ff8800,var(--red),transparent);
+  background-size:200%;animation:shimmer 2s linear infinite;}
+.admin-hdr{padding:24px 24px 18px;background:linear-gradient(180deg,rgba(255,59,92,0.06) 0%,transparent 100%);
+  border-bottom:1px solid rgba(255,59,92,0.1);display:flex;align-items:center;justify-content:space-between;}
+.admin-hdr-left{display:flex;align-items:center;gap:12px;}
+.admin-ico{width:38px;height:38px;border-radius:10px;background:rgba(255,59,92,0.12);
+  border:1px solid rgba(255,59,92,0.25);display:flex;align-items:center;justify-content:center;font-size:17px;}
+.admin-ttl{font-family:'Orbitron',monospace;font-size:13px;font-weight:900;letter-spacing:3px;color:var(--red);}
+.admin-sub{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--text2);letter-spacing:2px;margin-top:2px;}
+.admin-close{width:30px;height:30px;border-radius:7px;background:rgba(255,59,92,0.08);
+  border:1px solid rgba(255,59,92,0.2);color:var(--red);cursor:pointer;font-size:15px;
+  display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
+.admin-close:hover,.admin-close:active{background:rgba(255,59,92,0.2);}
+.admin-body{padding:22px 24px;}
+.admin-auth{}.admin-main{display:none;}
+.af{margin-bottom:14px;}
+.af label{display:block;font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--text2);letter-spacing:2px;margin-bottom:6px;}
+.af input,.af select{width:100%;background:rgba(255,59,92,0.04);border:1px solid rgba(255,59,92,0.15);
+  border-radius:8px;padding:11px 14px;color:var(--text);font-family:'Share Tech Mono',monospace;
+  font-size:13px;outline:none;transition:all 0.3s;letter-spacing:2px;}
+.af select option{background:#0a1520;}
+.af input:focus,.af select:focus{border-color:rgba(255,59,92,0.4);background:rgba(255,59,92,0.07);}
+.abtn{width:100%;padding:12px;background:linear-gradient(135deg,rgba(180,0,40,0.8),rgba(255,59,92,0.8));
+  border:1px solid rgba(255,59,92,0.3);border-radius:8px;color:white;
+  font-family:'Orbitron',monospace;font-size:10px;font-weight:700;letter-spacing:3px;cursor:pointer;transition:all 0.3s;}
+.abtn:hover,.abtn:active{box-shadow:0 0 30px rgba(255,59,92,0.4);}
+.amsg{border-radius:6px;padding:8px 13px;font-family:'Share Tech Mono',monospace;
+  font-size:10px;text-align:center;margin-top:9px;display:none;letter-spacing:1px;}
+.amsg.err{background:rgba(255,59,92,0.08);border:1px solid rgba(255,59,92,0.2);color:var(--red);}
+.amsg.ok{background:rgba(0,255,136,0.08);border:1px solid rgba(0,255,136,0.2);color:var(--green);}
+.atabs{display:flex;gap:7px;margin-bottom:18px;}
+.atab{flex:1;padding:8px;text-align:center;font-family:'Orbitron',monospace;font-size:9px;
+  font-weight:700;letter-spacing:2px;background:rgba(255,59,92,0.05);
+  border:1px solid rgba(255,59,92,0.12);border-radius:6px;cursor:pointer;color:var(--text2);transition:all 0.2s;}
+.atab.active{background:rgba(255,59,92,0.12);border-color:rgba(255,59,92,0.3);color:var(--red);}
+.atab-c{display:none;}.atab-c.active{display:block;}
+.user-list{display:flex;flex-direction:column;gap:7px;max-height:200px;overflow-y:auto;margin-bottom:12px;}
+.user-list::-webkit-scrollbar{width:3px;}
+.user-list::-webkit-scrollbar-thumb{background:rgba(255,59,92,0.2);border-radius:2px;}
+.urow{display:flex;align-items:center;gap:9px;padding:9px 12px;
+  background:rgba(255,59,92,0.04);border:1px solid rgba(255,59,92,0.1);border-radius:8px;}
+.urow-id{font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--accent);flex:1;}
+.urow-pass{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text2);flex:1;}
+.udel{width:24px;height:24px;border-radius:4px;background:rgba(255,59,92,0.08);
+  border:1px solid rgba(255,59,92,0.15);color:var(--red);cursor:pointer;font-size:11px;
+  display:flex;align-items:center;justify-content:center;transition:all 0.2s;flex-shrink:0;}
+.udel:hover,.udel:active{background:rgba(255,59,92,0.2);}
+.asdiv{display:flex;align-items:center;gap:8px;margin:12px 0 10px;
+  font-family:'Share Tech Mono',monospace;font-size:8px;color:rgba(255,59,92,0.4);letter-spacing:3px;}
+.asdiv::before,.asdiv::after{content:'';flex:1;height:1px;background:rgba(255,59,92,0.1);}
+.ahint{font-family:'Share Tech Mono',monospace;font-size:9px;color:rgba(0,212,255,0.35);
+  text-align:center;letter-spacing:2px;margin-top:10px;line-height:1.6;}
+
+/* ══ PROFIT COUNTER ══ */
+.profit-counter-wrap{
+  margin:16px 0;
+  background:linear-gradient(135deg,rgba(0,255,136,0.07),rgba(0,212,255,0.04));
+  border:1px solid rgba(0,255,136,0.2);border-radius:14px;
+  padding:20px 24px;text-align:center;position:relative;overflow:hidden;
+  backdrop-filter:blur(10px);
+}
+.profit-counter-wrap::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--green),var(--accent),var(--green),transparent);
+  background-size:200%;animation:shimmer 2s linear infinite;
+}
+.profit-counter-wrap::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 0%,rgba(0,255,136,0.06),transparent 70%);
+  pointer-events:none;
+}
+.pc-label{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--text2);letter-spacing:3px;margin-bottom:10px;}
+.pc-value{font-family:'Orbitron',monospace;font-size:clamp(32px,7vw,52px);font-weight:900;
+  color:var(--green);text-shadow:0 0 30px rgba(0,255,136,0.5),0 0 60px rgba(0,255,136,0.2);
+  letter-spacing:4px;line-height:1.1;}
+.pc-sub{font-family:'Share Tech Mono',monospace;font-size:9px;color:rgba(0,255,136,0.5);
+  letter-spacing:3px;margin-top:8px;animation:blink 2s ease-in-out infinite;}
+
+/* ══ REVIEWS ══ */
+.reviews-section{margin:20px 0;}
+.reviews-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
+.rev-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);
+  box-shadow:0 0 10px var(--gold);animation:blink 1.5s ease-in-out infinite;flex-shrink:0;}
+.rev-title{font-family:'Orbitron',monospace;font-size:11px;letter-spacing:3px;color:var(--gold);font-weight:700;}
+.rev-badge{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--text2);
+  letter-spacing:2px;background:rgba(255,215,0,0.08);border:1px solid rgba(255,215,0,0.2);
+  border-radius:20px;padding:3px 10px;}
+.reviews-viewport{overflow:hidden;position:relative;width:100%;}
+.reviews-viewport::before,.reviews-viewport::after{
+  content:'';position:absolute;top:0;bottom:0;width:60px;z-index:10;pointer-events:none;}
+.reviews-viewport::before{left:0;background:linear-gradient(90deg,var(--bg),transparent);}
+.reviews-viewport::after{right:0;background:linear-gradient(-90deg,var(--bg),transparent);}
+.reviews-track{display:flex;gap:14px;width:max-content;animation:reviewscroll 55s linear infinite;}
+.reviews-track:hover{animation-play-state:paused;}
+@keyframes reviewscroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.rev-card{flex-shrink:0;width:260px;
+  background:linear-gradient(135deg,rgba(10,21,35,0.9),rgba(5,14,25,0.95));
+  border:1px solid rgba(255,215,0,0.12);border-radius:12px;padding:16px 18px;
+  position:relative;overflow:hidden;transition:all 0.3s;}
+.rev-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,rgba(255,215,0,0.4),transparent);}
+.rev-card:hover{border-color:rgba(255,215,0,0.3);transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,0.4);}
+.rev-top{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.rev-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:'Orbitron',monospace;font-size:12px;font-weight:700;color:white;flex-shrink:0;}
+.rev-name{font-family:'Orbitron',monospace;font-size:11px;font-weight:700;color:var(--text);letter-spacing:1px;}
+.rev-location{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--text2);letter-spacing:1px;margin-top:2px;}
+.rev-stars{color:var(--gold);font-size:12px;letter-spacing:1px;margin-bottom:8px;}
+.rev-text{font-family:'Rajdhani',sans-serif;font-size:13px;color:var(--text);line-height:1.6;}
+.rev-profit{display:inline-flex;align-items:center;gap:6px;margin-top:10px;
+  padding:4px 10px;background:rgba(0,255,136,0.08);border:1px solid rgba(0,255,136,0.2);
+  border-radius:20px;font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--green);}
+
+/* ══ TG FLOAT ══ */
+.tg-float{position:fixed;bottom:22px;right:22px;z-index:800;}
+.tg-float-btn{display:flex;align-items:center;gap:9px;padding:11px 18px;
+  background:linear-gradient(135deg,rgba(0,119,178,0.92),rgba(0,160,220,0.88));
+  border:1px solid rgba(0,160,220,0.5);border-radius:50px;color:white;
+  font-family:'Orbitron',monospace;font-size:10px;font-weight:700;letter-spacing:2px;
+  text-decoration:none;box-shadow:0 8px 30px rgba(0,119,178,0.4);transition:all 0.3s;
+  animation:floatUp 0.6s ease 1s both;}
+.tg-float-btn:hover,.tg-float-btn:active{transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,160,220,0.6);}
+.tg-fi{width:22px;height:22px;flex-shrink:0;}
+.tg-pulse{width:9px;height:9px;border-radius:50%;background:var(--accent2);
+  box-shadow:0 0 8px var(--accent2);animation:blink 1.2s ease-in-out infinite;flex-shrink:0;}
+
+footer{text-align:center;padding:28px 20px;font-family:'Share Tech Mono',monospace;font-size:10px;
+  color:var(--text2);border-top:1px solid var(--border2);margin-top:28px;letter-spacing:2px;}
+</style>
+</head>
+<body>
+<div class="bg-layer"></div>
+<div class="grid-bg"></div>
+<div class="scan-line"></div>
+
+<!-- ══ LOGIN ══ -->
+<div id="loginScreen">
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="login-logo-icon" id="cvLogo">CV</div>
+        <div class="login-logo">CASHVERSE</div>
+        <div class="login-sub">AI PATTERN INTELLIGENCE SYSTEM</div>
+        <div class="tap-hint" id="tapHint">&nbsp;</div>
+      </div>
+      <div class="login-body">
+        <div class="login-field">
+          <label>USER ID</label>
+          <input type="text" id="loginId" placeholder="Enter your ID" autocomplete="off"/>
+        </div>
+        <div class="login-field">
+          <label>PASSWORD</label>
+          <input type="password" id="loginPass" placeholder="••••••••" autocomplete="off"
+            onkeydown="if(event.key==='Enter')doLogin()"/>
+        </div>
+        <button class="login-btn" onclick="doLogin()">ACCESS SYSTEM</button>
+        <div class="login-error" id="loginError">⚠ INVALID CREDENTIALS — ACCESS DENIED</div>
+      </div>
+      <div class="login-footer">SECURED ACCESS — AUTHORIZED USERS ONLY</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MAIN APP ══ -->
+<div id="mainApp">
+  <div class="top-nav">
+    <div class="nav-logo" id="navLogo">CASHVERSE</div>
+    <div class="nav-right">
+      <div class="nav-time" id="navTime">--:--:--</div>
+      <a href="https://t.me/ManagerHiraBot" target="_blank" class="tg-btn">
+        <svg class="tg-icon" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.869 4.326-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.94z"/></svg>
+        SUPPORT
+      </a>
+      <button class="logout-btn" onclick="doLogout()">⏻ LOGOUT</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="app-header">
+      <div class="header-badge"><div class="badge-dot"></div>AI PATTERN ENGINE ACTIVE</div>
+      <div class="main-title">CASHVERSE</div>
+      <div class="main-sub">INTELLIGENT PATTERN ANALYSIS SYSTEM v3.0</div>
+      <div class="hdivider"><div class="hdiv-line"></div><div class="hdiv-diamond"></div><div class="hdiv-line"></div></div>
+    </div>
+
+    <div class="desc-banner">
+      <div class="desc-title">⚡ ABOUT CASHVERSE</div>
+      <div class="desc-text">
+        <strong>CashVerse</strong> is an advanced <em>AI-powered pattern intelligence system</em> engineered to analyze colour prediction game data in real time. It detects <strong>streak structures, manipulation cycles, number-color correlations</strong> and behavioral patterns — delivering sharp insights like a professional trading analyst.<br><br>
+        The engine processes your game history to identify <strong>active trends, overextension zones, reset signals</strong> (0/5 triggers), and <strong>manipulation flags</strong> such as zero-floods, violet baits, alternation traps and high-number clusters.
+      </div>
+      <div class="desc-tags">
+        <span class="desc-tag">AI PATTERN ENGINE</span><span class="desc-tag">MANIPULATION DETECTION</span>
+        <span class="desc-tag">REAL-TIME ANALYSIS</span><span class="desc-tag">RISK MANAGEMENT</span>
+        <span class="desc-tag">STREAK INTELLIGENCE</span><span class="desc-tag">NUMBER-COLOR LOGIC</span>
+      </div>
+    </div>
+
+    <div class="sponsored-bar">
+      <div class="sp-label">POWERED BY</div><div class="sp-divider"></div>
+      <div class="sp-logos">
+        <div class="sp-logo"><div class="sp-icon sp-anti">AG</div><div class="sp-name">ANTIGRAVITY</div></div>
+        <div class="sp-logo">
+          <div class="sp-icon sp-gpt">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M22.28 9.82a5.98 5.98 0 00-.52-4.91 6.05 6.05 0 00-6.51-2.9A6.07 6.07 0 004.98 4.18a5.98 5.98 0 00-4 2.9 6.05 6.05 0 00.74 7.1 5.98 5.98 0 00.51 4.91 6.05 6.05 0 006.51 2.9A5.98 5.98 0 0013.26 24a6.06 6.06 0 005.77-4.21 5.99 5.99 0 004-2.9 6.06 6.06 0 00-.75-7.07z"/></svg>
+          </div>
+          <div class="sp-name">CHATGPT</div>
+        </div>
+        <div class="sp-logo">
+          <div class="sp-icon sp-gem">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <div class="sp-name">GEMINI</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-section">
+      <div class="stats-label">LIVE PLATFORM STATS</div>
+      <div class="stats-grid">
+        <div class="stat-card sc-blue"><div class="stat-icon">👥</div><div class="stat-val sv-blue" id="statUsers">12,344+</div><div class="stat-lbl">TOTAL USERS</div></div>
+        <div class="stat-card sc-green"><div class="stat-icon">💰</div><div class="stat-val sv-green" id="statProfit">₹9,800+</div><div class="stat-lbl">TOTAL PROFITS</div></div>
+        <div class="stat-card sc-gold"><div class="stat-icon">🎯</div><div class="stat-val sv-gold" id="statAcc">73%</div><div class="stat-lbl">PATTERN ACCURACY</div></div>
+        <div class="stat-card sc-violet"><div class="stat-icon">⚡</div><div class="stat-val sv-violet" id="statRounds">50+</div><div class="stat-lbl">ROUNDS ANALYSED</div></div>
+      </div>
+    </div>
+
+    <!-- LIVE WINS TICKER -->
+    <div class="live-section">
+      <div class="live-header"><div class="live-dot"></div><div class="live-title">LIVE WINS</div></div>
+      <div class="live-feed"><div class="feed-track" id="feedTrack"></div></div>
+    </div>
+
+    <!-- LIVE PROFIT COUNTER -->
+    <div class="profit-counter-wrap">
+      <div class="profit-counter-inner">
+        <div class="pc-label">💸 TOTAL PROFIT EARNED TODAY</div>
+        <div class="pc-value" id="liveProfitVal">₹0</div>
+        <div class="pc-sub" id="pcSub">UPDATING LIVE · ACROSS ALL MEMBERS</div>
+      </div>
+    </div>
+
+    <!-- MEMBER REVIEWS -->
+    <div class="reviews-section">
+      <div class="reviews-header">
+        <div class="rev-dot"></div>
+        <div class="rev-title">⭐ MEMBER REVIEWS</div>
+        <div class="rev-badge" id="revCount">1,247 reviews</div>
+      </div>
+      <div class="reviews-viewport">
+        <div class="reviews-track" id="reviewsTrack"></div>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <div class="status-item"><div class="status-dot"></div><span>SYSTEM ONLINE</span></div>
+      <div class="status-item" id="statusTime">--:--:--</div>
+      <div class="status-item"><span style="color:var(--text2)">ENGINE:</span><span style="color:var(--accent2)">CASHVERSE AI v3.0</span></div>
+    </div>
+
+    <div class="gpanel fw">
+      <div class="ph"><div class="ph-icon">⌨</div><div class="ph-title">Data Input — Enter Game Results</div></div>
+      <div class="pb">
+        <div class="sdiv">ENTER LAST 10 RESULTS — LATEST FIRST</div>
+        <div id="roundsContainer"></div>
+        <button class="add-row-btn" onclick="addRound()">+ ADD ROUND</button>
+        <div class="btn-group">
+          <button class="btn btn-p" onclick="runAnalysis()">▶ RUN ANALYSIS</button>
+          <button class="btn btn-d" onclick="clearAll()">✕ CLEAR ALL</button>
+        </div>
+        <div class="disclaimer">⚠ PATTERN ANALYSIS ONLY — NOT FINANCIAL ADVICE — NO OUTCOME GUARANTEED — ALL RESPONSIBILITY IS YOURS</div>
+      </div>
+    </div>
+
+    <div class="ablock fw" id="analysisOutput">
+      <div class="mgrid">
+        <div class="gpanel">
+          <div class="ph"><div class="ph-icon">📋</div><div class="ph-title">Results Table</div></div>
+          <div class="pb" style="padding:0">
+            <table class="htbl"><thead><tr><th>ROUND</th><th>NUM</th><th>SIZE</th><th>COLOR</th></tr></thead>
+            <tbody id="resultsBody"></tbody></table>
+          </div>
+        </div>
+        <div class="gpanel">
+          <div class="ph"><div class="ph-icon">🎯</div><div class="ph-title">Strategic Next Move</div></div>
+          <div class="pb">
+            <div class="pred-card">
+              <div class="pred-main">
+                <div class="pred-item"><div class="pred-lbl">COLOR CALL</div><div class="pred-val" id="predColor">—</div><div class="pred-pct" id="predColorPct">—</div></div>
+                <div class="pred-item"><div class="pred-lbl">SIZE CALL</div><div class="pred-val" id="predSize">—</div><div class="pred-pct" id="predSizePct">—</div></div>
+              </div>
+              <div class="sdiv">COLOR PROBABILITY</div>
+              <div id="colorProbs"></div>
+              <div class="sdiv">SIZE PROBABILITY</div>
+              <div id="sizeProbs"></div>
+            </div>
+            <div class="conf-sec">
+              <div class="conf-lbl">CONFIDENCE</div>
+              <div class="conf-dots" id="confDots"></div>
+              <div class="conf-txt" id="confTxt">—</div>
+            </div>
+            <div id="entrySig" class="esig s-wait"><span class="sig-ico">⏳</span><span id="entryTxt">AWAITING DATA</span></div>
+          </div>
+        </div>
+        <div class="gpanel">
+          <div class="ph"><div class="ph-icon">🚨</div><div class="ph-title">Manipulation Detection</div></div>
+          <div class="pb"><div class="flags-grid" id="manipFlags"></div><div class="sdiv">PATTERN LOG</div><div class="plog" id="patternLog"></div></div>
+        </div>
+        <div class="gpanel">
+          <div class="ph"><div class="ph-icon">🛡</div><div class="ph-title">Risk Management</div></div>
+          <div class="pb"><div class="risk-grid" id="riskGrid"></div><div class="sdiv">EXIT TRIGGERS</div><div class="plog" id="exitTriggers"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>CASHVERSE AI INTELLIGENCE SYSTEM — PATTERN ENGINE v3.0<br>
+    <span style="color:rgba(255,59,92,0.4);margin-top:6px;display:block">FOR OBSERVATIONAL & EDUCATIONAL PURPOSES ONLY</span>
+  </footer>
+</div>
+
+<!-- ══ ADMIN PANEL ══ -->
+<div id="adminOverlay">
+  <div class="admin-modal">
+    <div class="admin-card">
+      <div class="admin-hdr">
+        <div class="admin-hdr-left">
+          <div class="admin-ico">🔐</div>
+          <div><div class="admin-ttl">MASTER ADMIN</div><div class="admin-sub">RESTRICTED ACCESS ONLY</div></div>
+        </div>
+        <div class="admin-close" onclick="closeAdmin()">✕</div>
+      </div>
+      <div class="admin-body">
+        <!-- AUTH -->
+        <div id="adminAuth">
+          <div class="af"><label>MASTER PASSWORD</label>
+            <input type="password" id="adminPassInput" placeholder="Enter master password"
+              onkeydown="if(event.key==='Enter')verifyAdmin()"/>
+          </div>
+          <button class="abtn" onclick="verifyAdmin()">VERIFY & ENTER</button>
+          <div class="amsg err" id="adminAuthErr">⚠ WRONG PASSWORD — ACCESS DENIED</div>
+          <div class="ahint">
+            📱 MOBILE: Tap CV logo 7× on login screen<br>
+            📱 IN-APP: Hold CASHVERSE title 2 seconds<br>
+            💻 DESKTOP: Ctrl + Shift + A
+          </div>
+        </div>
+        <!-- MAIN -->
+        <div id="adminMain" style="display:none;">
+          <div class="atabs">
+            <div class="atab active" onclick="switchTab('users')">👥 USERS</div>
+            <div class="atab" onclick="switchTab('add')">➕ ADD</div>
+            <div class="atab" onclick="switchTab('change')">🔑 CHANGE</div>
+          </div>
+          <!-- USERS -->
+          <div class="atab-c active" id="tab-users">
+            <div class="asdiv">ALL USERS</div>
+            <div class="user-list" id="userList"></div>
+            <div class="amsg ok" id="delOk">✓ User deleted</div>
+          </div>
+          <!-- ADD -->
+          <div class="atab-c" id="tab-add">
+            <div class="asdiv">CREATE NEW USER</div>
+            <div class="af"><label>USER ID</label><input type="text" id="newUId" placeholder="New user ID"/></div>
+            <div class="af"><label>PASSWORD</label><input type="password" id="newUPass" placeholder="New password"/></div>
+            <button class="abtn" onclick="addUser()">CREATE USER</button>
+            <div class="amsg err" id="addErr">⚠ User ID already exists</div>
+            <div class="amsg ok" id="addOk">✓ User created successfully</div>
+          </div>
+          <!-- CHANGE -->
+          <div class="atab-c" id="tab-change">
+            <div class="asdiv">CHANGE PASSWORD</div>
+            <div class="af"><label>SELECT USER</label>
+              <select id="chgUser"></select>
+            </div>
+            <div class="af"><label>NEW PASSWORD</label><input type="password" id="chgPass1" placeholder="New password"/></div>
+            <div class="af"><label>CONFIRM PASSWORD</label><input type="password" id="chgPass2" placeholder="Confirm password"/></div>
+            <button class="abtn" onclick="changePass()">UPDATE PASSWORD</button>
+            <div class="amsg err" id="chgErr">⚠ Passwords do not match</div>
+            <div class="amsg ok" id="chgOk">✓ Password updated successfully</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TG FLOAT ══ -->
+<div class="tg-float">
+  <a href="https://t.me/ManagerHiraBot" target="_blank" class="tg-float-btn">
+    <svg class="tg-fi" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.869 4.326-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.94z"/></svg>
+    <div class="tg-pulse"></div>SUPPORT
+  </a>
+</div>
+
+<script>
+// ══ USER STORAGE ══
+function loadUsers(){
+  try{
+    const s=localStorage.getItem('cv_users');
+    if(s){const u=JSON.parse(s);if(Array.isArray(u)&&u.length>0)return u;}
+  }catch(e){}
+  const def=[{id:'CashClout',pass:'1185'}];
+  saveUsers(def);return def;
+}
+function saveUsers(u){try{localStorage.setItem('cv_users',JSON.stringify(u));}catch(e){}}
+
+// ══ LOGIN ══
+function doLogin(){
+  const id=document.getElementById('loginId').value.trim();
+  const pass=document.getElementById('loginPass').value.trim();
+  const users=loadUsers();
+  if(users.find(u=>u.id===id&&u.pass===pass)){
+    document.getElementById('loginScreen').style.display='none';
+    document.getElementById('mainApp').style.display='block';
+    initFeed();animateStats();
+  } else {
+    const err=document.getElementById('loginError');
+    err.style.display='block';err.style.animation='none';
+    setTimeout(()=>{err.style.animation='shake 0.4s ease';},10);
+    document.getElementById('loginPass').value='';
+  }
+}
+
+function doLogout(){
+  document.getElementById('loginScreen').style.display='flex';
+  document.getElementById('mainApp').style.display='none';
+  document.getElementById('loginId').value='';
+  document.getElementById('loginPass').value='';
+  document.getElementById('loginError').style.display='none';
+  tapCount=0;
+  document.getElementById('tapHint').textContent='\u00a0';
+}
+
+// ══ TIME ══
+function updateTime(){
+  const t=new Date().toLocaleTimeString('en-IN',{hour12:false});
+  document.getElementById('navTime').textContent=t;
+  document.getElementById('statusTime').textContent=t;
+}
+setInterval(updateTime,1000);updateTime();
+
+// ══ LIVE FEED DATA ══
+const feedData=[
+  {name:'Rajesh K',amt:'₹500',c:'#00ff88'},{name:'Sudhesh M',amt:'₹1,200',c:'#00d4ff'},
+  {name:'Ahmed R',amt:'₹3,321',c:'#ffd700'},{name:'Priya S',amt:'₹850',c:'#00ff88'},
+  {name:'Vikram P',amt:'₹2,100',c:'#b44fff'},{name:'Anitha D',amt:'₹400',c:'#00d4ff'},
+  {name:'Ravi T',amt:'₹1,750',c:'#ffd700'},{name:'Meena L',amt:'₹680',c:'#00ff88'},
+  {name:'Karthik N',amt:'₹5,500',c:'#ffd700'},{name:'Divya M',amt:'₹290',c:'#00d4ff'},
+  {name:'Salman A',amt:'₹900',c:'#00ff88'},{name:'Farida B',amt:'₹1,450',c:'#b44fff'},
+  {name:'Ganesh R',amt:'₹3,800',c:'#ffd700'},{name:'Omar H',amt:'₹2,250',c:'#00ff88'},
+  {name:'Deepak S',amt:'₹720',c:'#00d4ff'},{name:'Nisha P',amt:'₹4,100',c:'#ffd700'},
+  {name:'Arjun M',amt:'₹560',c:'#b44fff'},{name:'Kavya R',amt:'₹1,900',c:'#00ff88'},
+  {name:'Imran K',amt:'₹244',c:'#00d4ff'},{name:'Sindhu L',amt:'₹8,800',c:'#ffd700'},
+];
+const avColors=['#0066aa','#007755','#8800cc','#aa4400','#006688','#884400','#005599','#880055','#006644','#aa6600'];
+
+function initFeed(){
+  const track=document.getElementById('feedTrack');
+  const d=[...feedData,...feedData];
+  track.innerHTML=d.map((f,i)=>{
+    const av=avColors[i%avColors.length];
+    const ini=f.name.split(' ').map(w=>w[0]).join('').slice(0,2);
+    return `<div class="feed-item">
+      <div class="feed-av" style="background:${av}">${ini}</div>
+      <div><div class="feed-name">${f.name}</div><div class="feed-won">just won</div></div>
+      <div class="feed-amt" style="color:${f.c}">${f.amt}</div>
+    </div>`;
+  }).join('');
+}
+
+// ══ REVIEWS DATA ══
+const reviewsData=[
+  {name:'Rajesh K',loc:'Tamil Nadu',stars:5,text:'Thank you CashClout bro! Made ₹2 lakh this month using this AI analyser. Life changing bro seriously 🙏',profit:'₹2,00,000',av:'#0066aa'},
+  {name:'Sudhesh M',loc:'Kerala',stars:5,text:'Bro made 9000 rupees this morning only! Pattern reading is too good. Always accurate 🔥',profit:'₹9,000',av:'#007755'},
+  {name:'Ahmed R',loc:'Hyderabad',stars:5,text:'Thanks brother from the bottom of my heart. Will deposit more and more. Best AI tool ever seen 💚',profit:'₹3,321',av:'#aa4400'},
+  {name:'Priya S',loc:'Bangalore',stars:5,text:'I made only 244 but happy broo 😄 Small start but consistent. This system is real anna!',profit:'₹244',av:'#8800cc'},
+  {name:'Karthik N',loc:'Chennai',stars:5,text:'Anna superb da! Pattern detection is mind blowing. Made 5500 in one session. Vera level bro 🤩',profit:'₹5,500',av:'#006688'},
+  {name:'Farida B',loc:'Mumbai',stars:5,text:'CashClout anna you are a legend. The manipulation detection saved me from big losses. So grateful!',profit:'₹1,450',av:'#880055'},
+  {name:'Vikram P',loc:'Pune',stars:5,text:'2 lakh total this month alone bro. Never thought AI could read these patterns so well. Hats off 🎩',profit:'₹2,10,000',av:'#005599'},
+  {name:'Sindhu L',loc:'Coimbatore',stars:5,text:'Akka earned big today! Always trusting CashClout analysis. Best platform in India without doubt ❤️',profit:'₹8,800',av:'#884400'},
+  {name:'Imran K',loc:'Kolkata',stars:5,text:'Bhai pehle loss tha ab profit hi profit. Is system ne sab badal diya. Bahut shukriya CashClout! 💪',profit:'₹2,250',av:'#006644'},
+  {name:'Deepak S',loc:'Delhi',stars:5,text:'Yaar 720 aaj banaya. Chhota hai lekin system samjha toh bada bhi hoga. Keep it up bro 🙌',profit:'₹720',av:'#aa6600'},
+  {name:'Meena L',loc:'Madurai',stars:5,text:'Amma sollikittirundha bet pottaa aapadaathu nu. But CashClout system paathu pannuvom. Correct always! 🏆',profit:'₹680',av:'#007755'},
+  {name:'Ganesh R',loc:'Vizag',stars:5,text:'Anna 3800 single session la. Manipulation trap detect pannitu skip pannena - saved from big loss too!',profit:'₹3,800',av:'#0066aa'},
+  {name:'Arjun M',loc:'Jaipur',stars:5,text:'Yaar pehle dimaag kharab ho jaata tha loss mein. Ab CashVerse se sab clear hota hai. Amazing bro!',profit:'₹1,900',av:'#aa4400'},
+  {name:'Nisha P',loc:'Mysore',stars:5,text:'Sister here! Made 4100 and still counting. CashClout bro you are amazing. Keep this free forever 🙏',profit:'₹4,100',av:'#8800cc'},
+  {name:'Ravi T',loc:'Trichy',stars:5,text:'Da pattern accuracy unreal aa iruku. 1750 pannen today. Zero flood detect pannitu skip pannena - perfect!',profit:'₹1,750',av:'#006688'},
+];
+
+function initReviews(){
+  const track=document.getElementById('reviewsTrack');
+  const doubled=[...reviewsData,...reviewsData];
+  track.innerHTML=doubled.map(r=>`
+    <div class="rev-card">
+      <div class="rev-top">
+        <div class="rev-avatar" style="background:${r.av}">${r.name.split(' ').map(w=>w[0]).join('').slice(0,2)}</div>
+        <div>
+          <div class="rev-name">${r.name}</div>
+          <div class="rev-location">📍 ${r.loc}</div>
+        </div>
+      </div>
+      <div class="rev-stars">${'⭐'.repeat(r.stars)}</div>
+      <div class="rev-text">"${r.text}"</div>
+      <div class="rev-profit">💚 Earned ${r.profit}</div>
+    </div>
+  `).join('');
+}
+
+// ══ LIVE PROFIT COUNTER ══
+let liveProfit = 9800;
+let profitTarget = 9800;
+let profitRunning = false;
+
+function startLiveProfitCounter(){
+  // Initial fast count from 0
+  const el = document.getElementById('liveProfitVal');
+  let current = 0;
+  const startTime = Date.now();
+  const duration = 2000;
+
+  function countUp(){
+    const elapsed = Date.now() - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 4);
+    current = Math.floor(eased * liveProfit);
+    el.textContent = '₹' + current.toLocaleString('en-IN');
+    if(progress < 1){
+      requestAnimationFrame(countUp);
+    } else {
+      el.textContent = '₹' + liveProfit.toLocaleString('en-IN');
+      startLiveProfitTick();
+    }
+  }
+  requestAnimationFrame(countUp);
+}
+
+function startLiveProfitTick(){
+  // Every 3-8 seconds, increment by random amount with animation
+  function tick(){
+    const delay = 3000 + Math.random() * 5000;
+    setTimeout(()=>{
+      const gain = Math.floor(Math.random() * 1200) + 100;
+      liveProfit += gain;
+      animateProfitTo(liveProfit, gain);
+      // Update total profit stat card too
+      document.getElementById('statProfit').textContent = '₹' + liveProfit.toLocaleString('en-IN') + '+';
+      tick();
+    }, delay);
+  }
+  tick();
+}
+
+function animateProfitTo(target, gain){
+  const el = document.getElementById('liveProfitVal');
+  const sub = document.getElementById('pcSub');
+  const prev = liveProfit - gain;
+  const startTime = Date.now();
+  const duration = 800;
+
+  // Flash effect
+  el.style.transform = 'scale(1.05)';
+  el.style.textShadow = '0 0 40px rgba(0,255,136,0.9), 0 0 80px rgba(0,255,136,0.4)';
+  sub.textContent = `+₹${gain.toLocaleString('en-IN')} JUST NOW · LIVE UPDATE`;
+  setTimeout(()=>{
+    el.style.transform = 'scale(1)';
+    el.style.textShadow = '0 0 30px rgba(0,255,136,0.5)';
+    sub.textContent = 'UPDATING LIVE · ACROSS ALL MEMBERS';
+  }, 800);
+
+  function update(){
+    const elapsed = Date.now() - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = Math.floor(prev + eased * gain);
+    el.textContent = '₹' + current.toLocaleString('en-IN');
+    if(progress < 1) requestAnimationFrame(update);
+    else el.textContent = '₹' + target.toLocaleString('en-IN');
+  }
+  requestAnimationFrame(update);
+}
+
+// ══ ANIMATE STATS ══
+function animateStats(){
+  animCount('statUsers',12344,1500,'','+');
+  animCount('statProfit',9800,1800,'₹','+');
+  startLiveProfitCounter();
+  initReviews();
+}
+function animCount(id,target,dur,pre,suf){
+  const el=document.getElementById(id);
+  const start=Date.now();
+  function up(){
+    const prog=Math.min((Date.now()-start)/dur,1);
+    const eased=1-Math.pow(1-prog,4);
+    const cur=Math.floor(eased*target);
+    el.textContent=pre+cur.toLocaleString('en-IN')+suf;
+    if(prog<1)requestAnimationFrame(up);
+    else el.textContent=pre+target.toLocaleString('en-IN')+suf;
+  }
+  requestAnimationFrame(up);
+}
+
+// ══ NUMBER MAP ══
+function getColor(n){
+  n=parseInt(n);
+  if(n===0)return 'R+Violet';if(n===5)return 'G+Violet';
+  if([1,3].includes(n))return 'Green';if([2,4].includes(n))return 'Red';
+  if([6,8].includes(n))return 'Red';if([7,9].includes(n))return 'Green';
+  return '—';
+}
+function getSize(n){return[0,1,2,3,4].includes(parseInt(n))?'Small':'Big';}
+
+// ══ ROUNDS ══
+let rc=0;
+function addRound(){
+  rc++;
+  const c=document.getElementById('roundsContainer');
+  const d=document.createElement('div');
+  d.className='round-row';d.id=`r_${rc}`;
+  d.style.animationDelay=`${Math.min((rc-1)*0.04,0.4)}s`;
+  d.innerHTML=`
+    <div class="ifield"><div class="ilbl">NUMBER</div>
+      <select class="nf" onchange="autoFill(this,${rc})">
+        <option value="">—</option>
+        ${[0,1,2,3,4,5,6,7,8,9].map(n=>`<option value="${n}">${n}</option>`).join('')}
+      </select>
+    </div>
+    <div class="ifield sz-cell"><div class="ilbl">SIZE</div>
+      <input type="text" class="sf" placeholder="Auto" readonly style="color:var(--accent)">
+    </div>
+    <div class="ifield"><div class="ilbl">COLOR</div>
+      <input type="text" class="cf" placeholder="Auto" readonly style="color:var(--green)">
+    </div>
+    <button class="rm-btn" onclick="removeRound(${rc})">✕</button>`;
+  c.appendChild(d);
+}
+
+function autoFill(sel,id){
+  const n=sel.value;if(!n)return;
+  const row=document.getElementById(`r_${id}`);
+  const sf=row.querySelector('.sf');const cf=row.querySelector('.cf');
+  const s=getSize(n);const col=getColor(n);
+  if(sf)sf.value=s;
+  if(cf){cf.value=col;cf.style.color=col.includes('Green')?'var(--green)':col.includes('Violet')?'var(--violet)':'var(--red)';}
+}
+
+function removeRound(id){
+  const el=document.getElementById(`r_${id}`);
+  if(el){el.style.opacity='0';el.style.transform='translateX(20px)';el.style.transition='all 0.25s';setTimeout(()=>el.remove(),260);}
+}
+
+function clearAll(){
+  document.getElementById('roundsContainer').innerHTML='';rc=0;
+  document.getElementById('analysisOutput').classList.remove('visible');
+  setTimeout(()=>{for(let i=0;i<10;i++)addRound();},50);
+}
+
+function initRounds(){for(let i=0;i<10;i++)addRound();}
+initRounds();
+
+function collectData(){
+  const rows=document.querySelectorAll('[id^="r_"]');const results=[];
+  rows.forEach((row,i)=>{
+    const num=row.querySelector('.nf').value;
+    const sf=row.querySelector('.sf');const cf=row.querySelector('.cf');
+    const size=sf&&sf.value?sf.value:getSize(num);
+    const color=cf&&cf.value?cf.value:getColor(num);
+    if(num!=='')results.push({round:i+1,num:parseInt(num),size,color});
+  });
+  return results;
+}
+
+// ══ ANALYSIS ══
+function runAnalysis(){
+  const data=collectData();
+  if(data.length<3){alert('Enter at least 3 rounds.');return;}
+  const logs=[];
+  const gC=data.filter(r=>r.color==='Green'||r.color==='G+Violet').length;
+  const rC=data.filter(r=>r.color==='Red'||r.color==='R+Violet').length;
+  const bC=data.filter(r=>r.size==='Big').length;
+  const sC=data.filter(r=>r.size==='Small').length;
+  const total=data.length;
+  const z5=data.slice(0,5).filter(r=>r.num===0).length;
+  const z3=data.slice(0,3).filter(r=>r.num===0).length>=2;
+  const z5t=data.slice(0,5).filter(r=>r.num===0).length>=3;
+  const hN=data.slice(0,5).filter(r=>[6,7,8,9].includes(r.num)).length;
+  const isHC=hN>=3;
+  const lN=data.slice(0,3).filter(r=>[1,3].includes(r.num)).length>=2;
+  const fC=data.filter(r=>r.num===5).length;
+  const a5=data[0]?.num===5||data[1]?.num===5;
+  let altC=0;
+  for(let i=0;i<Math.min(data.length-1,6);i++){if(data[i].size!==data[i+1].size)altC++;else break;}
+  const isAlt=altC>=4;
+  let csm=0,cbg=0;
+  for(let r of data){if(r.size==='Small')csm++;else break;}
+  for(let r of data){if(r.size==='Big')cbg++;else break;}
+  let cc='Red',cp=55,sc='Small',sp=65;
+  if(z5t){cc='R+Violet';cp=62;sc='Small';sp=84;logs.push({t:'w',m:'TRIPLE ZERO ACTIVE — color unreadable'});}
+  else if(z3){cc='Red';cp=58;sc='Small';sp=76;logs.push({t:'w',m:'Double-0 zone — Red+Small expected'});}
+  else if(data[0]?.num===5){cc='Green';cp=68;sc='Small';sp=70;logs.push({t:'o',m:'5 dropped — Green+Small restart'});}
+  else if(a5&&data[0]?.num!==5){cc='Green';cp=72;sc='Small';sp=74;logs.push({t:'o',m:'Post-5 — Green+Small cycle confirmed'});}
+  else if(lN&&!z3&&csm<5){cc='Green';cp=74;sc='Small';sp=76;logs.push({t:'o',m:'Low number cluster (1,3) — Green+Small'});}
+  else if(isHC&&cbg<5){cc='Red';cp=76;sc='Big';sp=68;logs.push({t:'w',m:'High cluster (6,8,9) — Red+Big active'});}
+  else if(csm>=6){cc='Red';cp=60;sc='Big';sp=65;logs.push({t:'w',m:`${csm}x Small — extreme overextension`});}
+  else if(csm>=4){cc='Red';cp=55;sc='Big';sp=58;logs.push({t:'w',m:`${csm}x Small — watch for reversal`});}
+  else if(cbg>=5){cc='Green';cp=62;sc='Small';sp=66;logs.push({t:'w',m:`${cbg}x Big — Small correction due`});}
+  else{
+    cc=rC>gC?'Red':'Green';
+    cp=Math.min(Math.max(Math.round((Math.max(rC,gC)/total)*100),45),72);
+    sc=sC>bC?'Small':'Big';
+    sp=Math.min(Math.max(Math.round((Math.max(sC,bC)/total)*100),45),76);
+    logs.push({t:'i',m:'Trend mode — following dominant color/size'});
+  }
+  const gP=Math.round((gC/total)*100);const rP=Math.round((rC/total)*100);
+  const vP=Math.max(100-gP-rP,0);const sP=Math.round((sC/total)*100);const bP=100-sP;
+  let conf='MEDIUM',cL=2;
+  if(z5t||isAlt){conf='LOW';cL=1;}
+  else if(lN&&csm<5&&!z3){conf='HIGH';cL=3;}
+  else if(isHC&&cbg<5){conf='HIGH';cL=3;}
+  else if(a5&&!z3){conf='MEDIUM-HIGH';cL=2.5;}
+  else if(csm>=6||cbg>=5){conf='MEDIUM-HIGH';cL=2.5;}
+  let eT='WAIT',eM='WAIT ONE ROUND — SETUP FORMING';
+  if(z5t){eT='SKIP';eM='SKIP TRADE — TRIPLE ZERO ACTIVE';}
+  else if(conf==='HIGH'){eT='ENTER';eM='ENTER NOW — CLEAR SETUP DETECTED';}
+  else if(conf==='MEDIUM-HIGH'&&!z3){eT='ENTER';eM='ENTER NOW — EDGE VISIBLE';}
+  else if(z3||isAlt){eT='WAIT';eM='WAIT — CONFIRM NEXT ROUND FIRST';}
+  if(z5>0)logs.push({t:'w',m:`Number 0 appeared ${z5}x — R+Violet reset`});
+  if(fC>0)logs.push({t:'n',m:`Number 5 appeared ${fC}x — cycle breaker`});
+  if(csm>0)logs.push({t:'i',m:`Small streak: ${csm} consecutive`});
+  if(cbg>0)logs.push({t:'i',m:`Big streak: ${cbg} consecutive`});
+  logs.push({t:'i',m:`Session — Red:${rP}% Green:${gP}% Violet:${vP}%`});
+  logs.push({t:'i',m:`Session — Small:${sP}% Big:${bP}%`});
+  const mf=[
+    {l:'0-FLOOD',s:z5>=2?'warn':'ok',v:z5>=2?'ACTIVE ⚠':'CLEAR ✓'},
+    {l:'VIOLET BAIT',s:data.slice(0,5).filter(r=>r.color.includes('Violet')).length>=3?'warn':'ok',v:data.slice(0,5).filter(r=>r.color.includes('Violet')).length>=3?'ACTIVE ⚠':'CLEAR ✓'},
+    {l:'ALT TRAP',s:isAlt?'warn':'ok',v:isAlt?'ACTIVE ⚠':'CLEAR ✓'},
+    {l:'HIGH CLUSTER',s:isHC?'warn':'ok',v:isHC?'ACTIVE ⚠':'CLEAR ✓'},
+    {l:'SMALL OVEREXT',s:csm>=5?'warn':'ok',v:csm>=5?`${csm}x ⚠`:'CLEAR ✓'},
+    {l:'BIG OVEREXT',s:cbg>=4?'warn':'ok',v:cbg>=4?`${cbg}x ⚠`:'CLEAR ✓'},
+  ];
+  const exits=[
+    {t:'w',m:'0 appears → STOP immediately'},
+    {t:'w',m:'5 appears → reassess cycle'},
+    {t:'w',m:'2 consecutive misses → PAUSE'},
+    {t:'n',m:'Streak >6 → manipulation active'},
+    {t:'o',m:'Max bet 5-10% per round only'},
+  ];
+  document.getElementById('statRounds').textContent=total+'+';
+  rTable(data);rPred(cc,cp,sc,sp,gP,rP,vP,sP,bP);rConf(conf,cL);
+  rEntry(eT,eM);rFlags(mf);rLog(logs,'patternLog');rRisk(conf,csm,cbg);rLog(exits,'exitTriggers');
+  document.getElementById('analysisOutput').classList.add('visible');
+  setTimeout(()=>{document.getElementById('analysisOutput').scrollIntoView({behavior:'smooth',block:'start'});},100);
+}
+
+function rTable(data){
+  document.getElementById('resultsBody').innerHTML=data.map((r,i)=>{
+    const nc=r.color==='Green'||r.color==='G+Violet'?'nb-g':r.color==='R+Violet'?'nb-v':'nb-r';
+    const st=r.size==='Big'?'<span class="tag t-big">BIG</span>':'<span class="tag t-sml">SML</span>';
+    const ct=r.color==='Green'?'<span class="tag t-grn">GREEN</span>':r.color==='Red'?'<span class="tag t-red">RED</span>':r.color==='G+Violet'?'<span class="tag t-grn">G+VLT</span>':r.color==='R+Violet'?'<span class="tag t-vlt">R+VLT</span>':`<span class="tag">${r.color}</span>`;
+    return `<tr><td style="color:var(--text2);font-size:10px;">#${i+1}</td><td><span class="nb ${nc}">${r.num}</span></td><td>${st}</td><td>${ct}</td></tr>`;
+  }).join('');
+}
+
+function rPred(cc,cp,sc,sp,gP,rP,vP,sP,bP){
+  const ce=document.getElementById('predColor');ce.textContent=cc;
+  ce.style.color=cc.includes('Green')?'var(--green)':cc.includes('Violet')?'var(--violet)':'var(--red)';
+  document.getElementById('predColorPct').textContent=`${cp}% probability`;
+  const se=document.getElementById('predSize');se.textContent=sc;
+  se.style.color=sc==='Small'?'var(--accent)':'var(--gold)';
+  document.getElementById('predSizePct').textContent=`${sp}% probability`;
+  document.getElementById('colorProbs').innerHTML=`
+    <div class="prob-row"><span class="prob-lbl" style="color:var(--green)">🟢 Green</span><div class="prob-bg"><div class="prob-fill pf-g" style="width:${gP}%"></div></div><span class="prob-pct" style="color:var(--green)">${gP}%</span></div>
+    <div class="prob-row"><span class="prob-lbl" style="color:var(--red)">🔴 Red</span><div class="prob-bg"><div class="prob-fill pf-r" style="width:${rP}%"></div></div><span class="prob-pct" style="color:var(--red)">${rP}%</span></div>
+    <div class="prob-row"><span class="prob-lbl" style="color:var(--violet)">🟣 Violet</span><div class="prob-bg"><div class="prob-fill pf-v" style="width:${vP}%"></div></div><span class="prob-pct" style="color:var(--violet)">${vP}%</span></div>`;
+  document.getElementById('sizeProbs').innerHTML=`
+    <div class="prob-row"><span class="prob-lbl" style="color:var(--accent)">🔵 Small</span><div class="prob-bg"><div class="prob-fill pf-s" style="width:${sP}%"></div></div><span class="prob-pct" style="color:var(--accent)">${sP}%</span></div>
+    <div class="prob-row"><span class="prob-lbl" style="color:var(--gold)">🟠 Big</span><div class="prob-bg"><div class="prob-fill pf-b" style="width:${bP}%"></div></div><span class="prob-pct" style="color:var(--gold)">${bP}%</span></div>`;
+}
+
+function rConf(conf,lvl){
+  const tot=5;const act=Math.round(lvl/3*5);
+  const cls=lvl<=1?'cd-lo':lvl>=3?'cd-hi':'cd-md';
+  document.getElementById('confDots').innerHTML=Array.from({length:tot},(_,i)=>`<div class="conf-dot ${i<act?cls:''}"></div>`).join('');
+  const te=document.getElementById('confTxt');te.textContent=conf;
+  te.style.color=lvl<=1?'var(--red)':lvl>=3?'var(--green)':'var(--gold)';
+}
+
+function rEntry(type,msg){
+  const el=document.getElementById('entrySig');
+  el.className='esig '+(type==='ENTER'?'s-enter':type==='SKIP'?'s-skip':'s-wait');
+  el.querySelector('.sig-ico').textContent=type==='ENTER'?'✅':type==='SKIP'?'🚫':'⏳';
+  document.getElementById('entryTxt').textContent=msg;
+}
+
+function rFlags(flags){
+  document.getElementById('manipFlags').innerHTML=flags.map(f=>`<div class="flag flag-${f.s}"><span>${f.s==='warn'?'⚠':'✓'}</span><span>${f.l}: <strong>${f.v}</strong></span></div>`).join('');
+}
+
+function rLog(logs,id){
+  document.getElementById(id).innerHTML=logs.map(l=>`<div class="log-row"><span class="la">→</span><span class="${l.t==='w'?'lw':l.t==='o'?'lo':l.t==='n'?'ln':'li'}">${l.m}</span></div>`).join('');
+}
+
+function rRisk(conf,csm,cbg){
+  const mb=conf==='HIGH'?'10%':conf==='LOW'?'3%':'5-8%';
+  const sr=(csm>=5||cbg>=4)?'HIGH ⚠':csm>=3||cbg>=3?'MED':'LOW ✓';
+  const mc=conf==='HIGH'?'var(--green)':conf==='LOW'?'var(--red)':'var(--gold)';
+  const sc=sr.includes('HIGH')?'var(--red)':sr.includes('MED')?'var(--gold)':'var(--green)';
+  document.getElementById('riskGrid').innerHTML=`
+    <div class="risk-item"><div class="risk-val" style="color:${mc}">${mb}</div><div class="risk-lbl">MAX BET</div></div>
+    <div class="risk-item"><div class="risk-val" style="color:${sc}">${sr}</div><div class="risk-lbl">STREAK RISK</div></div>
+    <div class="risk-item"><div class="risk-val" style="color:var(--red)">2 MAX</div><div class="risk-lbl">LOSS LIMIT</div></div>`;
+}
+
+// ══════════════════════════════════════
+// ══ ADMIN SYSTEM ══
+// ══════════════════════════════════════
+const MP='FMONSB55';
+
+function openAdmin(){
+  const ov=document.getElementById('adminOverlay');
+  ov.style.display='flex';
+  document.getElementById('adminAuth').style.display='block';
+  document.getElementById('adminMain').style.display='none';
+  document.getElementById('adminPassInput').value='';
+  document.getElementById('adminAuthErr').style.display='none';
+  // Focus password field after short delay (mobile keyboard)
+  setTimeout(()=>{
+    try{document.getElementById('adminPassInput').focus();}catch(e){}
+  },300);
+}
+
+function closeAdmin(){
+  document.getElementById('adminOverlay').style.display='none';
+  document.getElementById('adminAuth').style.display='block';
+  document.getElementById('adminMain').style.display='none';
+  document.getElementById('adminPassInput').value='';
+  hideAdminMsgs();
+  tapCount=0;
+}
+
+function verifyAdmin(){
+  const v=document.getElementById('adminPassInput').value.trim();
+  if(v===MP){
+    document.getElementById('adminAuth').style.display='none';
+    document.getElementById('adminMain').style.display='block';
+    switchTab('users');refreshUserList();refreshUserSelect();
+  } else {
+    const e=document.getElementById('adminAuthErr');
+    e.style.display='block';
+    document.getElementById('adminPassInput').value='';
+    setTimeout(()=>{e.style.display='none';},3000);
+  }
+}
+
+function hideAdminMsgs(){
+  ['delOk','addErr','addOk','chgErr','chgOk','adminAuthErr'].forEach(id=>{
+    const el=document.getElementById(id);if(el)el.style.display='none';
+  });
+}
+
+function switchTab(tab){
+  const tabs=['users','add','change'];
+  document.querySelectorAll('.atab').forEach((t,i)=>{t.classList.toggle('active',tabs[i]===tab);});
+  document.querySelectorAll('.atab-c').forEach(c=>c.classList.remove('active'));
+  const tc=document.getElementById(`tab-${tab}`);if(tc)tc.classList.add('active');
+  hideAdminMsgs();
+  if(tab==='users')refreshUserList();
+  if(tab==='change')refreshUserSelect();
+}
+
+function refreshUserList(){
+  const users=loadUsers();
+  const list=document.getElementById('userList');
+  if(!list)return;
+  if(users.length===0){
+    list.innerHTML='<div style="font-family:\'Share Tech Mono\',monospace;font-size:11px;color:var(--text2);text-align:center;padding:16px;">No users</div>';
+    return;
+  }
+  list.innerHTML=users.map((u,i)=>`
+    <div class="urow">
+      <div class="urow-id">${u.id}</div>
+      <div class="urow-pass">${'•'.repeat(Math.min(u.pass.length,10))}</div>
+      <div class="udel" onclick="deleteUser(${i})">✕</div>
+    </div>`).join('');
+}
+
+function refreshUserSelect(){
+  const users=loadUsers();
+  const sel=document.getElementById('chgUser');
+  if(!sel)return;
+  sel.innerHTML=users.map(u=>`<option value="${u.id}">${u.id}</option>`).join('');
+}
+
+function deleteUser(idx){
+  const users=loadUsers();
+  if(users.length<=1){alert('Cannot delete last user.');return;}
+  users.splice(idx,1);saveUsers(users);refreshUserList();refreshUserSelect();
+  const el=document.getElementById('delOk');if(el){el.style.display='block';setTimeout(()=>{el.style.display='none';},2500);}
+}
+
+function addUser(){
+  hideAdminMsgs();
+  const nId=document.getElementById('newUId').value.trim();
+  const nP=document.getElementById('newUPass').value.trim();
+  const err=document.getElementById('addErr');
+  if(!nId||!nP){err.textContent='⚠ Both fields required';err.style.display='block';return;}
+  const users=loadUsers();
+  if(users.find(u=>u.id===nId)){err.textContent='⚠ User ID already exists';err.style.display='block';return;}
+  users.push({id:nId,pass:nP});saveUsers(users);
+  document.getElementById('newUId').value='';document.getElementById('newUPass').value='';
+  const ok=document.getElementById('addOk');if(ok){ok.style.display='block';setTimeout(()=>{ok.style.display='none';},2500);}
+  refreshUserList();refreshUserSelect();
+}
+
+function changePass(){
+  hideAdminMsgs();
+  const uid=document.getElementById('chgUser').value;
+  const p1=document.getElementById('chgPass1').value.trim();
+  const p2=document.getElementById('chgPass2').value.trim();
+  const err=document.getElementById('chgErr');
+  if(!p1||!p2){err.textContent='⚠ Both fields required';err.style.display='block';return;}
+  if(p1!==p2){err.textContent='⚠ Passwords do not match';err.style.display='block';return;}
+  if(p1.length<3){err.textContent='⚠ Min 3 characters';err.style.display='block';return;}
+  const users=loadUsers();
+  const u=users.find(x=>x.id===uid);
+  if(u){u.pass=p1;saveUsers(users);}
+  document.getElementById('chgPass1').value='';document.getElementById('chgPass2').value='';
+  const ok=document.getElementById('chgOk');if(ok){ok.style.display='block';setTimeout(()=>{ok.style.display='none';},2500);}
+}
+
+// ══ ADMIN TRIGGERS ══
+
+// 1. DESKTOP: Ctrl+Shift+A
+document.addEventListener('keydown',function(e){
+  if(e.ctrlKey&&e.shiftKey&&(e.key==='A'||e.key==='a')){
+    e.preventDefault();
+    if(document.getElementById('mainApp').style.display!=='none')openAdmin();
+  }
+  if(e.key==='Escape'&&document.getElementById('adminOverlay').style.display==='flex')closeAdmin();
+});
+
+// Close on backdrop click
+document.getElementById('adminOverlay').addEventListener('click',function(e){
+  if(e.target===this)closeAdmin();
+});
+
+// 2. MOBILE: Tap CV logo 7 times on login screen
+let tapCount=0;
+let tapTimer=null;
+
+function handleLogoTap(){
+  tapCount++;
+  const hint=document.getElementById('tapHint');
+  const logo=document.getElementById('cvLogo');
+
+  // Visual feedback
+  logo.style.transform='scale(0.9)';
+  setTimeout(()=>{logo.style.transform='scale(1)';},100);
+
+  if(tapCount>=3&&tapCount<7){
+    hint.textContent=`${7-tapCount} more taps to unlock...`;
+    hint.style.color='rgba(255,59,92,0.7)';
+  }
+
+  clearTimeout(tapTimer);
+  tapTimer=setTimeout(()=>{
+    tapCount=0;
+    hint.textContent='\u00a0';
+  },2500);
+
+  if(tapCount>=7){
+    tapCount=0;clearTimeout(tapTimer);
+    hint.textContent='\u00a0';
+    if(navigator.vibrate)navigator.vibrate([40,20,40]);
+    setTimeout(openAdmin,200);
+  }
+}
+
+// Attach both click and touchend for mobile
+const cvLogo=document.getElementById('cvLogo');
+cvLogo.addEventListener('click',handleLogoTap);
+cvLogo.addEventListener('touchend',function(e){
+  e.preventDefault();// prevent ghost click
+  handleLogoTap();
+});
+
+// 3. MOBILE: Long press CASHVERSE title in nav (inside app)
+let lpTimer=null;
+
+function lpStart(){
+  lpTimer=setTimeout(()=>{
+    if(navigator.vibrate)navigator.vibrate([60,30,60]);
+    openAdmin();
+  },2000);
+}
+function lpEnd(){clearTimeout(lpTimer);}
+
+const navLogo=document.getElementById('navLogo');
+navLogo.addEventListener('touchstart',function(e){e.preventDefault();lpStart();},{passive:false});
+navLogo.addEventListener('touchend',lpEnd);
+navLogo.addEventListener('touchmove',lpEnd);
+navLogo.addEventListener('touchcancel',lpEnd);
+// Also support long mousedown for desktop testing
+navLogo.addEventListener('mousedown',lpStart);
+navLogo.addEventListener('mouseup',lpEnd);
+navLogo.addEventListener('mouseleave',lpEnd);
+</script>
+</body>
+</html>
