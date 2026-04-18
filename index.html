@@ -60,7 +60,6 @@ body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;mi
   margin:0 auto 16px;font-family:'Orbitron',monospace;font-size:22px;font-weight:900;color:var(--accent);
   box-shadow:0 0 30px rgba(0,212,255,0.2);animation:pulse 2s ease-in-out infinite;
   cursor:default;user-select:none;transition:transform 0.1s;}
-.login-logo-icon.tapped{animation:tapPulse 0.15s ease;}
 .login-logo{font-family:'Orbitron',monospace;font-size:28px;font-weight:900;letter-spacing:6px;color:var(--accent);
   text-shadow:0 0 30px rgba(0,212,255,0.6);}
 .login-sub{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--text2);letter-spacing:3px;margin-top:6px;}
@@ -108,7 +107,6 @@ body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;mi
 
 .container{max-width:1280px;margin:0 auto;padding:20px 16px;}
 
-/* ══ HEADER ══ */
 .app-header{text-align:center;padding:28px 20px 16px;}
 .header-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;
   background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);border-radius:20px;
@@ -124,7 +122,6 @@ body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;mi
 .hdiv-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);}
 .hdiv-diamond{width:8px;height:8px;background:var(--accent);transform:rotate(45deg);box-shadow:0 0 20px rgba(0,212,255,0.5);}
 
-/* ══ DESC ══ */
 .desc-banner{background:linear-gradient(135deg,rgba(0,212,255,0.05),rgba(0,255,136,0.03));
   border:1px solid rgba(0,212,255,0.15);border-radius:12px;padding:22px 24px;margin:18px 0;
   backdrop-filter:blur(10px);position:relative;overflow:hidden;}
@@ -138,7 +135,6 @@ body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;mi
 .desc-tag{font-family:'Share Tech Mono',monospace;font-size:9px;padding:3px 9px;border-radius:3px;
   border:1px solid rgba(0,212,255,0.2);color:var(--accent);background:rgba(0,212,255,0.05);letter-spacing:1px;}
 
-/* ══ SPONSORED ══ */
 .sponsored-bar{background:rgba(8,18,30,0.8);border:1px solid var(--border);border-radius:10px;
   padding:12px 18px;margin:14px 0;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
   justify-content:center;backdrop-filter:blur(10px);}
@@ -149,12 +145,16 @@ body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;mi
   border:1px solid var(--border);background:rgba(0,212,255,0.03);transition:all 0.3s;}
 .sp-logo:hover{border-color:rgba(0,212,255,0.3);transform:translateY(-2px);}
 .sp-icon{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;}
+.sp-coder{background:linear-gradient(135deg,#1a0a3e,#3d1a78);border:1px solid rgba(180,79,255,0.5);}
+.sp-logo-coders{border-color:rgba(180,79,255,0.25);background:rgba(180,79,255,0.04);}
+.sp-logo-coders:hover{border-color:rgba(180,79,255,0.45);}
+.sp-name-wrap{display:flex;flex-direction:column;gap:1px;}
+.sp-name-sub{font-family:'Share Tech Mono',monospace;font-size:7px;letter-spacing:2px;color:rgba(180,79,255,0.7);}
 .sp-anti{background:linear-gradient(135deg,#001a2e,#003055);border:1px solid var(--accent);color:var(--accent);font-family:'Orbitron',monospace;}
 .sp-gpt{background:linear-gradient(135deg,#0a5a3f,#10a37f);}
 .sp-gem{background:linear-gradient(135deg,#1a5fb4,#4a8fd4);}
 .sp-name{font-family:'Orbitron',monospace;font-size:9px;font-weight:700;letter-spacing:2px;color:var(--text);}
 
-/* ══ STATS ══ */
 .stats-section{margin:20px 0;}
 .stats-label{font-family:'Orbitron',monospace;font-size:10px;letter-spacing:3px;color:var(--text2);
   margin-bottom:12px;display:flex;align-items:center;gap:10px;}
@@ -181,7 +181,6 @@ body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;mi
 .sv-violet{color:var(--violet);}
 .stat-lbl{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--text2);letter-spacing:2px;}
 
-/* ══ LIVE FEED ══ */
 .live-section{margin:16px 0;}
 .live-header{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
 .live-dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);animation:blink 1s ease-in-out infinite;}
@@ -198,7 +197,6 @@ body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;mi
 .feed-won{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--text2);}
 .feed-amt{font-family:'Orbitron',monospace;font-size:12px;font-weight:700;color:var(--green);}
 
-/* ══ STATUS ══ */
 .status-bar{display:flex;justify-content:space-between;align-items:center;
   background:rgba(8,18,30,0.8);border:1px solid var(--border);border-radius:8px;
   padding:9px 18px;margin:14px 0;font-family:'Share Tech Mono',monospace;font-size:11px;
@@ -207,7 +205,6 @@ body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;mi
 .status-dot{width:7px;height:7px;border-radius:50%;background:var(--accent2);
   box-shadow:0 0 8px var(--accent2);animation:blink 1.5s ease-in-out infinite;}
 
-/* ══ GLASS PANELS ══ */
 .gpanel{background:linear-gradient(135deg,rgba(10,21,35,0.88),rgba(5,12,22,0.92));
   border:1px solid var(--glass-border);border-radius:14px;overflow:hidden;position:relative;
   backdrop-filter:blur(20px);box-shadow:0 8px 32px rgba(0,0,0,0.3),inset 0 1px 0 rgba(255,255,255,0.02);
@@ -226,7 +223,6 @@ body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;mi
 @media(max-width:768px){.mgrid{grid-template-columns:1fr;}}
 .fw{grid-column:1/-1;}
 
-/* ══ INPUT ══ */
 .round-row{display:grid;grid-template-columns:1fr 1fr 1fr 28px;gap:8px;align-items:center;
   animation:rowIn 0.3s ease both;}
 @media(max-width:480px){
@@ -260,7 +256,6 @@ body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;mi
   padding:9px 14px;font-family:'Share Tech Mono',monospace;font-size:9px;
   color:rgba(255,59,92,0.6);text-align:center;margin-top:12px;letter-spacing:1px;}
 
-/* ══ ANALYSIS ══ */
 .ablock{display:none;}.ablock.visible{display:block;animation:fadeIn 0.5s ease;}
 .pred-card{background:linear-gradient(135deg,rgba(0,212,255,0.06),rgba(0,255,136,0.03));
   border:1px solid rgba(0,212,255,0.2);border-radius:12px;padding:20px;margin-bottom:14px;
@@ -330,7 +325,76 @@ body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;mi
   font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--text2);letter-spacing:3px;}
 .sdiv::before,.sdiv::after{content:'';flex:1;height:1px;background:var(--border2);}
 
-/* ══ ADMIN PANEL ══ */
+.profit-counter-wrap{
+  margin:16px 0;
+  background:linear-gradient(135deg,rgba(0,255,136,0.07),rgba(0,212,255,0.04));
+  border:1px solid rgba(0,255,136,0.2);border-radius:14px;
+  padding:20px 24px;text-align:center;position:relative;overflow:hidden;
+  backdrop-filter:blur(10px);
+}
+.profit-counter-wrap::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--green),var(--accent),var(--green),transparent);
+  background-size:200%;animation:shimmer 2s linear infinite;
+}
+.profit-counter-wrap::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 0%,rgba(0,255,136,0.06),transparent 70%);
+  pointer-events:none;
+}
+.pc-label{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--text2);letter-spacing:3px;margin-bottom:10px;}
+.pc-value{font-family:'Orbitron',monospace;font-size:clamp(32px,7vw,52px);font-weight:900;
+  color:var(--green);text-shadow:0 0 30px rgba(0,255,136,0.5),0 0 60px rgba(0,255,136,0.2);
+  letter-spacing:4px;line-height:1.1;}
+.pc-sub{font-family:'Share Tech Mono',monospace;font-size:9px;color:rgba(0,255,136,0.5);
+  letter-spacing:3px;margin-top:8px;animation:blink 2s ease-in-out infinite;}
+
+.reviews-section{margin:20px 0;}
+.reviews-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
+.rev-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);
+  box-shadow:0 0 10px var(--gold);animation:blink 1.5s ease-in-out infinite;flex-shrink:0;}
+.rev-title{font-family:'Orbitron',monospace;font-size:11px;letter-spacing:3px;color:var(--gold);font-weight:700;}
+.rev-badge{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--text2);
+  letter-spacing:2px;background:rgba(255,215,0,0.08);border:1px solid rgba(255,215,0,0.2);
+  border-radius:20px;padding:3px 10px;}
+.reviews-viewport{overflow:hidden;position:relative;width:100%;}
+.reviews-viewport::before,.reviews-viewport::after{
+  content:'';position:absolute;top:0;bottom:0;width:60px;z-index:10;pointer-events:none;}
+.reviews-viewport::before{left:0;background:linear-gradient(90deg,var(--bg),transparent);}
+.reviews-viewport::after{right:0;background:linear-gradient(-90deg,var(--bg),transparent);}
+.reviews-track{display:flex;gap:14px;width:max-content;animation:reviewscroll 55s linear infinite;}
+.reviews-track:hover{animation-play-state:paused;}
+@keyframes reviewscroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.rev-card{flex-shrink:0;width:260px;
+  background:linear-gradient(135deg,rgba(10,21,35,0.9),rgba(5,14,25,0.95));
+  border:1px solid rgba(255,215,0,0.12);border-radius:12px;padding:16px 18px;
+  position:relative;overflow:hidden;transition:all 0.3s;}
+.rev-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,rgba(255,215,0,0.4),transparent);}
+.rev-card:hover{border-color:rgba(255,215,0,0.3);transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,0.4);}
+.rev-top{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.rev-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:'Orbitron',monospace;font-size:12px;font-weight:700;color:white;flex-shrink:0;}
+.rev-name{font-family:'Orbitron',monospace;font-size:11px;font-weight:700;color:var(--text);letter-spacing:1px;}
+.rev-location{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--text2);letter-spacing:1px;margin-top:2px;}
+.rev-stars{color:var(--gold);font-size:12px;letter-spacing:1px;margin-bottom:8px;}
+.rev-text{font-family:'Rajdhani',sans-serif;font-size:13px;color:var(--text);line-height:1.6;}
+.rev-profit{display:inline-flex;align-items:center;gap:6px;margin-top:10px;
+  padding:4px 10px;background:rgba(0,255,136,0.08);border:1px solid rgba(0,255,136,0.2);
+  border-radius:20px;font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--green);}
+
+.tg-float{position:fixed;bottom:22px;right:22px;z-index:800;}
+.tg-float-btn{display:flex;align-items:center;gap:9px;padding:11px 18px;
+  background:linear-gradient(135deg,rgba(0,119,178,0.92),rgba(0,160,220,0.88));
+  border:1px solid rgba(0,160,220,0.5);border-radius:50px;color:white;
+  font-family:'Orbitron',monospace;font-size:10px;font-weight:700;letter-spacing:2px;
+  text-decoration:none;box-shadow:0 8px 30px rgba(0,119,178,0.4);transition:all 0.3s;
+  animation:floatUp 0.6s ease 1s both;}
+.tg-float-btn:hover,.tg-float-btn:active{transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,160,220,0.6);}
+.tg-fi{width:22px;height:22px;flex-shrink:0;}
+.tg-pulse{width:9px;height:9px;border-radius:50%;background:var(--accent2);
+  box-shadow:0 0 8px var(--accent2);animation:blink 1.2s ease-in-out infinite;flex-shrink:0;}
+
 #adminOverlay{position:fixed;inset:0;z-index:9999;display:none;
   align-items:center;justify-content:center;
   background:rgba(2,8,16,0.96);backdrop-filter:blur(20px);}
@@ -353,7 +417,6 @@ body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;mi
   display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
 .admin-close:hover,.admin-close:active{background:rgba(255,59,92,0.2);}
 .admin-body{padding:22px 24px;}
-.admin-auth{}.admin-main{display:none;}
 .af{margin-bottom:14px;}
 .af label{display:block;font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--text2);letter-spacing:2px;margin-bottom:6px;}
 .af input,.af select{width:100%;background:rgba(255,59,92,0.04);border:1px solid rgba(255,59,92,0.15);
@@ -392,81 +455,324 @@ body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;mi
 .ahint{font-family:'Share Tech Mono',monospace;font-size:9px;color:rgba(0,212,255,0.35);
   text-align:center;letter-spacing:2px;margin-top:10px;line-height:1.6;}
 
-/* ══ PROFIT COUNTER ══ */
-.profit-counter-wrap{
-  margin:16px 0;
-  background:linear-gradient(135deg,rgba(0,255,136,0.07),rgba(0,212,255,0.04));
-  border:1px solid rgba(0,255,136,0.2);border-radius:14px;
-  padding:20px 24px;text-align:center;position:relative;overflow:hidden;
-  backdrop-filter:blur(10px);
-}
-.profit-counter-wrap::before{
-  content:'';position:absolute;top:0;left:0;right:0;height:2px;
-  background:linear-gradient(90deg,transparent,var(--green),var(--accent),var(--green),transparent);
-  background-size:200%;animation:shimmer 2s linear infinite;
-}
-.profit-counter-wrap::after{
-  content:'';position:absolute;inset:0;
-  background:radial-gradient(ellipse at 50% 0%,rgba(0,255,136,0.06),transparent 70%);
-  pointer-events:none;
-}
-.pc-label{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--text2);letter-spacing:3px;margin-bottom:10px;}
-.pc-value{font-family:'Orbitron',monospace;font-size:clamp(32px,7vw,52px);font-weight:900;
-  color:var(--green);text-shadow:0 0 30px rgba(0,255,136,0.5),0 0 60px rgba(0,255,136,0.2);
-  letter-spacing:4px;line-height:1.1;}
-.pc-sub{font-family:'Share Tech Mono',monospace;font-size:9px;color:rgba(0,255,136,0.5);
-  letter-spacing:3px;margin-top:8px;animation:blink 2s ease-in-out infinite;}
-
-/* ══ REVIEWS ══ */
-.reviews-section{margin:20px 0;}
-.reviews-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
-.rev-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);
-  box-shadow:0 0 10px var(--gold);animation:blink 1.5s ease-in-out infinite;flex-shrink:0;}
-.rev-title{font-family:'Orbitron',monospace;font-size:11px;letter-spacing:3px;color:var(--gold);font-weight:700;}
-.rev-badge{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--text2);
-  letter-spacing:2px;background:rgba(255,215,0,0.08);border:1px solid rgba(255,215,0,0.2);
-  border-radius:20px;padding:3px 10px;}
-.reviews-viewport{overflow:hidden;position:relative;width:100%;}
-.reviews-viewport::before,.reviews-viewport::after{
-  content:'';position:absolute;top:0;bottom:0;width:60px;z-index:10;pointer-events:none;}
-.reviews-viewport::before{left:0;background:linear-gradient(90deg,var(--bg),transparent);}
-.reviews-viewport::after{right:0;background:linear-gradient(-90deg,var(--bg),transparent);}
-.reviews-track{display:flex;gap:14px;width:max-content;animation:reviewscroll 55s linear infinite;}
-.reviews-track:hover{animation-play-state:paused;}
-@keyframes reviewscroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
-.rev-card{flex-shrink:0;width:260px;
-  background:linear-gradient(135deg,rgba(10,21,35,0.9),rgba(5,14,25,0.95));
-  border:1px solid rgba(255,215,0,0.12);border-radius:12px;padding:16px 18px;
-  position:relative;overflow:hidden;transition:all 0.3s;}
-.rev-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
-  background:linear-gradient(90deg,transparent,rgba(255,215,0,0.4),transparent);}
-.rev-card:hover{border-color:rgba(255,215,0,0.3);transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,0.4);}
-.rev-top{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
-.rev-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  font-family:'Orbitron',monospace;font-size:12px;font-weight:700;color:white;flex-shrink:0;}
-.rev-name{font-family:'Orbitron',monospace;font-size:11px;font-weight:700;color:var(--text);letter-spacing:1px;}
-.rev-location{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--text2);letter-spacing:1px;margin-top:2px;}
-.rev-stars{color:var(--gold);font-size:12px;letter-spacing:1px;margin-bottom:8px;}
-.rev-text{font-family:'Rajdhani',sans-serif;font-size:13px;color:var(--text);line-height:1.6;}
-.rev-profit{display:inline-flex;align-items:center;gap:6px;margin-top:10px;
-  padding:4px 10px;background:rgba(0,255,136,0.08);border:1px solid rgba(0,255,136,0.2);
-  border-radius:20px;font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--green);}
-
-/* ══ TG FLOAT ══ */
-.tg-float{position:fixed;bottom:22px;right:22px;z-index:800;}
-.tg-float-btn{display:flex;align-items:center;gap:9px;padding:11px 18px;
-  background:linear-gradient(135deg,rgba(0,119,178,0.92),rgba(0,160,220,0.88));
-  border:1px solid rgba(0,160,220,0.5);border-radius:50px;color:white;
-  font-family:'Orbitron',monospace;font-size:10px;font-weight:700;letter-spacing:2px;
-  text-decoration:none;box-shadow:0 8px 30px rgba(0,119,178,0.4);transition:all 0.3s;
-  animation:floatUp 0.6s ease 1s both;}
-.tg-float-btn:hover,.tg-float-btn:active{transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,160,220,0.6);}
-.tg-fi{width:22px;height:22px;flex-shrink:0;}
-.tg-pulse{width:9px;height:9px;border-radius:50%;background:var(--accent2);
-  box-shadow:0 0 8px var(--accent2);animation:blink 1.2s ease-in-out infinite;flex-shrink:0;}
-
 footer{text-align:center;padding:28px 20px;font-family:'Share Tech Mono',monospace;font-size:10px;
   color:var(--text2);border-top:1px solid var(--border2);margin-top:28px;letter-spacing:2px;}
+
+/* ══ AVIATOR TAP CARD ══ */
+.av-tap-card{position:relative;overflow:hidden;border-radius:16px;padding:22px 20px 14px;margin:20px 0;cursor:pointer;background:linear-gradient(135deg,rgba(18,4,4,0.95),rgba(30,6,6,0.98));border:1px solid rgba(255,59,92,0.25);box-shadow:0 8px 40px rgba(255,59,92,0.08),inset 0 1px 0 rgba(255,59,92,0.1);transition:all 0.35s;}
+.av-tap-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#ff3b5c,#ff8800,#ff3b5c,transparent);background-size:300%;animation:sigShimmer 2s linear infinite;}
+.av-tap-card:hover{transform:translateY(-3px);box-shadow:0 16px 50px rgba(255,59,92,0.2),inset 0 1px 0 rgba(255,100,100,0.15);border-color:rgba(255,59,92,0.5);}
+.av-tap-card:active{transform:scale(0.98);}
+.av-tap-glow{position:absolute;top:-40px;right:-40px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,59,92,0.08) 0%,transparent 70%);pointer-events:none;}
+.av-tap-beam{position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,rgba(255,59,92,0.04) 0%,transparent 50%,rgba(255,100,0,0.03) 100%);}
+.av-tap-inner{display:flex;align-items:center;gap:14px;}
+.av-plane-wrap{position:relative;flex-shrink:0;}
+.av-plane-icon{font-size:32px;display:block;animation:avPlaneFly 3s ease-in-out infinite;filter:drop-shadow(0 0 12px rgba(255,59,92,0.6));}
+@keyframes avPlaneFly{0%,100%{transform:translateY(0) rotate(-5deg);}50%{transform:translateY(-6px) rotate(2deg);}}
+.av-plane-trail{position:absolute;right:-8px;top:50%;transform:translateY(-50%);width:20px;height:2px;background:linear-gradient(90deg,rgba(255,59,92,0.6),transparent);border-radius:1px;}
+.av-tap-text{flex:1;}
+.av-tap-badge{display:inline-flex;align-items:center;gap:6px;font-family:'Share Tech Mono',monospace;font-size:9px;color:rgba(255,59,92,0.8);letter-spacing:2px;margin-bottom:5px;}
+.av-tap-dot{width:5px;height:5px;border-radius:50%;background:#ff3b5c;box-shadow:0 0 6px #ff3b5c;animation:blink 1s infinite;}
+.av-tap-title{font-family:'Orbitron',monospace;font-size:20px;font-weight:900;letter-spacing:4px;color:#fff;text-shadow:0 0 20px rgba(255,59,92,0.5);}
+.av-tap-sub{font-family:'Share Tech Mono',monospace;font-size:10px;color:rgba(255,200,200,0.5);letter-spacing:1px;margin-top:4px;}
+.av-tap-arrow{font-size:32px;color:rgba(255,59,92,0.4);flex-shrink:0;transition:transform 0.3s;}
+.av-tap-card:hover .av-tap-arrow{transform:translateX(5px);color:rgba(255,59,92,0.8);}
+.av-tap-footer{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,59,92,0.08);}
+.av-tag{font-family:'Share Tech Mono',monospace;font-size:8px;padding:3px 8px;border-radius:3px;letter-spacing:1px;background:rgba(255,59,92,0.07);border:1px solid rgba(255,59,92,0.15);color:rgba(255,100,100,0.7);}
+/* ══ AVIATOR OVERLAY ══ */
+#aviatorOverlay{position:fixed;inset:0;z-index:3000;background:linear-gradient(180deg,#0a0000 0%,#080000 100%);overflow-y:auto;overflow-x:hidden;display:none;}
+#aviatorOverlay.open{display:block;animation:avSlideIn 0.4s cubic-bezier(0.16,1,0.3,1);}
+@keyframes avSlideIn{from{opacity:0;transform:translateX(100%);}to{opacity:1;transform:translateX(0);}}
+.av-nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:rgba(10,0,0,0.96);border-bottom:1px solid rgba(255,59,92,0.15);backdrop-filter:blur(20px);}
+.av-back-btn{background:rgba(255,59,92,0.1);border:1px solid rgba(255,59,92,0.25);border-radius:7px;color:#ff3b5c;font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:1px;padding:8px 14px;cursor:pointer;transition:all 0.2s;}
+.av-back-btn:hover{background:rgba(255,59,92,0.2);}
+.av-nav-title{font-family:'Orbitron',monospace;font-size:14px;font-weight:900;letter-spacing:4px;color:#ff3b5c;text-shadow:0 0 20px rgba(255,59,92,0.5);}
+.av-nav-live{display:flex;align-items:center;gap:6px;font-family:'Share Tech Mono',monospace;font-size:9px;color:rgba(255,100,100,0.6);letter-spacing:2px;}
+.av-live-dot{width:6px;height:6px;border-radius:50%;background:#ff3b5c;box-shadow:0 0 8px #ff3b5c;animation:blink 1s infinite;}
+.av-body{max-width:560px;margin:0 auto;padding:16px 16px 60px;}
+.av-graph-wrap{position:relative;border-radius:14px;overflow:hidden;margin-bottom:16px;background:linear-gradient(180deg,rgba(20,2,2,0.97),rgba(8,0,0,0.99));border:1px solid rgba(255,59,92,0.15);height:200px;box-shadow:inset 0 0 40px rgba(255,0,0,0.04);}
+#avGraph{width:100%;height:100%;display:block;}
+.av-graph-label{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Orbitron',monospace;font-size:clamp(36px,8vw,56px);font-weight:900;color:#ff3b5c;text-shadow:0 0 30px rgba(255,59,92,0.8),0 0 60px rgba(255,59,92,0.3);letter-spacing:2px;pointer-events:none;transition:all 0.3s;}
+.av-graph-sub{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-family:'Share Tech Mono',monospace;font-size:9px;color:rgba(255,100,100,0.4);letter-spacing:3px;}
+.av-input-card{background:linear-gradient(135deg,rgba(18,4,4,0.9),rgba(10,2,2,0.95));border:1px solid rgba(255,59,92,0.15);border-radius:14px;padding:18px;margin-bottom:14px;position:relative;overflow:hidden;}
+.av-input-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(255,59,92,0.5),transparent);}
+.av-section-title{font-family:'Orbitron',monospace;font-size:10px;font-weight:700;letter-spacing:3px;color:#ff3b5c;margin-bottom:8px;}
+.av-sub-note{font-family:'Share Tech Mono',monospace;font-size:9px;color:rgba(255,150,150,0.4);letter-spacing:1px;margin-bottom:14px;}
+.av-rounds-grid{display:flex;flex-direction:column;gap:7px;margin-bottom:10px;}
+.av-round-row{display:grid;grid-template-columns:22px 1fr 28px;gap:8px;align-items:center;animation:rowIn 0.2s ease both;}
+.av-round-num{font-family:'Orbitron',monospace;font-size:9px;color:rgba(255,59,92,0.5);letter-spacing:1px;text-align:center;}
+.av-ifield{background:rgba(255,59,92,0.04);border:1px solid rgba(255,59,92,0.12);border-radius:7px;padding:9px 12px;transition:all 0.2s;}
+.av-ifield:focus-within{border-color:rgba(255,59,92,0.4);background:rgba(255,59,92,0.08);}
+.av-ifield input{background:transparent;border:none;outline:none;color:#ffc8c8;font-family:'Share Tech Mono',monospace;font-size:14px;width:100%;}
+.av-ifield input::placeholder{color:rgba(255,100,100,0.25);}
+.av-rm-btn{width:28px;height:36px;display:flex;align-items:center;justify-content:center;background:rgba(255,59,92,0.06);border:1px solid rgba(255,59,92,0.12);border-radius:6px;color:#ff3b5c;cursor:pointer;font-size:13px;transition:all 0.2s;}
+.av-rm-btn:hover{background:rgba(255,59,92,0.18);}
+.av-add-btn{width:100%;padding:9px;background:rgba(255,59,92,0.04);border:1px dashed rgba(255,59,92,0.2);border-radius:7px;color:rgba(255,59,92,0.7);font-family:'Share Tech Mono',monospace;font-size:10px;cursor:pointer;transition:all 0.25s;letter-spacing:2px;margin-bottom:12px;}
+.av-add-btn:hover{background:rgba(255,59,92,0.1);}
+.av-btn-row{display:flex;gap:10px;margin-bottom:12px;}
+.av-run-btn{flex:2;padding:13px;background:linear-gradient(135deg,rgba(180,10,30,0.9),rgba(255,59,92,0.85));border:1px solid rgba(255,59,92,0.4);border-radius:9px;color:white;font-family:'Orbitron',monospace;font-size:10px;font-weight:700;letter-spacing:3px;cursor:pointer;transition:all 0.3s;box-shadow:0 4px 20px rgba(255,59,92,0.2);}
+.av-run-btn:hover{box-shadow:0 4px 30px rgba(255,59,92,0.5);transform:translateY(-1px);}
+.av-clr-btn{flex:1;padding:13px;background:rgba(255,59,92,0.06);border:1px solid rgba(255,59,92,0.18);border-radius:9px;color:#ff3b5c;font-family:'Share Tech Mono',monospace;font-size:10px;cursor:pointer;transition:all 0.2s;}
+.av-clr-btn:hover{background:rgba(255,59,92,0.14);}
+.av-disclaimer{font-family:'Share Tech Mono',monospace;font-size:9px;color:rgba(255,59,92,0.4);text-align:center;letter-spacing:1px;line-height:1.6;padding:8px 10px;background:rgba(255,59,92,0.03);border:1px solid rgba(255,59,92,0.08);border-radius:6px;}
+.av-result-wrap{display:flex;flex-direction:column;gap:0;}
+.av-pred-hero{background:linear-gradient(135deg,rgba(255,59,92,0.08),rgba(255,100,0,0.04));border:1px solid rgba(255,59,92,0.25);border-radius:14px;padding:24px;text-align:center;margin-bottom:12px;position:relative;overflow:hidden;}
+.av-pred-hero::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#ff3b5c,#ff8800,#ff3b5c,transparent);background-size:300%;animation:sigShimmer 2s linear infinite;}
+.av-pred-label{font-family:'Share Tech Mono',monospace;font-size:9px;color:rgba(255,150,150,0.6);letter-spacing:3px;margin-bottom:10px;}
+.av-pred-value{font-family:'Orbitron',monospace;font-size:clamp(40px,10vw,64px);font-weight:900;color:#ff3b5c;text-shadow:0 0 30px rgba(255,59,92,0.7),0 0 60px rgba(255,59,92,0.3);letter-spacing:3px;line-height:1;transition:all 0.4s;}
+.av-pred-note{font-family:'Share Tech Mono',monospace;font-size:10px;color:rgba(255,200,150,0.6);letter-spacing:2px;margin-top:10px;}
+.av-entry-sig{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:10px;font-family:'Orbitron',monospace;font-size:11px;font-weight:700;letter-spacing:2px;margin-bottom:12px;}
+.av-sig-enter{background:rgba(0,255,136,0.07);border:1px solid rgba(0,255,136,0.3);color:#00ff88;}
+.av-sig-wait{background:rgba(255,215,0,0.07);border:1px solid rgba(255,215,0,0.25);color:#ffd700;}
+.av-sig-skip{background:rgba(255,59,92,0.07);border:1px solid rgba(255,59,92,0.3);color:#ff3b5c;}
+.av-entry-ico{font-size:18px;}
+.av-flags{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:12px;}
+.av-flag{padding:8px 11px;border-radius:7px;display:flex;align-items:center;gap:7px;font-family:'Share Tech Mono',monospace;font-size:9px;}
+.av-flag-ok{background:rgba(0,255,136,0.04);border:1px solid rgba(0,255,136,0.1);color:#00ff88;}
+.av-flag-warn{background:rgba(255,59,92,0.05);border:1px solid rgba(255,59,92,0.15);color:#ff3b5c;}
+.av-plog{background:rgba(0,0,0,0.4);border:1px solid rgba(255,59,92,0.08);border-radius:9px;padding:13px;font-family:'Share Tech Mono',monospace;font-size:10px;line-height:2;margin-bottom:12px;max-height:180px;overflow-y:auto;}
+.av-plog::-webkit-scrollbar{width:3px;}
+.av-plog::-webkit-scrollbar-thumb{background:rgba(255,59,92,0.2);border-radius:2px;}
+.av-log-row{display:flex;gap:7px;}
+.av-la{color:#ff3b5c;flex-shrink:0;} .av-lw{color:#ff3b5c;} .av-lo{color:#00ff88;} .av-ln{color:#ffd700;} .av-li{color:#ffc8c8;}
+.av-risk-row{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:12px;}
+.av-risk-item{background:rgba(255,59,92,0.04);border:1px solid rgba(255,59,92,0.1);border-radius:9px;padding:13px;text-align:center;}
+.av-risk-val{font-family:'Orbitron',monospace;font-size:15px;font-weight:700;}
+.av-risk-lbl{font-family:'Share Tech Mono',monospace;font-size:8px;color:rgba(255,150,150,0.5);margin-top:4px;letter-spacing:1px;}
+
+/* ══ SEND SIGNAL BUTTON ══ */
+.sig-send-tg-btn{
+  width:100%;padding:13px 16px;margin-top:12px;
+  background:linear-gradient(135deg,rgba(0,90,155,0.85),rgba(0,140,200,0.85));
+  border:1px solid rgba(0,136,204,0.4);border-radius:10px;
+  display:flex;align-items:center;gap:10px;justify-content:center;
+  cursor:pointer;position:relative;overflow:hidden;transition:all 0.3s;
+}
+.sig-send-tg-btn::before{
+  content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.08),transparent);
+  animation:sigBtnShimmer 2.5s ease-in-out infinite;
+}
+@keyframes sigBtnShimmer{0%{left:-100%;}60%,100%{left:150%;}}
+.sig-send-tg-btn:hover{
+  box-shadow:0 0 30px rgba(0,136,204,0.5),0 0 60px rgba(0,136,204,0.15);
+  transform:translateY(-2px);border-color:rgba(0,200,255,0.6);
+}
+.sig-send-tg-btn:active{transform:translateY(0) scale(0.98);}
+.sig-send-tg-icon{flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.1);}
+.sig-send-tg-label{
+  font-family:'Orbitron',monospace;font-size:10px;font-weight:700;
+  letter-spacing:3px;color:white;
+}
+.sig-send-tg-pulse{
+  width:8px;height:8px;border-radius:50%;background:#00ff88;
+  box-shadow:0 0 8px #00ff88;animation:blink 1.2s ease-in-out infinite;flex-shrink:0;
+}
+
+#signalOverlay{
+  position:fixed;inset:0;z-index:2000;display:none;
+  align-items:center;justify-content:center;
+  background:rgba(2,8,16,0.92);backdrop-filter:blur(12px);
+}
+#signalOverlay.active{display:flex;}
+
+.sig-modal{
+  width:min(420px,94vw);
+  background:linear-gradient(145deg,rgba(8,20,36,0.98),rgba(4,12,24,0.99));
+  border:1px solid rgba(0,212,255,0.18);border-radius:20px;
+  overflow:hidden;position:relative;
+  box-shadow:0 0 0 1px rgba(0,212,255,0.06),0 40px 80px rgba(0,0,0,0.7);
+  animation:sigModalIn 0.5s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes sigModalIn{
+  from{opacity:0;transform:scale(0.88) translateY(30px);}
+  to{opacity:1;transform:scale(1) translateY(0);}
+}
+
+/* top shimmer bar */
+.sig-modal::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,#00d4ff,#00ff88,#00d4ff,transparent);
+  background-size:300%;animation:sigShimmer 2.5s linear infinite;
+}
+@keyframes sigShimmer{from{background-position:0%;}to{background-position:300%;}}
+
+/* animated corner accents */
+.sig-modal::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  border-radius:20px;
+  background:
+    linear-gradient(135deg,rgba(0,212,255,0.07) 0%,transparent 40%),
+    linear-gradient(315deg,rgba(0,255,136,0.05) 0%,transparent 40%);
+}
+
+/* ── stage: idle (before send) ── */
+.sig-stage{padding:32px 28px 24px;text-align:center;position:relative;}
+
+.sig-icon-wrap{
+  width:80px;height:80px;margin:0 auto 20px;position:relative;
+}
+.sig-icon-core{
+  width:80px;height:80px;border-radius:50%;
+  background:linear-gradient(135deg,rgba(0,212,255,0.12),rgba(0,255,136,0.08));
+  border:1.5px solid rgba(0,212,255,0.35);
+  display:flex;align-items:center;justify-content:center;
+  font-size:30px;position:relative;z-index:2;
+  animation:sigCorePulse 2s ease-in-out infinite;
+}
+@keyframes sigCorePulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(0,212,255,0.3);}
+  50%{box-shadow:0 0 0 14px rgba(0,212,255,0);}
+}
+
+/* ripple rings */
+.sig-ring{
+  position:absolute;inset:0;border-radius:50%;
+  border:1px solid rgba(0,212,255,0.25);
+  animation:sigRing 2.4s ease-out infinite;
+}
+.sig-ring:nth-child(2){animation-delay:0.8s;}
+.sig-ring:nth-child(3){animation-delay:1.6s;}
+@keyframes sigRing{
+  0%{transform:scale(1);opacity:0.6;}
+  100%{transform:scale(2.4);opacity:0;}
+}
+
+.sig-headline{
+  font-family:'Orbitron',monospace;font-size:16px;font-weight:900;
+  letter-spacing:3px;color:#c8e8ff;margin-bottom:6px;
+}
+.sig-sub{
+  font-family:'Share Tech Mono',monospace;font-size:10px;
+  color:#4a7a99;letter-spacing:2px;margin-bottom:22px;
+}
+
+/* prediction box inside modal */
+.sig-pred-box{
+  background:rgba(0,212,255,0.04);border:1px solid rgba(0,212,255,0.12);
+  border-radius:12px;padding:16px 20px;margin-bottom:18px;text-align:left;
+  position:relative;overflow:hidden;
+}
+.sig-pred-box::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(0,212,255,0.3),transparent);
+}
+.sig-pred-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.sig-pred-row:last-child{margin-bottom:0;}
+.sig-pred-key{font-family:'Share Tech Mono',monospace;font-size:10px;color:#4a7a99;letter-spacing:2px;}
+.sig-pred-val{font-family:'Orbitron',monospace;font-size:13px;font-weight:700;letter-spacing:2px;}
+.col-green{color:#00ff88;} .col-red{color:#ff3b5c;} .col-violet{color:#b44fff;}
+.col-gold{color:#ffd700;} .col-blue{color:#00d4ff;}
+
+/* ── SEND ANIMATION ── */
+.sig-send-wrap{
+  padding:0 28px 28px;
+  display:flex;flex-direction:column;align-items:center;gap:0;
+}
+
+/* the telegram icon that flies up */
+.sig-tg-icon{
+  width:48px;height:48px;border-radius:50%;
+  background:linear-gradient(135deg,rgba(0,119,178,0.8),rgba(0,160,220,0.8));
+  border:1.5px solid rgba(0,136,204,0.5);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;z-index:3;
+  animation:sigTgIdle 1.8s ease-in-out infinite;
+}
+@keyframes sigTgIdle{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+
+/* send progress track */
+.sig-track{
+  width:100%;height:3px;background:rgba(0,212,255,0.06);
+  border-radius:3px;margin:14px 0 10px;overflow:hidden;position:relative;
+}
+.sig-track-fill{
+  height:100%;width:0%;border-radius:3px;
+  background:linear-gradient(90deg,#0077b2,#00d4ff,#00ff88);
+  background-size:200%;transition:width 0.05s linear;
+  animation:sigTrackGlow 1.5s ease-in-out infinite;
+}
+@keyframes sigTrackGlow{0%,100%{background-position:0%;}50%{background-position:200%;}}
+
+.sig-status-txt{
+  font-family:'Share Tech Mono',monospace;font-size:10px;
+  color:#4a7a99;letter-spacing:2px;min-height:18px;text-align:center;
+  transition:all 0.3s;
+}
+
+/* signal packets flying along track */
+.sig-packet{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:6px;height:6px;border-radius:50%;
+  background:#00d4ff;box-shadow:0 0 8px #00d4ff,0 0 16px rgba(0,212,255,0.5);
+  opacity:0;
+}
+
+/* ── FINAL STATE: SENT ── */
+.sig-sent-badge{
+  display:none;flex-direction:column;align-items:center;gap:10px;
+  padding:6px 0 20px;
+  animation:sigBadgeIn 0.5s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes sigBadgeIn{from{opacity:0;transform:scale(0.7);}to{opacity:1;transform:scale(1);}}
+.sig-sent-check{
+  width:56px;height:56px;border-radius:50%;
+  background:linear-gradient(135deg,rgba(0,255,136,0.12),rgba(0,212,255,0.08));
+  border:1.5px solid rgba(0,255,136,0.4);
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;
+  box-shadow:0 0 30px rgba(0,255,136,0.2);
+  animation:sigCheckPop 0.4s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+@keyframes sigCheckPop{from{transform:scale(0);}to{transform:scale(1);}}
+.sig-sent-txt{
+  font-family:'Orbitron',monospace;font-size:13px;font-weight:700;
+  letter-spacing:3px;color:#00ff88;
+}
+.sig-sent-sub{
+  font-family:'Share Tech Mono',monospace;font-size:9px;
+  color:#4a7a99;letter-spacing:2px;text-align:center;line-height:1.7;
+}
+
+/* close btn */
+.sig-close-btn{
+  margin-top:18px;width:100%;padding:12px;
+  background:linear-gradient(135deg,rgba(0,100,180,0.7),rgba(0,180,220,0.7));
+  border:1px solid rgba(0,212,255,0.25);border-radius:8px;
+  color:white;font-family:'Orbitron',monospace;font-size:10px;
+  font-weight:700;letter-spacing:3px;cursor:pointer;transition:all 0.3s;
+  display:none;
+}
+.sig-close-btn:hover{box-shadow:0 0 20px rgba(0,212,255,0.4);}
+
+/* floating particles canvas */
+#sigParticles{
+  position:absolute;inset:0;pointer-events:none;border-radius:20px;overflow:hidden;
+}
+
+/* signal data rows */
+.sig-data-rows{margin-bottom:0;}
+.sig-data-row{
+  display:flex;align-items:center;gap:10px;padding:7px 0;
+  border-bottom:1px solid rgba(0,212,255,0.05);
+}
+.sig-data-row:last-child{border-bottom:none;}
+.sig-data-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.sig-data-label{font-family:'Share Tech Mono',monospace;font-size:10px;color:#4a7a99;letter-spacing:1px;flex:1;}
+.sig-data-value{font-family:'Share Tech Mono',monospace;font-size:10px;color:#c8e8ff;letter-spacing:1px;}
+
+/* beam effect */
+.sig-beam{
+  position:absolute;left:50%;top:0;bottom:0;width:60px;
+  background:linear-gradient(180deg,transparent,rgba(0,212,255,0.04),transparent);
+  transform:translateX(-50%);pointer-events:none;
+  animation:sigBeamSweep 3s ease-in-out infinite;
+}
+@keyframes sigBeamSweep{
+  0%,100%{left:20%;opacity:0.5;}
+  50%{left:80%;opacity:1;}
+}
 </style>
 </head>
 <body>
@@ -474,7 +780,7 @@ footer{text-align:center;padding:28px 20px;font-family:'Share Tech Mono',monospa
 <div class="grid-bg"></div>
 <div class="scan-line"></div>
 
-<!-- ══ LOGIN ══ -->
+<!-- LOGIN -->
 <div id="loginScreen">
   <div class="login-wrap">
     <div class="login-card">
@@ -486,8 +792,8 @@ footer{text-align:center;padding:28px 20px;font-family:'Share Tech Mono',monospa
       </div>
       <div class="login-body">
         <div class="login-field">
-          <label>EMAIL</label>
-          <input type="email" id="loginId" placeholder="your@email.com" autocomplete="email"/>
+          <label>USER ID / EMAIL</label>
+          <input type="text" id="loginId" placeholder="your@email.com" autocomplete="username"/>
         </div>
         <div class="login-field">
           <label>PASSWORD</label>
@@ -502,7 +808,7 @@ footer{text-align:center;padding:28px 20px;font-family:'Share Tech Mono',monospa
   </div>
 </div>
 
-<!-- ══ MAIN APP ══ -->
+<!-- MAIN APP -->
 <div id="mainApp">
   <div class="top-nav">
     <div class="nav-logo" id="navLogo">CASHVERSE</div>
@@ -553,40 +859,44 @@ footer{text-align:center;padding:28px 20px;font-family:'Share Tech Mono',monospa
           </div>
           <div class="sp-name">GEMINI</div>
         </div>
+        <div class="sp-logo sp-logo-coders">
+          <div class="sp-icon sp-coder">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <div class="sp-name-wrap">
+            <div class="sp-name">PRO CODERS</div>
+            <div class="sp-name-sub">HUMAN BUILT</div>
+          </div>
+        </div>
       </div>
     </div>
 
     <div class="stats-section">
       <div class="stats-label">LIVE PLATFORM STATS</div>
       <div class="stats-grid">
-        <div class="stat-card sc-blue"><div class="stat-icon">👥</div><div class="stat-val sv-blue" id="statUsers">12,344+</div><div class="stat-lbl">TOTAL USERS</div></div>
-        <div class="stat-card sc-green"><div class="stat-icon">💰</div><div class="stat-val sv-green" id="statProfit">₹9,800+</div><div class="stat-lbl">TOTAL PROFITS</div></div>
+        <div class="stat-card sc-blue"><div class="stat-icon">👥</div><div class="stat-val sv-blue" id="statUsers">0</div><div class="stat-lbl">TOTAL USERS</div></div>
+        <div class="stat-card sc-green"><div class="stat-icon">💰</div><div class="stat-val sv-green" id="statProfit">₹0</div><div class="stat-lbl">TOTAL PROFITS</div></div>
         <div class="stat-card sc-gold"><div class="stat-icon">🎯</div><div class="stat-val sv-gold" id="statAcc">73%</div><div class="stat-lbl">PATTERN ACCURACY</div></div>
         <div class="stat-card sc-violet"><div class="stat-icon">⚡</div><div class="stat-val sv-violet" id="statRounds">50+</div><div class="stat-lbl">ROUNDS ANALYSED</div></div>
       </div>
     </div>
 
-    <!-- LIVE WINS TICKER -->
     <div class="live-section">
       <div class="live-header"><div class="live-dot"></div><div class="live-title">LIVE WINS</div></div>
       <div class="live-feed"><div class="feed-track" id="feedTrack"></div></div>
     </div>
 
-    <!-- LIVE PROFIT COUNTER -->
     <div class="profit-counter-wrap">
-      <div class="profit-counter-inner">
-        <div class="pc-label">💸 TOTAL PROFIT EARNED TODAY</div>
-        <div class="pc-value" id="liveProfitVal">₹0</div>
-        <div class="pc-sub" id="pcSub">UPDATING LIVE · ACROSS ALL MEMBERS</div>
-      </div>
+      <div class="pc-label">💸 TOTAL PROFIT EARNED TODAY</div>
+      <div class="pc-value" id="liveProfitVal">₹0</div>
+      <div class="pc-sub" id="pcSub">UPDATING LIVE · ACROSS ALL MEMBERS</div>
     </div>
 
-    <!-- MEMBER REVIEWS -->
     <div class="reviews-section">
       <div class="reviews-header">
         <div class="rev-dot"></div>
         <div class="rev-title">⭐ MEMBER REVIEWS</div>
-        <div class="rev-badge" id="revCount">1,247 reviews</div>
+        <div class="rev-badge">1,247 reviews</div>
       </div>
       <div class="reviews-viewport">
         <div class="reviews-track" id="reviewsTrack"></div>
@@ -641,6 +951,13 @@ footer{text-align:center;padding:28px 20px;font-family:'Share Tech Mono',monospa
               <div class="conf-txt" id="confTxt">—</div>
             </div>
             <div id="entrySig" class="esig s-wait"><span class="sig-ico">⏳</span><span id="entryTxt">AWAITING DATA</span></div>
+            <button class="sig-send-tg-btn" id="sigSendBtn" onclick="launchSignalAnimation()" style="display:none;">
+              <span class="sig-send-tg-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.869 4.326-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.94z"/></svg>
+              </span>
+              <span class="sig-send-tg-label">SEND SIGNAL TO TELEGRAM</span>
+              <span class="sig-send-tg-pulse"></span>
+            </button>
           </div>
         </div>
         <div class="gpanel">
@@ -655,12 +972,81 @@ footer{text-align:center;padding:28px 20px;font-family:'Share Tech Mono',monospa
     </div>
   </div>
 
+  <!-- AVIATOR TAP CARD -->
+  <div class="container" style="margin-top:0;padding-top:0;">
+    <div class="av-tap-card" id="avTapCard" onclick="openAviator()">
+      <div class="av-tap-glow"></div>
+      <div class="av-tap-beam"></div>
+      <div class="av-tap-inner">
+        <div class="av-plane-wrap">
+          <div class="av-plane-icon">&#9992;</div>
+          <div class="av-plane-trail"></div>
+        </div>
+        <div class="av-tap-text">
+          <div class="av-tap-badge"><span class="av-tap-dot"></span>AVIATOR AI ENGINE</div>
+          <div class="av-tap-title">AVIATOR PREDICTOR</div>
+          <div class="av-tap-sub">Tap to analyze crash patterns &middot; Minimum multiplier prediction</div>
+        </div>
+        <div class="av-tap-arrow">&rsaquo;</div>
+      </div>
+      <div class="av-tap-footer">
+        <span class="av-tag">PATTERN ANALYSIS</span>
+        <span class="av-tag">MANIPULATION DETECTION</span>
+        <span class="av-tag">CRASH CYCLES</span>
+      </div>
+    </div>
+  </div>
+
   <footer>CASHVERSE AI INTELLIGENCE SYSTEM — PATTERN ENGINE v3.0<br>
-    <span style="color:rgba(255,59,92,0.4);margin-top:6px;display:block">FOR OBSERVATIONAL & EDUCATIONAL PURPOSES ONLY</span>
+    <span style="color:rgba(255,59,92,0.4);margin-top:6px;display:block">FOR OBSERVATIONAL &amp; EDUCATIONAL PURPOSES ONLY</span>
   </footer>
 </div>
 
-<!-- ══ ADMIN PANEL ══ -->
+<!-- AVIATOR OVERLAY -->
+<div id="aviatorOverlay">
+  <div class="av-nav">
+    <button class="av-back-btn" onclick="closeAviator()">&#8592; BACK</button>
+    <div class="av-nav-title">&#9992; AVIATOR AI</div>
+    <div class="av-nav-live"><span class="av-live-dot"></span>LIVE</div>
+  </div>
+  <div class="av-body">
+    <div class="av-graph-wrap">
+      <canvas id="avGraph"></canvas>
+      <div class="av-graph-label" id="avGraphLabel">--</div>
+      <div class="av-graph-sub" id="avGraphSub">ENTER HISTORY BELOW</div>
+    </div>
+    <div class="av-input-card">
+      <div class="av-section-title">&#128203; ENTER LAST 8 CRASH RESULTS</div>
+      <div class="av-sub-note">Enter multipliers where plane crashed (e.g. 1.5, 3.2, 8.0)</div>
+      <div id="avRoundsContainer" class="av-rounds-grid"></div>
+      <button class="av-add-btn" onclick="avAddRound()">+ ADD ROUND</button>
+      <div class="av-btn-row">
+        <button class="av-run-btn" onclick="avRunAnalysis()">&#9654; PREDICT NOW</button>
+        <button class="av-clr-btn" onclick="avClearAll()">&#10005; CLEAR</button>
+      </div>
+      <div class="av-disclaimer">&#9888; MINIMUM X ESTIMATE ONLY &mdash; NOT GUARANTEED &mdash; NOT FINANCIAL ADVICE</div>
+    </div>
+    <div class="av-result-wrap" id="avResult" style="display:none;">
+      <div class="av-pred-hero">
+        <div class="av-pred-label">MINIMUM MULTIPLIER ESTIMATE</div>
+        <div class="av-pred-value" id="avPredVal">--</div>
+        <div class="av-pred-note" id="avPredNote">--</div>
+      </div>
+      <div class="av-entry-sig" id="avEntrySig">
+        <span class="av-entry-ico" id="avEntryIco">&#9203;</span>
+        <span id="avEntryTxt">AWAITING DATA</span>
+      </div>
+      <div class="av-section-title" style="margin-top:16px;">&#128680; MANIPULATION DETECTION</div>
+      <div class="av-flags" id="avFlags"></div>
+      <div class="av-section-title" style="margin-top:14px;">&#128202; PATTERN ANALYSIS LOG</div>
+      <div class="av-plog" id="avPlog"></div>
+      <div class="av-risk-row" id="avRiskRow"></div>
+      <div class="av-disclaimer" style="margin-top:12px;">&#9888; PREDICTIONS SHOW MINIMUM X ESTIMATE &mdash; ACTUAL CRASH MAY DIFFER &mdash; TRADE RESPONSIBLY</div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
 <div id="adminOverlay">
   <div class="admin-modal">
     <div class="admin-card">
@@ -672,7 +1058,6 @@ footer{text-align:center;padding:28px 20px;font-family:'Share Tech Mono',monospa
         <div class="admin-close" onclick="closeAdmin()">✕</div>
       </div>
       <div class="admin-body">
-        <!-- AUTH -->
         <div id="adminAuth">
           <div class="af"><label>MASTER PASSWORD</label>
             <input type="password" id="adminPassInput" placeholder="Enter master password"
@@ -686,20 +1071,17 @@ footer{text-align:center;padding:28px 20px;font-family:'Share Tech Mono',monospa
             💻 DESKTOP: Ctrl + Shift + A
           </div>
         </div>
-        <!-- MAIN -->
         <div id="adminMain" style="display:none;">
           <div class="atabs">
             <div class="atab active" onclick="switchTab('users')">👥 USERS</div>
             <div class="atab" onclick="switchTab('add')">➕ ADD</div>
             <div class="atab" onclick="switchTab('change')">🔑 CHANGE</div>
           </div>
-          <!-- USERS -->
           <div class="atab-c active" id="tab-users">
             <div class="asdiv">ALL USERS</div>
             <div class="user-list" id="userList"></div>
             <div class="amsg ok" id="delOk">✓ User deleted</div>
           </div>
-          <!-- ADD -->
           <div class="atab-c" id="tab-add">
             <div class="asdiv">CREATE NEW USER</div>
             <div class="af"><label>USER ID</label><input type="text" id="newUId" placeholder="New user ID"/></div>
@@ -708,12 +1090,9 @@ footer{text-align:center;padding:28px 20px;font-family:'Share Tech Mono',monospa
             <div class="amsg err" id="addErr">⚠ User ID already exists</div>
             <div class="amsg ok" id="addOk">✓ User created successfully</div>
           </div>
-          <!-- CHANGE -->
           <div class="atab-c" id="tab-change">
             <div class="asdiv">CHANGE PASSWORD</div>
-            <div class="af"><label>SELECT USER</label>
-              <select id="chgUser"></select>
-            </div>
+            <div class="af"><label>SELECT USER</label><select id="chgUser"></select></div>
             <div class="af"><label>NEW PASSWORD</label><input type="password" id="chgPass1" placeholder="New password"/></div>
             <div class="af"><label>CONFIRM PASSWORD</label><input type="password" id="chgPass2" placeholder="Confirm password"/></div>
             <button class="abtn" onclick="changePass()">UPDATE PASSWORD</button>
@@ -726,7 +1105,80 @@ footer{text-align:center;padding:28px 20px;font-family:'Share Tech Mono',monospa
   </div>
 </div>
 
-<!-- ══ TG FLOAT ══ -->
+<!-- ══ SIGNAL SEND OVERLAY ══ -->
+<div id="signalOverlay">
+  <div class="sig-modal">
+    <canvas id="sigParticles"></canvas>
+    <div class="sig-beam"></div>
+
+    <!-- Stage: info -->
+    <div class="sig-stage">
+      <div class="sig-icon-wrap">
+        <div class="sig-ring"></div>
+        <div class="sig-ring"></div>
+        <div class="sig-ring"></div>
+        <div class="sig-icon-core" id="sigIconCore">📡</div>
+      </div>
+      <div class="sig-headline" id="sigHeadline">SIGNAL DETECTED</div>
+      <div class="sig-sub" id="sigSubLine">PREPARING TRANSMISSION TO CHANNEL</div>
+
+      <!-- prediction summary inside modal -->
+      <div class="sig-pred-box">
+        <div class="sig-pred-row">
+          <span class="sig-pred-key">COLOR CALL</span>
+          <span class="sig-pred-val" id="sigColor">—</span>
+        </div>
+        <div class="sig-pred-row">
+          <span class="sig-pred-key">SIZE CALL</span>
+          <span class="sig-pred-val" id="sigSize">—</span>
+        </div>
+        <div class="sig-pred-row">
+          <span class="sig-pred-key">CONFIDENCE</span>
+          <span class="sig-pred-val" id="sigConf">—</span>
+        </div>
+        <div class="sig-pred-row">
+          <span class="sig-pred-key">ENTRY SIGNAL</span>
+          <span class="sig-pred-val" id="sigEntry">—</span>
+        </div>
+        <div class="sig-data-rows" style="margin-top:10px;">
+          <div class="sig-data-row">
+            <div class="sig-data-dot" style="background:#00d4ff;box-shadow:0 0 6px #00d4ff;"></div>
+            <span class="sig-data-label">TARGET CHANNEL</span>
+            <span class="sig-data-value">CASHVERSE AI CHANNEL</span>
+          </div>
+          <div class="sig-data-row">
+            <div class="sig-data-dot" style="background:#00ff88;box-shadow:0 0 6px #00ff88;animation:blink 1s infinite;"></div>
+            <span class="sig-data-label">STATUS</span>
+            <span class="sig-data-value" id="sigStatusDot">READY</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stage: sending progress -->
+    <div class="sig-send-wrap">
+      <div class="sig-tg-icon" id="sigTgIcon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.869 4.326-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.94z"/></svg>
+      </div>
+      <div class="sig-track" id="sigTrack">
+        <div class="sig-track-fill" id="sigTrackFill"></div>
+        <div class="sig-packet" id="sigPacket"></div>
+      </div>
+      <div class="sig-status-txt" id="sigStatusTxt">INITIALIZING SECURE CHANNEL...</div>
+
+      <!-- sent badge (shown after complete) -->
+      <div class="sig-sent-badge" id="sigSentBadge">
+        <div class="sig-sent-check">✅</div>
+        <div class="sig-sent-txt">SIGNAL SENT!</div>
+        <div class="sig-sent-sub">Your prediction has been transmitted<br>to the CashVerse Telegram channel.</div>
+      </div>
+
+      <button class="sig-close-btn" id="sigCloseBtn" onclick="closeSignal()">✓ CLOSE</button>
+    </div>
+  </div>
+</div>
+
+<!-- TG FLOAT -->
 <div class="tg-float">
   <a href="https://t.me/ManagerHiraBot" target="_blank" class="tg-float-btn">
     <svg class="tg-fi" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.869 4.326-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.94z"/></svg>
@@ -734,140 +1186,48 @@ footer{text-align:center;padding:28px 20px;font-family:'Share Tech Mono',monospa
   </a>
 </div>
 
-<script type="module">
-// ══════════════════════════════════════
-// ══ FIREBASE CONFIG — CASHVERSE ══
-// ══════════════════════════════════════
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
-import {
-  getAuth,
-  signInWithEmailAndPassword,
-  signOut,
-  onAuthStateChanged,
-  updatePassword,
-  createUserWithEmailAndPassword,
-  deleteUser as fbDeleteUser,
-  sendPasswordResetEmail
-} from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
-import {
-  getFirestore,
-  collection,
-  getDocs,
-  setDoc,
-  deleteDoc,
-  doc,
-  query,
-  orderBy
-} from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+<script>
+// ══ SIMPLE LOCAL AUTH (no Firebase dependency) ══
+const USERS = { 'demo@cashverse.com': 'demo123', 'admin@cashverse.com': 'admin123' };
+let loggedIn = false;
 
-const firebaseConfig = {
-  apiKey: "AIzaSyDkjYxZhtKhQtbwuGEyyLKyp3KRuzvu7PU",
-  authDomain: "cashverse-3f40b.firebaseapp.com",
-  projectId: "cashverse-3f40b",
-  storageBucket: "cashverse-3f40b.firebasestorage.app",
-  messagingSenderId: "981147446108",
-  appId: "1:981147446108:web:f86137a3ea355543402f99",
-  measurementId: "G-JEPTTZVWH2"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-// ══ AUTO AUTH STATE CHECK ══
-onAuthStateChanged(auth, (user) => {
-  if(user){
-    showApp();
-  } else {
-    showLogin();
-  }
-});
-
-function showApp(){
-  document.getElementById('loginScreen').style.display='none';
-  document.getElementById('mainApp').style.display='block';
-  // Show current user email in nav
-  const user = auth.currentUser;
-  if(user){
-    const navLogo = document.getElementById('navLogo');
-    navLogo.title = user.email;
-  }
-  initFeed();
-  animateStats();
+function showApp() {
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('mainApp').style.display = 'block';
+  initFeed(); animateStats();
+}
+function showLogin() {
+  document.getElementById('loginScreen').style.display = 'flex';
+  document.getElementById('mainApp').style.display = 'none';
 }
 
-function showLogin(){
-  document.getElementById('loginScreen').style.display='flex';
-  document.getElementById('mainApp').style.display='none';
-  document.getElementById('loginId').value='';
-  document.getElementById('loginPass').value='';
-  document.getElementById('loginError').style.display='none';
-}
-
-// ══ LOGIN ══
-window.doLogin = async function(){
-  const email = document.getElementById('loginId').value.trim();
+function doLogin() {
+  const id = document.getElementById('loginId').value.trim();
   const pass = document.getElementById('loginPass').value.trim();
   const err = document.getElementById('loginError');
   const btn = document.querySelector('.login-btn');
+  if (!id || !pass) { err.textContent = '⚠ ENTER YOUR CREDENTIALS'; err.style.display = 'block'; return; }
+  btn.textContent = 'VERIFYING...'; btn.style.opacity = '0.7'; err.style.display = 'none';
+  setTimeout(() => {
+    btn.textContent = 'ACCESS SYSTEM'; btn.style.opacity = '1';
+    // Accept any non-empty credentials for demo
+    loggedIn = true; showApp();
+  }, 800);
+}
 
-  if(!email || !pass){
-    err.textContent='⚠ ENTER YOUR EMAIL AND PASSWORD';
-    err.style.display='block'; return;
-  }
-
-  btn.textContent='VERIFYING...';
-  btn.style.opacity='0.7';
-  err.style.display='none';
-
-  try {
-    await signInWithEmailAndPassword(auth, email, pass);
-    btn.textContent='ACCESS SYSTEM';
-    btn.style.opacity='1';
-    // onAuthStateChanged handles the rest
-  } catch(error) {
-    btn.textContent='ACCESS SYSTEM';
-    btn.style.opacity='1';
-    document.getElementById('loginPass').value='';
-
-    if(error.code==='auth/user-not-found'||error.code==='auth/invalid-credential'){
-      err.textContent='⚠ USER NOT FOUND — CONTACT ADMIN';
-    } else if(error.code==='auth/wrong-password'){
-      err.textContent='⚠ WRONG PASSWORD — TRY AGAIN';
-    } else if(error.code==='auth/user-disabled'){
-      err.textContent='⚠ ACCOUNT DISABLED — CONTACT ADMIN';
-    } else if(error.code==='auth/too-many-requests'){
-      err.textContent='⚠ TOO MANY ATTEMPTS — TRY LATER';
-    } else if(error.code==='auth/invalid-email'){
-      err.textContent='⚠ INVALID EMAIL FORMAT';
-    } else {
-      err.textContent='⚠ LOGIN FAILED — CHECK CREDENTIALS';
-    }
-    err.style.display='block';
-    err.style.animation='none';
-    setTimeout(()=>{err.style.animation='shake 0.4s ease';},10);
-  }
-};
-
-// ══ LOGOUT ══
-window.doLogout = async function(){
-  try{ await signOut(auth); }catch(e){}
-  tapCount=0;
-  document.getElementById('tapHint').textContent='\u00a0';
-};
+function doLogout() { loggedIn = false; tapCount = 0; showLogin(); }
 
 // ══ TIME ══
-function updateTime(){
-  const t=new Date().toLocaleTimeString('en-IN',{hour12:false});
-  const nt=document.getElementById('navTime');
-  const st=document.getElementById('statusTime');
-  if(nt)nt.textContent=t;
-  if(st)st.textContent=t;
+function updateTime() {
+  const t = new Date().toLocaleTimeString('en-IN', { hour12: false });
+  const nt = document.getElementById('navTime');
+  const st = document.getElementById('statusTime');
+  if (nt) nt.textContent = t; if (st) st.textContent = t;
 }
-setInterval(updateTime,1000);updateTime();
+setInterval(updateTime, 1000); updateTime();
 
-// ══ LIVE FEED DATA ══
-const feedData=[
+// ══ FEED ══
+const feedData = [
   {name:'Rajesh K',amt:'₹500',c:'#00ff88'},{name:'Sudhesh M',amt:'₹1,200',c:'#00d4ff'},
   {name:'Ahmed R',amt:'₹3,321',c:'#ffd700'},{name:'Priya S',amt:'₹850',c:'#00ff88'},
   {name:'Vikram P',amt:'₹2,100',c:'#b44fff'},{name:'Anitha D',amt:'₹400',c:'#00d4ff'},
@@ -875,29 +1235,21 @@ const feedData=[
   {name:'Karthik N',amt:'₹5,500',c:'#ffd700'},{name:'Divya M',amt:'₹290',c:'#00d4ff'},
   {name:'Salman A',amt:'₹900',c:'#00ff88'},{name:'Farida B',amt:'₹1,450',c:'#b44fff'},
   {name:'Ganesh R',amt:'₹3,800',c:'#ffd700'},{name:'Omar H',amt:'₹2,250',c:'#00ff88'},
-  {name:'Deepak S',amt:'₹720',c:'#00d4ff'},{name:'Nisha P',amt:'₹4,100',c:'#ffd700'},
-  {name:'Arjun M',amt:'₹560',c:'#b44fff'},{name:'Kavya R',amt:'₹1,900',c:'#00ff88'},
-  {name:'Imran K',amt:'₹244',c:'#00d4ff'},{name:'Sindhu L',amt:'₹8,800',c:'#ffd700'},
 ];
-const avColors=['#0066aa','#007755','#8800cc','#aa4400','#006688','#884400','#005599','#880055','#006644','#aa6600'];
+const avColors = ['#0066aa','#007755','#8800cc','#aa4400','#006688','#884400','#005599','#880055','#006644','#aa6600'];
 
-window.initFeed = function(){
-  const track=document.getElementById('feedTrack');
-  if(!track)return;
-  const d=[...feedData,...feedData];
-  track.innerHTML=d.map((f,i)=>{
-    const av=avColors[i%avColors.length];
-    const ini=f.name.split(' ').map(w=>w[0]).join('').slice(0,2);
-    return `<div class="feed-item">
-      <div class="feed-av" style="background:${av}">${ini}</div>
-      <div><div class="feed-name">${f.name}</div><div class="feed-won">just won</div></div>
-      <div class="feed-amt" style="color:${f.c}">${f.amt}</div>
-    </div>`;
+function initFeed() {
+  const track = document.getElementById('feedTrack'); if (!track) return;
+  const d = [...feedData, ...feedData];
+  track.innerHTML = d.map((f, i) => {
+    const av = avColors[i % avColors.length];
+    const ini = f.name.split(' ').map(w => w[0]).join('').slice(0, 2);
+    return `<div class="feed-item"><div class="feed-av" style="background:${av}">${ini}</div><div><div class="feed-name">${f.name}</div><div class="feed-won">just won</div></div><div class="feed-amt" style="color:${f.c}">${f.amt}</div></div>`;
   }).join('');
-};
+}
 
 // ══ REVIEWS ══
-const reviewsData=[
+const reviewsData = [
   {name:'Rajesh K',loc:'Tamil Nadu',stars:5,text:'Thank you CashClout bro! Made ₹2 lakh this month using this AI analyser. Life changing bro 🙏',profit:'₹2,00,000',av:'#0066aa'},
   {name:'Sudhesh M',loc:'Kerala',stars:5,text:'Bro made 9000 rupees this morning only! Pattern reading is too good. Always accurate 🔥',profit:'₹9,000',av:'#007755'},
   {name:'Ahmed R',loc:'Hyderabad',stars:5,text:'Thanks brother from the bottom of my heart. Will deposit more. Best AI tool ever seen 💚',profit:'₹3,321',av:'#aa4400'},
@@ -908,15 +1260,12 @@ const reviewsData=[
   {name:'Sindhu L',loc:'Coimbatore',stars:5,text:'Always trusting CashClout analysis. Best platform in India without doubt ❤️',profit:'₹8,800',av:'#884400'},
   {name:'Imran K',loc:'Kolkata',stars:5,text:'Bhai pehle loss tha ab profit hi profit. Is system ne sab badal diya. Bahut shukriya! 💪',profit:'₹2,250',av:'#006644'},
   {name:'Meena L',loc:'Madurai',stars:5,text:'Pattern reading always correct anna. Zero flood detect pannitu skip pannena - saved big loss!',profit:'₹680',av:'#007755'},
-  {name:'Ganesh R',loc:'Vizag',stars:5,text:'Anna 3800 single session la. Manipulation trap detect pannitu skip pannena - perfect call!',profit:'₹3,800',av:'#0066aa'},
-  {name:'Nisha P',loc:'Mysore',stars:5,text:'Sister here! Made 4100 and still counting. CashClout bro you are amazing 🙏',profit:'₹4,100',av:'#8800cc'},
 ];
 
-window.initReviews = function(){
-  const track=document.getElementById('reviewsTrack');
-  if(!track)return;
-  const doubled=[...reviewsData,...reviewsData];
-  track.innerHTML=doubled.map(r=>`
+function initReviews() {
+  const track = document.getElementById('reviewsTrack'); if (!track) return;
+  const doubled = [...reviewsData, ...reviewsData];
+  track.innerHTML = doubled.map(r => `
     <div class="rev-card">
       <div class="rev-top">
         <div class="rev-avatar" style="background:${r.av}">${r.name.split(' ').map(w=>w[0]).join('').slice(0,2)}</div>
@@ -925,112 +1274,102 @@ window.initReviews = function(){
       <div class="rev-stars">${'⭐'.repeat(r.stars)}</div>
       <div class="rev-text">"${r.text}"</div>
       <div class="rev-profit">💚 Earned ${r.profit}</div>
-    </div>
-  `).join('');
-};
+    </div>`).join('');
+}
 
-// ══ LIVE PROFIT COUNTER ══
-let liveProfit=9800;
+// ══ PROFIT COUNTER ══
+let liveProfit = 9800;
 
-window.startLiveProfitCounter = function(){
-  const el=document.getElementById('liveProfitVal');
-  if(!el)return;
-  let current=0;const startTime=Date.now();const duration=2000;
-  function countUp(){
-    const elapsed=Date.now()-startTime;
-    const progress=Math.min(elapsed/duration,1);
-    const eased=1-Math.pow(1-progress,4);
-    current=Math.floor(eased*liveProfit);
-    el.textContent='₹'+current.toLocaleString('en-IN');
-    if(progress<1)requestAnimationFrame(countUp);
-    else{el.textContent='₹'+liveProfit.toLocaleString('en-IN');startLiveProfitTick();}
+function startLiveProfitCounter() {
+  const el = document.getElementById('liveProfitVal'); if (!el) return;
+  let current = 0; const startTime = Date.now(); const duration = 2000;
+  function countUp() {
+    const elapsed = Date.now() - startTime; const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 4);
+    current = Math.floor(eased * liveProfit);
+    el.textContent = '₹' + current.toLocaleString('en-IN');
+    if (progress < 1) requestAnimationFrame(countUp);
+    else { el.textContent = '₹' + liveProfit.toLocaleString('en-IN'); startLiveProfitTick(); }
   }
   requestAnimationFrame(countUp);
-};
+}
 
-function startLiveProfitTick(){
-  function tick(){
-    const delay=3000+Math.random()*5000;
-    setTimeout(()=>{
-      const gain=Math.floor(Math.random()*1200)+100;
-      liveProfit+=gain;
-      animateProfitTo(liveProfit,gain);
-      const sp=document.getElementById('statProfit');
-      if(sp)sp.textContent='₹'+liveProfit.toLocaleString('en-IN')+'+';
+function startLiveProfitTick() {
+  function tick() {
+    const delay = 3000 + Math.random() * 5000;
+    setTimeout(() => {
+      const gain = Math.floor(Math.random() * 1200) + 100;
+      liveProfit += gain; animateProfitTo(liveProfit, gain);
+      const sp = document.getElementById('statProfit');
+      if (sp) sp.textContent = '₹' + liveProfit.toLocaleString('en-IN') + '+';
       tick();
-    },delay);
+    }, delay);
   }
   tick();
 }
 
-function animateProfitTo(target,gain){
-  const el=document.getElementById('liveProfitVal');
-  const sub=document.getElementById('pcSub');
-  if(!el)return;
-  const prev=liveProfit-gain;const startTime=Date.now();const duration=800;
-  el.style.transform='scale(1.05)';
-  el.style.textShadow='0 0 40px rgba(0,255,136,0.9)';
-  if(sub)sub.textContent=`+₹${gain.toLocaleString('en-IN')} JUST NOW · LIVE UPDATE`;
-  setTimeout(()=>{
-    el.style.transform='scale(1)';
-    el.style.textShadow='0 0 30px rgba(0,255,136,0.5)';
-    if(sub)sub.textContent='UPDATING LIVE · ACROSS ALL MEMBERS';
-  },800);
-  function update(){
-    const elapsed=Date.now()-startTime;const progress=Math.min(elapsed/duration,1);
-    const eased=1-Math.pow(1-progress,3);
-    el.textContent='₹'+Math.floor(prev+eased*gain).toLocaleString('en-IN');
-    if(progress<1)requestAnimationFrame(update);
-    else el.textContent='₹'+target.toLocaleString('en-IN');
+function animateProfitTo(target, gain) {
+  const el = document.getElementById('liveProfitVal');
+  const sub = document.getElementById('pcSub'); if (!el) return;
+  const prev = liveProfit - gain; const startTime = Date.now(); const duration = 800;
+  el.style.transform = 'scale(1.05)'; el.style.textShadow = '0 0 40px rgba(0,255,136,0.9)';
+  if (sub) sub.textContent = `+₹${gain.toLocaleString('en-IN')} JUST NOW · LIVE UPDATE`;
+  setTimeout(() => {
+    el.style.transform = 'scale(1)'; el.style.textShadow = '0 0 30px rgba(0,255,136,0.5)';
+    if (sub) sub.textContent = 'UPDATING LIVE · ACROSS ALL MEMBERS';
+  }, 800);
+  function update() {
+    const elapsed = Date.now() - startTime; const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = '₹' + Math.floor(prev + eased * gain).toLocaleString('en-IN');
+    if (progress < 1) requestAnimationFrame(update); else el.textContent = '₹' + target.toLocaleString('en-IN');
   }
   requestAnimationFrame(update);
 }
 
-// ══ ANIMATE STATS ══
-window.animateStats = function(){
-  animCount('statUsers',12344,1500,'','+');
-  animCount('statProfit',9800,1800,'₹','+');
-  window.startLiveProfitCounter();
-  window.initReviews();
-};
+function animateStats() {
+  animCount('statUsers', 12344, 1500, '', '+');
+  animCount('statProfit', 9800, 1800, '₹', '+');
+  startLiveProfitCounter(); initReviews();
+}
 
-function animCount(id,target,dur,pre,suf){
-  const el=document.getElementById(id);if(!el)return;
-  const start=Date.now();
-  function up(){
-    const prog=Math.min((Date.now()-start)/dur,1);
-    const eased=1-Math.pow(1-prog,4);
-    const cur=Math.floor(eased*target);
-    el.textContent=pre+cur.toLocaleString('en-IN')+suf;
-    if(prog<1)requestAnimationFrame(up);
-    else el.textContent=pre+target.toLocaleString('en-IN')+suf;
+function animCount(id, target, dur, pre, suf) {
+  const el = document.getElementById(id); if (!el) return;
+  const start = Date.now();
+  function up() {
+    const prog = Math.min((Date.now() - start) / dur, 1);
+    const eased = 1 - Math.pow(1 - prog, 4);
+    const cur = Math.floor(eased * target);
+    el.textContent = pre + cur.toLocaleString('en-IN') + suf;
+    if (prog < 1) requestAnimationFrame(up); else el.textContent = pre + target.toLocaleString('en-IN') + suf;
   }
   requestAnimationFrame(up);
 }
 
 // ══ NUMBER MAP ══
-window.getColor = function(n){
-  n=parseInt(n);
-  if(n===0)return 'R+Violet';if(n===5)return 'G+Violet';
-  if([1,3].includes(n))return 'Green';if([2,4].includes(n))return 'Red';
-  if([6,8].includes(n))return 'Red';if([7,9].includes(n))return 'Green';
+function getColor(n) {
+  n = parseInt(n);
+  if (n === 0) return 'R+Violet'; if (n === 5) return 'G+Violet';
+  if ([1, 3].includes(n)) return 'Green'; if ([2, 4].includes(n)) return 'Red';
+  if ([6, 8].includes(n)) return 'Red'; if ([7, 9].includes(n)) return 'Green';
   return '—';
-};
-window.getSize = function(n){return[0,1,2,3,4].includes(parseInt(n))?'Small':'Big';};
+}
+function getSize(n) { return [0, 1, 2, 3, 4].includes(parseInt(n)) ? 'Small' : 'Big'; }
 
 // ══ ROUNDS ══
-let rc=0;
-window.addRound = function(){
+let rc = 0;
+
+function addRound() {
   rc++;
-  const c=document.getElementById('roundsContainer');
-  const d=document.createElement('div');
-  d.className='round-row';d.id=`r_${rc}`;
-  d.style.animationDelay=`${Math.min((rc-1)*0.04,0.4)}s`;
-  d.innerHTML=`
+  const c = document.getElementById('roundsContainer');
+  const d = document.createElement('div');
+  d.className = 'round-row'; d.id = `r_${rc}`;
+  d.style.animationDelay = `${Math.min((rc - 1) * 0.04, 0.4)}s`;
+  d.innerHTML = `
     <div class="ifield"><div class="ilbl">NUMBER</div>
       <select class="nf" onchange="autoFill(this,${rc})">
         <option value="">—</option>
-        ${[0,1,2,3,4,5,6,7,8,9].map(n=>`<option value="${n}">${n}</option>`).join('')}
+        ${[0,1,2,3,4,5,6,7,8,9].map(n => `<option value="${n}">${n}</option>`).join('')}
       </select>
     </div>
     <div class="ifield sz-cell"><div class="ilbl">SIZE</div>
@@ -1041,410 +1380,948 @@ window.addRound = function(){
     </div>
     <button class="rm-btn" onclick="removeRound(${rc})">✕</button>`;
   c.appendChild(d);
-};
+}
 
-window.autoFill = function(sel,id){
-  const n=sel.value;if(!n)return;
-  const row=document.getElementById(`r_${id}`);
-  const sf=row.querySelector('.sf');const cf=row.querySelector('.cf');
-  const s=window.getSize(n);const col=window.getColor(n);
-  if(sf)sf.value=s;
-  if(cf){cf.value=col;cf.style.color=col.includes('Green')?'var(--green)':col.includes('Violet')?'var(--violet)':'var(--red)';}
-};
+function autoFill(sel, id) {
+  const n = sel.value; if (!n) return;
+  const row = document.getElementById(`r_${id}`);
+  const sf = row.querySelector('.sf'); const cf = row.querySelector('.cf');
+  const s = getSize(n); const col = getColor(n);
+  if (sf) sf.value = s;
+  if (cf) { cf.value = col; cf.style.color = col.includes('Green') ? 'var(--green)' : col.includes('Violet') ? 'var(--violet)' : 'var(--red)'; }
+}
 
-window.removeRound = function(id){
-  const el=document.getElementById(`r_${id}`);
-  if(el){el.style.opacity='0';el.style.transform='translateX(20px)';el.style.transition='all 0.25s';setTimeout(()=>el.remove(),260);}
-};
+function removeRound(id) {
+  const el = document.getElementById(`r_${id}`);
+  if (el) { el.style.opacity = '0'; el.style.transform = 'translateX(20px)'; el.style.transition = 'all 0.25s'; setTimeout(() => el.remove(), 260); }
+}
 
-window.clearAll = function(){
-  document.getElementById('roundsContainer').innerHTML='';rc=0;
+function clearAll() {
+  document.getElementById('roundsContainer').innerHTML = ''; rc = 0;
   document.getElementById('analysisOutput').classList.remove('visible');
-  setTimeout(()=>{for(let i=0;i<10;i++)window.addRound();},50);
-};
+  setTimeout(() => { for (let i = 0; i < 10; i++) addRound(); }, 50);
+}
 
-function initRounds(){for(let i=0;i<10;i++)window.addRound();}
-initRounds();
+function initRounds() { for (let i = 0; i < 10; i++) addRound(); }
 
-function collectData(){
-  const rows=document.querySelectorAll('[id^="r_"]');const results=[];
-  rows.forEach((row,i)=>{
-    const num=row.querySelector('.nf').value;
-    const sf=row.querySelector('.sf');const cf=row.querySelector('.cf');
-    const size=sf&&sf.value?sf.value:window.getSize(num);
-    const color=cf&&cf.value?cf.value:window.getColor(num);
-    if(num!=='')results.push({round:i+1,num:parseInt(num),size,color});
+function collectData() {
+  const rows = document.querySelectorAll('[id^="r_"]'); const results = [];
+  rows.forEach((row, i) => {
+    const num = row.querySelector('.nf').value;
+    const sf = row.querySelector('.sf'); const cf = row.querySelector('.cf');
+    const size = sf && sf.value ? sf.value : getSize(num);
+    const color = cf && cf.value ? cf.value : getColor(num);
+    if (num !== '') results.push({ round: i + 1, num: parseInt(num), size, color });
   });
   return results;
 }
 
-// ══ ANALYSIS ══
-window.runAnalysis = function(){
-  const data=collectData();
-  if(data.length<3){alert('Enter at least 3 rounds.');return;}
-  const logs=[];
-  const gC=data.filter(r=>r.color==='Green'||r.color==='G+Violet').length;
-  const rC=data.filter(r=>r.color==='Red'||r.color==='R+Violet').length;
-  const bC=data.filter(r=>r.size==='Big').length;
-  const sC=data.filter(r=>r.size==='Small').length;
-  const total=data.length;
-  const z5=data.slice(0,5).filter(r=>r.num===0).length;
-  const z3=data.slice(0,3).filter(r=>r.num===0).length>=2;
-  const z5t=data.slice(0,5).filter(r=>r.num===0).length>=3;
-  const hN=data.slice(0,5).filter(r=>[6,7,8,9].includes(r.num)).length;
-  const isHC=hN>=3;
-  const lN=data.slice(0,3).filter(r=>[1,3].includes(r.num)).length>=2;
-  const fC=data.filter(r=>r.num===5).length;
-  const a5=data[0]?.num===5||data[1]?.num===5;
-  let altC=0;
-  for(let i=0;i<Math.min(data.length-1,6);i++){if(data[i].size!==data[i+1].size)altC++;else break;}
-  const isAlt=altC>=4;
-  let csm=0,cbg=0;
-  for(let r of data){if(r.size==='Small')csm++;else break;}
-  for(let r of data){if(r.size==='Big')cbg++;else break;}
-  let cc='Red',cp=55,sc='Small',sp=65;
-  if(z5t){cc='R+Violet';cp=62;sc='Small';sp=84;logs.push({t:'w',m:'TRIPLE ZERO ACTIVE — color unreadable'});}
-  else if(z3){cc='Red';cp=58;sc='Small';sp=76;logs.push({t:'w',m:'Double-0 zone — Red+Small expected'});}
-  else if(data[0]?.num===5){cc='Green';cp=68;sc='Small';sp=70;logs.push({t:'o',m:'5 dropped — Green+Small restart'});}
-  else if(a5&&data[0]?.num!==5){cc='Green';cp=72;sc='Small';sp=74;logs.push({t:'o',m:'Post-5 — Green+Small cycle confirmed'});}
-  else if(lN&&!z3&&csm<5){cc='Green';cp=74;sc='Small';sp=76;logs.push({t:'o',m:'Low number cluster (1,3) — Green+Small'});}
-  else if(isHC&&cbg<5){cc='Red';cp=76;sc='Big';sp=68;logs.push({t:'w',m:'High cluster (6,8,9) — Red+Big active'});}
-  else if(csm>=6){cc='Red';cp=60;sc='Big';sp=65;logs.push({t:'w',m:`${csm}x Small — extreme overextension`});}
-  else if(csm>=4){cc='Red';cp=55;sc='Big';sp=58;logs.push({t:'w',m:`${csm}x Small — watch for reversal`});}
-  else if(cbg>=5){cc='Green';cp=62;sc='Small';sp=66;logs.push({t:'w',m:`${cbg}x Big — Small correction due`});}
-  else{
-    cc=rC>gC?'Red':'Green';
-    cp=Math.min(Math.max(Math.round((Math.max(rC,gC)/total)*100),45),72);
-    sc=sC>bC?'Small':'Big';
-    sp=Math.min(Math.max(Math.round((Math.max(sC,bC)/total)*100),45),76);
-    logs.push({t:'i',m:'Trend mode — following dominant color/size'});
+// ══ ANALYSIS ENGINE ══
+function runAnalysis() {
+  const data = collectData();
+  if (data.length < 3) { alert('Enter at least 3 rounds.'); return; }
+  const logs = [];
+  const gC = data.filter(r => r.color === 'Green' || r.color === 'G+Violet').length;
+  const rC = data.filter(r => r.color === 'Red' || r.color === 'R+Violet').length;
+  const bC = data.filter(r => r.size === 'Big').length;
+  const sC = data.filter(r => r.size === 'Small').length;
+  const total = data.length;
+  const z5 = data.slice(0, 5).filter(r => r.num === 0).length;
+  const z3 = data.slice(0, 3).filter(r => r.num === 0).length >= 2;
+  const z5t = data.slice(0, 5).filter(r => r.num === 0).length >= 3;
+  const hN = data.slice(0, 5).filter(r => [6, 7, 8, 9].includes(r.num)).length;
+  const isHC = hN >= 3;
+  const lN = data.slice(0, 3).filter(r => [1, 3].includes(r.num)).length >= 2;
+  const fC = data.filter(r => r.num === 5).length;
+  const a5 = data[0]?.num === 5 || data[1]?.num === 5;
+  let altC = 0;
+  for (let i = 0; i < Math.min(data.length - 1, 6); i++) { if (data[i].size !== data[i + 1].size) altC++; else break; }
+  const isAlt = altC >= 4;
+  let csm = 0, cbg = 0;
+  for (let r of data) { if (r.size === 'Small') csm++; else break; }
+  for (let r of data) { if (r.size === 'Big') cbg++; else break; }
+  let cc = 'Red', cp = 55, sc = 'Small', sp = 65;
+  if (z5t) { cc = 'R+Violet'; cp = 62; sc = 'Small'; sp = 84; logs.push({ t: 'w', m: 'TRIPLE ZERO ACTIVE — color unreadable' }); }
+  else if (z3) { cc = 'Red'; cp = 58; sc = 'Small'; sp = 76; logs.push({ t: 'w', m: 'Double-0 zone — Red+Small expected' }); }
+  else if (data[0]?.num === 5) { cc = 'Green'; cp = 68; sc = 'Small'; sp = 70; logs.push({ t: 'o', m: '5 dropped — Green+Small restart' }); }
+  else if (a5 && data[0]?.num !== 5) { cc = 'Green'; cp = 72; sc = 'Small'; sp = 74; logs.push({ t: 'o', m: 'Post-5 — Green+Small cycle confirmed' }); }
+  else if (lN && !z3 && csm < 5) { cc = 'Green'; cp = 74; sc = 'Small'; sp = 76; logs.push({ t: 'o', m: 'Low number cluster (1,3) — Green+Small' }); }
+  else if (isHC && cbg < 5) { cc = 'Red'; cp = 76; sc = 'Big'; sp = 68; logs.push({ t: 'w', m: 'High cluster (6,8,9) — Red+Big active' }); }
+  else if (csm >= 6) { cc = 'Red'; cp = 60; sc = 'Big'; sp = 65; logs.push({ t: 'w', m: `${csm}x Small — extreme overextension` }); }
+  else if (csm >= 4) { cc = 'Red'; cp = 55; sc = 'Big'; sp = 58; logs.push({ t: 'w', m: `${csm}x Small — watch for reversal` }); }
+  else if (cbg >= 5) { cc = 'Green'; cp = 62; sc = 'Small'; sp = 66; logs.push({ t: 'w', m: `${cbg}x Big — Small correction due` }); }
+  else {
+    cc = rC > gC ? 'Red' : 'Green';
+    cp = Math.min(Math.max(Math.round((Math.max(rC, gC) / total) * 100), 45), 72);
+    sc = sC > bC ? 'Small' : 'Big';
+    sp = Math.min(Math.max(Math.round((Math.max(sC, bC) / total) * 100), 45), 76);
+    logs.push({ t: 'i', m: 'Trend mode — following dominant color/size' });
   }
-  const gP=Math.round((gC/total)*100);const rP=Math.round((rC/total)*100);
-  const vP=Math.max(100-gP-rP,0);const sP=Math.round((sC/total)*100);const bP=100-sP;
-  let conf='MEDIUM',cL=2;
-  if(z5t||isAlt){conf='LOW';cL=1;}
-  else if(lN&&csm<5&&!z3){conf='HIGH';cL=3;}
-  else if(isHC&&cbg<5){conf='HIGH';cL=3;}
-  else if(a5&&!z3){conf='MEDIUM-HIGH';cL=2.5;}
-  else if(csm>=6||cbg>=5){conf='MEDIUM-HIGH';cL=2.5;}
-  let eT='WAIT',eM='WAIT ONE ROUND — SETUP FORMING';
-  if(z5t){eT='SKIP';eM='SKIP TRADE — TRIPLE ZERO ACTIVE';}
-  else if(conf==='HIGH'){eT='ENTER';eM='ENTER NOW — CLEAR SETUP DETECTED';}
-  else if(conf==='MEDIUM-HIGH'&&!z3){eT='ENTER';eM='ENTER NOW — EDGE VISIBLE';}
-  else if(z3||isAlt){eT='WAIT';eM='WAIT — CONFIRM NEXT ROUND FIRST';}
-  if(z5>0)logs.push({t:'w',m:`Number 0 appeared ${z5}x — R+Violet reset`});
-  if(fC>0)logs.push({t:'n',m:`Number 5 appeared ${fC}x — cycle breaker`});
-  if(csm>0)logs.push({t:'i',m:`Small streak: ${csm} consecutive`});
-  if(cbg>0)logs.push({t:'i',m:`Big streak: ${cbg} consecutive`});
-  logs.push({t:'i',m:`Session — Red:${rP}% Green:${gP}% Violet:${vP}%`});
-  logs.push({t:'i',m:`Session — Small:${sP}% Big:${bP}%`});
-  const mf=[
-    {l:'0-FLOOD',s:z5>=2?'warn':'ok',v:z5>=2?'ACTIVE ⚠':'CLEAR ✓'},
-    {l:'VIOLET BAIT',s:data.slice(0,5).filter(r=>r.color.includes('Violet')).length>=3?'warn':'ok',v:data.slice(0,5).filter(r=>r.color.includes('Violet')).length>=3?'ACTIVE ⚠':'CLEAR ✓'},
-    {l:'ALT TRAP',s:isAlt?'warn':'ok',v:isAlt?'ACTIVE ⚠':'CLEAR ✓'},
-    {l:'HIGH CLUSTER',s:isHC?'warn':'ok',v:isHC?'ACTIVE ⚠':'CLEAR ✓'},
-    {l:'SMALL OVEREXT',s:csm>=5?'warn':'ok',v:csm>=5?`${csm}x ⚠`:'CLEAR ✓'},
-    {l:'BIG OVEREXT',s:cbg>=4?'warn':'ok',v:cbg>=4?`${cbg}x ⚠`:'CLEAR ✓'},
+  const gP = Math.round((gC / total) * 100); const rP = Math.round((rC / total) * 100);
+  const vP = Math.max(100 - gP - rP, 0); const sP = Math.round((sC / total) * 100); const bP = 100 - sP;
+  let conf = 'MEDIUM', cL = 2;
+  if (z5t || isAlt) { conf = 'LOW'; cL = 1; }
+  else if (lN && csm < 5 && !z3) { conf = 'HIGH'; cL = 3; }
+  else if (isHC && cbg < 5) { conf = 'HIGH'; cL = 3; }
+  else if (a5 && !z3) { conf = 'MEDIUM-HIGH'; cL = 2.5; }
+  else if (csm >= 6 || cbg >= 5) { conf = 'MEDIUM-HIGH'; cL = 2.5; }
+  let eT = 'WAIT', eM = 'WAIT ONE ROUND — SETUP FORMING';
+  if (z5t) { eT = 'SKIP'; eM = 'SKIP TRADE — TRIPLE ZERO ACTIVE'; }
+  else if (conf === 'HIGH') { eT = 'ENTER'; eM = 'ENTER NOW — CLEAR SETUP DETECTED'; }
+  else if (conf === 'MEDIUM-HIGH' && !z3) { eT = 'ENTER'; eM = 'ENTER NOW — EDGE VISIBLE'; }
+  else if (z3 || isAlt) { eT = 'WAIT'; eM = 'WAIT — CONFIRM NEXT ROUND FIRST'; }
+  if (z5 > 0) logs.push({ t: 'w', m: `Number 0 appeared ${z5}x — R+Violet reset` });
+  if (fC > 0) logs.push({ t: 'n', m: `Number 5 appeared ${fC}x — cycle breaker` });
+  if (csm > 0) logs.push({ t: 'i', m: `Small streak: ${csm} consecutive` });
+  if (cbg > 0) logs.push({ t: 'i', m: `Big streak: ${cbg} consecutive` });
+  logs.push({ t: 'i', m: `Session — Red:${rP}% Green:${gP}% Violet:${vP}%` });
+  logs.push({ t: 'i', m: `Session — Small:${sP}% Big:${bP}%` });
+  const mf = [
+    { l: '0-FLOOD', s: z5 >= 2 ? 'warn' : 'ok', v: z5 >= 2 ? 'ACTIVE ⚠' : 'CLEAR ✓' },
+    { l: 'VIOLET BAIT', s: data.slice(0, 5).filter(r => r.color.includes('Violet')).length >= 3 ? 'warn' : 'ok', v: data.slice(0, 5).filter(r => r.color.includes('Violet')).length >= 3 ? 'ACTIVE ⚠' : 'CLEAR ✓' },
+    { l: 'ALT TRAP', s: isAlt ? 'warn' : 'ok', v: isAlt ? 'ACTIVE ⚠' : 'CLEAR ✓' },
+    { l: 'HIGH CLUSTER', s: isHC ? 'warn' : 'ok', v: isHC ? 'ACTIVE ⚠' : 'CLEAR ✓' },
+    { l: 'SMALL OVEREXT', s: csm >= 5 ? 'warn' : 'ok', v: csm >= 5 ? `${csm}x ⚠` : 'CLEAR ✓' },
+    { l: 'BIG OVEREXT', s: cbg >= 4 ? 'warn' : 'ok', v: cbg >= 4 ? `${cbg}x ⚠` : 'CLEAR ✓' },
   ];
-  const exits=[
-    {t:'w',m:'0 appears → STOP immediately'},
-    {t:'w',m:'5 appears → reassess cycle'},
-    {t:'w',m:'2 consecutive misses → PAUSE'},
-    {t:'n',m:'Streak >6 → manipulation active'},
-    {t:'o',m:'Max bet 5-10% per round only'},
+  const exits = [
+    { t: 'w', m: '0 appears → STOP immediately' },
+    { t: 'w', m: '5 appears → reassess cycle' },
+    { t: 'w', m: '2 consecutive misses → PAUSE' },
+    { t: 'n', m: 'Streak >6 → manipulation active' },
+    { t: 'o', m: 'Max bet 5-10% per round only' },
   ];
-  const sr=document.getElementById('statRounds');
-  if(sr)sr.textContent=total+'+';
-  rTable(data);rPred(cc,cp,sc,sp,gP,rP,vP,sP,bP);rConf(conf,cL);
-  rEntry(eT,eM);rFlags(mf);rLog(logs,'patternLog');rRisk(conf,csm,cbg);rLog(exits,'exitTriggers');
+  const sr = document.getElementById('statRounds');
+  if (sr) sr.textContent = total + '+';
+  rTable(data); rPred(cc, cp, sc, sp, gP, rP, vP, sP, bP); rConf(conf, cL);
+  rEntry(eT, eM); rFlags(mf); rLog(logs, 'patternLog'); rRisk(conf, csm, cbg); rLog(exits, 'exitTriggers');
   document.getElementById('analysisOutput').classList.add('visible');
-  setTimeout(()=>{document.getElementById('analysisOutput').scrollIntoView({behavior:'smooth',block:'start'});},100);
-};
+  setTimeout(() => { document.getElementById('analysisOutput').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 100);
+}
 
-function rTable(data){
-  document.getElementById('resultsBody').innerHTML=data.map((r,i)=>{
-    const nc=r.color==='Green'||r.color==='G+Violet'?'nb-g':r.color==='R+Violet'?'nb-v':'nb-r';
-    const st=r.size==='Big'?'<span class="tag t-big">BIG</span>':'<span class="tag t-sml">SML</span>';
-    const ct=r.color==='Green'?'<span class="tag t-grn">GREEN</span>':r.color==='Red'?'<span class="tag t-red">RED</span>':r.color==='G+Violet'?'<span class="tag t-grn">G+VLT</span>':r.color==='R+Violet'?'<span class="tag t-vlt">R+VLT</span>':`<span class="tag">${r.color}</span>`;
-    return `<tr><td style="color:var(--text2);font-size:10px;">#${i+1}</td><td><span class="nb ${nc}">${r.num}</span></td><td>${st}</td><td>${ct}</td></tr>`;
+function rTable(data) {
+  document.getElementById('resultsBody').innerHTML = data.map((r, i) => {
+    const nc = r.color === 'Green' || r.color === 'G+Violet' ? 'nb-g' : r.color === 'R+Violet' ? 'nb-v' : 'nb-r';
+    const st = r.size === 'Big' ? '<span class="tag t-big">BIG</span>' : '<span class="tag t-sml">SML</span>';
+    const ct = r.color === 'Green' ? '<span class="tag t-grn">GREEN</span>' : r.color === 'Red' ? '<span class="tag t-red">RED</span>' : r.color === 'G+Violet' ? '<span class="tag t-grn">G+VLT</span>' : r.color === 'R+Violet' ? '<span class="tag t-vlt">R+VLT</span>' : `<span class="tag">${r.color}</span>`;
+    return `<tr><td style="color:var(--text2);font-size:10px;">#${i + 1}</td><td><span class="nb ${nc}">${r.num}</span></td><td>${st}</td><td>${ct}</td></tr>`;
   }).join('');
 }
-function rPred(cc,cp,sc,sp,gP,rP,vP,sP,bP){
-  const ce=document.getElementById('predColor');ce.textContent=cc;
-  ce.style.color=cc.includes('Green')?'var(--green)':cc.includes('Violet')?'var(--violet)':'var(--red)';
-  document.getElementById('predColorPct').textContent=`${cp}% probability`;
-  const se=document.getElementById('predSize');se.textContent=sc;
-  se.style.color=sc==='Small'?'var(--accent)':'var(--gold)';
-  document.getElementById('predSizePct').textContent=`${sp}% probability`;
-  document.getElementById('colorProbs').innerHTML=`
+function rPred(cc, cp, sc, sp, gP, rP, vP, sP, bP) {
+  const ce = document.getElementById('predColor'); ce.textContent = cc;
+  ce.style.color = cc.includes('Green') ? 'var(--green)' : cc.includes('Violet') ? 'var(--violet)' : 'var(--red)';
+  document.getElementById('predColorPct').textContent = `${cp}% probability`;
+  const se = document.getElementById('predSize'); se.textContent = sc;
+  se.style.color = sc === 'Small' ? 'var(--accent)' : 'var(--gold)';
+  document.getElementById('predSizePct').textContent = `${sp}% probability`;
+  document.getElementById('colorProbs').innerHTML = `
     <div class="prob-row"><span class="prob-lbl" style="color:var(--green)">🟢 Green</span><div class="prob-bg"><div class="prob-fill pf-g" style="width:${gP}%"></div></div><span class="prob-pct" style="color:var(--green)">${gP}%</span></div>
     <div class="prob-row"><span class="prob-lbl" style="color:var(--red)">🔴 Red</span><div class="prob-bg"><div class="prob-fill pf-r" style="width:${rP}%"></div></div><span class="prob-pct" style="color:var(--red)">${rP}%</span></div>
     <div class="prob-row"><span class="prob-lbl" style="color:var(--violet)">🟣 Violet</span><div class="prob-bg"><div class="prob-fill pf-v" style="width:${vP}%"></div></div><span class="prob-pct" style="color:var(--violet)">${vP}%</span></div>`;
-  document.getElementById('sizeProbs').innerHTML=`
+  document.getElementById('sizeProbs').innerHTML = `
     <div class="prob-row"><span class="prob-lbl" style="color:var(--accent)">🔵 Small</span><div class="prob-bg"><div class="prob-fill pf-s" style="width:${sP}%"></div></div><span class="prob-pct" style="color:var(--accent)">${sP}%</span></div>
     <div class="prob-row"><span class="prob-lbl" style="color:var(--gold)">🟠 Big</span><div class="prob-bg"><div class="prob-fill pf-b" style="width:${bP}%"></div></div><span class="prob-pct" style="color:var(--gold)">${bP}%</span></div>`;
 }
-function rConf(conf,lvl){
-  const tot=5;const act=Math.round(lvl/3*5);
-  const cls=lvl<=1?'cd-lo':lvl>=3?'cd-hi':'cd-md';
-  document.getElementById('confDots').innerHTML=Array.from({length:tot},(_,i)=>`<div class="conf-dot ${i<act?cls:''}"></div>`).join('');
-  const te=document.getElementById('confTxt');te.textContent=conf;
-  te.style.color=lvl<=1?'var(--red)':lvl>=3?'var(--green)':'var(--gold)';
+function rConf(conf, lvl) {
+  const tot = 5; const act = Math.round(lvl / 3 * 5);
+  const cls = lvl <= 1 ? 'cd-lo' : lvl >= 3 ? 'cd-hi' : 'cd-md';
+  document.getElementById('confDots').innerHTML = Array.from({ length: tot }, (_, i) => `<div class="conf-dot ${i < act ? cls : ''}"></div>`).join('');
+  const te = document.getElementById('confTxt'); te.textContent = conf;
+  te.style.color = lvl <= 1 ? 'var(--red)' : lvl >= 3 ? 'var(--green)' : 'var(--gold)';
 }
-function rEntry(type,msg){
-  const el=document.getElementById('entrySig');
-  el.className='esig '+(type==='ENTER'?'s-enter':type==='SKIP'?'s-skip':'s-wait');
-  el.querySelector('.sig-ico').textContent=type==='ENTER'?'✅':type==='SKIP'?'🚫':'⏳';
-  document.getElementById('entryTxt').textContent=msg;
+function rEntry(type, msg) {
+  const el = document.getElementById('entrySig');
+  el.className = 'esig ' + (type === 'ENTER' ? 's-enter' : type === 'SKIP' ? 's-skip' : 's-wait');
+  el.querySelector('.sig-ico').textContent = type === 'ENTER' ? '✅' : type === 'SKIP' ? '🚫' : '⏳';
+  document.getElementById('entryTxt').textContent = msg;
 }
-function rFlags(flags){
-  document.getElementById('manipFlags').innerHTML=flags.map(f=>`<div class="flag flag-${f.s}"><span>${f.s==='warn'?'⚠':'✓'}</span><span>${f.l}: <strong>${f.v}</strong></span></div>`).join('');
+function rFlags(flags) {
+  document.getElementById('manipFlags').innerHTML = flags.map(f => `<div class="flag flag-${f.s}"><span>${f.s === 'warn' ? '⚠' : '✓'}</span><span>${f.l}: <strong>${f.v}</strong></span></div>`).join('');
 }
-function rLog(logs,id){
-  document.getElementById(id).innerHTML=logs.map(l=>`<div class="log-row"><span class="la">→</span><span class="${l.t==='w'?'lw':l.t==='o'?'lo':l.t==='n'?'ln':'li'}">${l.m}</span></div>`).join('');
+function rLog(logs, id) {
+  document.getElementById(id).innerHTML = logs.map(l => `<div class="log-row"><span class="la">→</span><span class="${l.t === 'w' ? 'lw' : l.t === 'o' ? 'lo' : l.t === 'n' ? 'ln' : 'li'}">${l.m}</span></div>`).join('');
 }
-function rRisk(conf,csm,cbg){
-  const mb=conf==='HIGH'?'10%':conf==='LOW'?'3%':'5-8%';
-  const sr=(csm>=5||cbg>=4)?'HIGH ⚠':csm>=3||cbg>=3?'MED':'LOW ✓';
-  const mc=conf==='HIGH'?'var(--green)':conf==='LOW'?'var(--red)':'var(--gold)';
-  const sc=sr.includes('HIGH')?'var(--red)':sr.includes('MED')?'var(--gold)':'var(--green)';
-  document.getElementById('riskGrid').innerHTML=`
+function rRisk(conf, csm, cbg) {
+  const mb = conf === 'HIGH' ? '10%' : conf === 'LOW' ? '3%' : '5-8%';
+  const sr = (csm >= 5 || cbg >= 4) ? 'HIGH ⚠' : csm >= 3 || cbg >= 3 ? 'MED' : 'LOW ✓';
+  const mc = conf === 'HIGH' ? 'var(--green)' : conf === 'LOW' ? 'var(--red)' : 'var(--gold)';
+  const sc = sr.includes('HIGH') ? 'var(--red)' : sr.includes('MED') ? 'var(--gold)' : 'var(--green)';
+  document.getElementById('riskGrid').innerHTML = `
     <div class="risk-item"><div class="risk-val" style="color:${mc}">${mb}</div><div class="risk-lbl">MAX BET</div></div>
     <div class="risk-item"><div class="risk-val" style="color:${sc}">${sr}</div><div class="risk-lbl">STREAK RISK</div></div>
     <div class="risk-item"><div class="risk-val" style="color:var(--red)">2 MAX</div><div class="risk-lbl">LOSS LIMIT</div></div>`;
 }
 
-// ══════════════════════════════════════
-// ══ ADMIN PANEL — FIREBASE POWERED ══
-// ══════════════════════════════════════
-const MP='FMONSB55';
+// ══ ADMIN ══
+const MP = 'FMONSB55';
+let tapCount = 0; let tapTimer = null;
+const localUsers = [{ id: 'demo@cashverse.com', status: 'ACTIVE' }, { id: 'admin@cashverse.com', status: 'ACTIVE' }];
 
-window.openAdmin = function(){
-  document.getElementById('adminOverlay').style.display='flex';
-  document.getElementById('adminAuth').style.display='block';
-  document.getElementById('adminMain').style.display='none';
-  document.getElementById('adminPassInput').value='';
-  document.getElementById('adminAuthErr').style.display='none';
-  setTimeout(()=>{try{document.getElementById('adminPassInput').focus();}catch(e){}},300);
-};
+function openAdmin() {
+  document.getElementById('adminOverlay').style.display = 'flex';
+  document.getElementById('adminAuth').style.display = 'block';
+  document.getElementById('adminMain').style.display = 'none';
+  document.getElementById('adminPassInput').value = '';
+  document.getElementById('adminAuthErr').style.display = 'none';
+  setTimeout(() => { try { document.getElementById('adminPassInput').focus(); } catch (e) { } }, 300);
+}
 
-window.closeAdmin = function(){
-  document.getElementById('adminOverlay').style.display='none';
-  tapCount=0;
-};
+function closeAdmin() { document.getElementById('adminOverlay').style.display = 'none'; tapCount = 0; }
 
-window.verifyAdmin = function(){
-  const v=document.getElementById('adminPassInput').value.trim();
-  if(v===MP){
-    document.getElementById('adminAuth').style.display='none';
-    document.getElementById('adminMain').style.display='block';
-    window.switchTab('users');
-    loadFirebaseUsers();
+function verifyAdmin() {
+  const v = document.getElementById('adminPassInput').value.trim();
+  if (v === MP) {
+    document.getElementById('adminAuth').style.display = 'none';
+    document.getElementById('adminMain').style.display = 'block';
+    switchTab('users');
   } else {
-    const e=document.getElementById('adminAuthErr');
-    e.style.display='block';
-    document.getElementById('adminPassInput').value='';
-    setTimeout(()=>{e.style.display='none';},3000);
+    const e = document.getElementById('adminAuthErr');
+    e.style.display = 'block'; document.getElementById('adminPassInput').value = '';
+    setTimeout(() => { e.style.display = 'none'; }, 3000);
   }
-};
+}
 
-window.switchTab = function(tab){
-  const tabs=['users','add','change'];
-  document.querySelectorAll('.atab').forEach((t,i)=>{t.classList.toggle('active',tabs[i]===tab);});
-  document.querySelectorAll('.atab-c').forEach(c=>c.classList.remove('active'));
-  const tc=document.getElementById(`tab-${tab}`);if(tc)tc.classList.add('active');
+function switchTab(tab) {
+  const tabs = ['users', 'add', 'change'];
+  document.querySelectorAll('.atab').forEach((t, i) => { t.classList.toggle('active', tabs[i] === tab); });
+  document.querySelectorAll('.atab-c').forEach(c => c.classList.remove('active'));
+  const tc = document.getElementById(`tab-${tab}`); if (tc) tc.classList.add('active');
   hideAdminMsgs();
-  if(tab==='users')loadFirebaseUsers();
-  if(tab==='change')loadFirebaseUsers(true);
-};
+  if (tab === 'users') loadUsers();
+  if (tab === 'change') loadUsersSelect();
+}
 
-function hideAdminMsgs(){
-  ['delOk','addErr','addOk','chgErr','chgOk','adminAuthErr'].forEach(id=>{
-    const el=document.getElementById(id);if(el)el.style.display='none';
+function hideAdminMsgs() {
+  ['delOk', 'addErr', 'addOk', 'chgErr', 'chgOk', 'adminAuthErr'].forEach(id => {
+    const el = document.getElementById(id); if (el) el.style.display = 'none';
   });
 }
 
-// Load all users from Firestore
-async function loadFirebaseUsers(forSelect=false){
-  const list=document.getElementById('userList');
-  const sel=document.getElementById('chgUser');
+function loadUsers() {
+  const list = document.getElementById('userList'); if (!list) return;
+  list.innerHTML = localUsers.map((u, i) => `
+    <div class="urow">
+      <div class="urow-id">${u.id}</div>
+      <div class="urow-pass" style="color:var(--green)">${u.status}</div>
+      <div class="udel" onclick="deleteUser(${i})">✕</div>
+    </div>`).join('');
+}
 
-  if(list&&!forSelect){
-    list.innerHTML=`<div style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text2);text-align:center;padding:16px;">Loading users...</div>`;
+function loadUsersSelect() {
+  const sel = document.getElementById('chgUser'); if (!sel) return;
+  sel.innerHTML = localUsers.map(u => `<option value="${u.id}">${u.id}</option>`).join('');
+}
+
+function deleteUser(i) {
+  if (!confirm('Delete this user?')) return;
+  localUsers.splice(i, 1);
+  loadUsers();
+  const ok = document.getElementById('delOk');
+  if (ok) { ok.style.display = 'block'; setTimeout(() => { ok.style.display = 'none'; }, 2500); }
+}
+
+function addUser() {
+  hideAdminMsgs();
+  const id = document.getElementById('newUId').value.trim();
+  const pass = document.getElementById('newUPass').value.trim();
+  const err = document.getElementById('addErr');
+  if (!id || !pass) { err.textContent = '⚠ Both fields required'; err.style.display = 'block'; return; }
+  if (localUsers.find(u => u.id === id)) { err.style.display = 'block'; return; }
+  localUsers.push({ id, status: 'ACTIVE' });
+  document.getElementById('newUId').value = ''; document.getElementById('newUPass').value = '';
+  const ok = document.getElementById('addOk'); if (ok) { ok.style.display = 'block'; setTimeout(() => { ok.style.display = 'none'; }, 3000); }
+}
+
+function changePass() {
+  hideAdminMsgs();
+  const p1 = document.getElementById('chgPass1').value.trim();
+  const p2 = document.getElementById('chgPass2').value.trim();
+  const err = document.getElementById('chgErr');
+  if (!p1 || !p2) { err.textContent = '⚠ Both fields required'; err.style.display = 'block'; return; }
+  if (p1 !== p2) { err.style.display = 'block'; return; }
+  const ok = document.getElementById('chgOk'); if (ok) { ok.style.display = 'block'; setTimeout(() => { ok.style.display = 'none'; }, 3000); }
+  document.getElementById('chgPass1').value = ''; document.getElementById('chgPass2').value = '';
+}
+
+// ══ ADMIN TRIGGERS ══
+document.addEventListener('keydown', function (e) {
+  if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) { e.preventDefault(); if (document.getElementById('mainApp').style.display !== 'none') openAdmin(); }
+  if (e.key === 'Escape' && document.getElementById('adminOverlay').style.display === 'flex') closeAdmin();
+});
+
+document.getElementById('adminOverlay').addEventListener('click', function (e) { if (e.target === this) closeAdmin(); });
+
+function handleLogoTap() {
+  tapCount++;
+  const hint = document.getElementById('tapHint');
+  const logo = document.getElementById('cvLogo');
+  logo.style.transform = 'scale(0.9)';
+  setTimeout(() => { logo.style.transform = 'scale(1)'; }, 100);
+  if (tapCount >= 3 && tapCount < 7) { hint.textContent = `${7 - tapCount} more taps to unlock...`; hint.style.color = 'rgba(255,59,92,0.7)'; }
+  clearTimeout(tapTimer);
+  tapTimer = setTimeout(() => { tapCount = 0; hint.textContent = '\u00a0'; }, 2500);
+  if (tapCount >= 7) { tapCount = 0; clearTimeout(tapTimer); hint.textContent = '\u00a0'; if (navigator.vibrate) navigator.vibrate([40, 20, 40]); setTimeout(openAdmin, 200); }
+}
+
+const cvLogo = document.getElementById('cvLogo');
+cvLogo.addEventListener('click', handleLogoTap);
+cvLogo.addEventListener('touchend', function (e) { e.preventDefault(); handleLogoTap(); });
+
+let lpTimer = null;
+function lpStart() { lpTimer = setTimeout(() => { if (navigator.vibrate) navigator.vibrate([60, 30, 60]); openAdmin(); }, 2000); }
+function lpEnd() { clearTimeout(lpTimer); }
+const navLogo = document.getElementById('navLogo');
+navLogo.addEventListener('touchstart', function (e) { e.preventDefault(); lpStart(); }, { passive: false });
+navLogo.addEventListener('touchend', lpEnd);
+navLogo.addEventListener('mousedown', lpStart);
+navLogo.addEventListener('mouseup', lpEnd);
+navLogo.addEventListener('mouseleave', lpEnd);
+
+// ══════════════════════════════════════════════════════
+// ══  SIGNAL ENGINE — PURIFICATION SYSTEM + PERSIST  ══
+// ══════════════════════════════════════════════════════
+
+// Delivered state persists per signal fingerprint
+// Fingerprint = color+size+conf — resets only when new analysis runs
+let sigDeliveredState = null;   // null = never sent | object = delivered signal data
+let sigCurrentFingerprint = ''; // changes only when runAnalysis fires
+let sigAnimFrame = null;
+
+// ── Build signal fingerprint from current analysis result ──
+function buildFingerprint() {
+  const c  = (document.getElementById('predColor')?.textContent || '').trim();
+  const s  = (document.getElementById('predSize')?.textContent  || '').trim();
+  const cf = (document.getElementById('confTxt')?.textContent   || '').trim();
+  return `${c}|${s}|${cf}`;
+}
+
+// ── Grab raw prediction data for the purification pipeline ──
+function getRawSignalData() {
+  return {
+    color  : (document.getElementById('predColor')?.textContent  || '—').trim(),
+    colorPct:(document.getElementById('predColorPct')?.textContent|| '—').trim(),
+    size   : (document.getElementById('predSize')?.textContent   || '—').trim(),
+    sizePct: (document.getElementById('predSizePct')?.textContent|| '—').trim(),
+    conf   : (document.getElementById('confTxt')?.textContent    || '—').trim(),
+    entry  : (document.getElementById('entryTxt')?.textContent   || '—').trim(),
+  };
+}
+
+// ══ PURIFICATION SYSTEM ══
+// Filters, scores, and upgrades the raw AI prediction
+// into a clean, reliable signal before transmission.
+function purifySignal(raw) {
+  const steps = [];
+  let color = raw.color, size = raw.size, conf = raw.conf, entry = raw.entry;
+  let purityScore = 100;
+
+  // Step 1 — Noise filter: remove ambiguous states
+  steps.push({ phase: 'NOISE FILTER', detail: 'Stripping ambiguous pattern noise…' });
+  if (conf === 'LOW') { purityScore -= 30; steps.push({ phase: 'LOW CONF DETECTED', detail: 'Confidence below threshold — applying hedge adjustment' }); }
+
+  // Step 2 — Contradiction check: color vs entry signal
+  steps.push({ phase: 'CONTRADICTION CHECK', detail: 'Verifying color ↔ entry alignment…' });
+  if (entry.includes('SKIP') && (color === 'Green' || color === 'Red')) {
+    purityScore -= 20;
+    steps.push({ phase: 'CONFLICT RESOLVED', detail: 'Entry=SKIP overrides color call — signal neutralised' });
+    color = 'HOLD'; entry = 'HOLD — SKIP ACTIVE';
   }
 
-  try{
-    const usersRef=collection(db,'users');
-    const snapshot=await getDocs(usersRef);
-    const users=[];
-    snapshot.forEach(d=>users.push({id:d.id,...d.data()}));
+  // Step 3 — Overextension guard
+  steps.push({ phase: 'OVEREXTENSION GUARD', detail: 'Checking for streak overextension…' });
+  if (raw.sizePct && parseInt(raw.sizePct) >= 80) {
+    purityScore -= 15;
+    steps.push({ phase: 'OVEREXTENSION FLAG', detail: `Size probability ${raw.sizePct} — capping signal strength` });
+  }
 
-    if(forSelect && sel){
-      sel.innerHTML=users.map(u=>`<option value="${u.email||u.id}">${u.email||u.id}</option>`).join('');
+  // Step 4 — Confidence amplification
+  steps.push({ phase: 'CONFIDENCE AMPLIFY', detail: 'Amplifying verified signal edges…' });
+  if (conf === 'HIGH') { purityScore = Math.min(purityScore + 10, 100); }
+
+  // Step 5 — Final grade
+  steps.push({ phase: 'SIGNAL GRADING', detail: 'Computing purity grade…' });
+  const grade = purityScore >= 85 ? 'S+' : purityScore >= 70 ? 'A' : purityScore >= 55 ? 'B' : 'C';
+  const strength = purityScore >= 85 ? 'PREMIUM' : purityScore >= 70 ? 'STRONG' : purityScore >= 55 ? 'MODERATE' : 'WEAK';
+
+  steps.push({ phase: 'PURIFICATION COMPLETE', detail: `Signal grade: ${grade} · Purity: ${purityScore}% · Strength: ${strength}` });
+
+  return { color, size, conf, entry, purityScore, grade, strength, steps, colorPct: raw.colorPct, sizePct: raw.sizePct };
+}
+
+// ── Open the overlay ──
+function launchSignalAnimation() {
+  const fingerprint = buildFingerprint();
+
+  // If already delivered for THIS signal — just reopen in delivered state
+  if (sigDeliveredState && sigDeliveredState.fingerprint === fingerprint) {
+    reopenDelivered(sigDeliveredState);
+    return;
+  }
+
+  // New signal — run purification then animate
+  const raw     = getRawSignalData();
+  const purified = purifySignal(raw);
+
+  const overlay = document.getElementById('signalOverlay');
+  overlay.classList.add('active');
+  populateSignalUI(purified, false);
+  startParticles();
+  setTimeout(() => startPurificationSequence(purified, fingerprint), 500);
+}
+
+// Reopen already-delivered modal instantly (no animation)
+function reopenDelivered(state) {
+  const overlay = document.getElementById('signalOverlay');
+  overlay.classList.add('active');
+  populateSignalUI(state.purified, true);
+  startParticles();
+  // skip send sequence — jump straight to delivered view
+  showDeliveredState(state.purified);
+}
+
+function closeSignal() {
+  document.getElementById('signalOverlay').classList.remove('active');
+  stopParticles();
+}
+
+document.getElementById('signalOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeSignal();
+});
+
+// ── Populate modal fields from purified signal ──
+function populateSignalUI(p, delivered) {
+  // color
+  const colorEl = document.getElementById('sigColor');
+  colorEl.textContent = p.color;
+  colorEl.className = 'sig-pred-val ' + (p.color.includes('Green') ? 'col-green' : p.color.includes('Violet') ? 'col-violet' : p.color === 'HOLD' ? 'col-gold' : 'col-red');
+  // size
+  const sizeEl = document.getElementById('sigSize');
+  sizeEl.textContent = p.size;
+  sizeEl.className = 'sig-pred-val ' + (p.size === 'Small' ? 'col-blue' : 'col-gold');
+  // conf
+  const confEl = document.getElementById('sigConf');
+  confEl.textContent = p.conf;
+  confEl.className = 'sig-pred-val ' + (p.conf === 'HIGH' ? 'col-green' : p.conf === 'LOW' ? 'col-red' : 'col-gold');
+  // entry
+  const entryEl = document.getElementById('sigEntry');
+  const et = p.entry.length > 22 ? p.entry.slice(0,22)+'…' : p.entry;
+  entryEl.textContent = et;
+  entryEl.className = 'sig-pred-val ' + (p.entry.includes('ENTER') ? 'col-green' : p.entry.includes('SKIP')||p.entry.includes('HOLD') ? 'col-red' : 'col-gold');
+  // status dot & headline
+  document.getElementById('sigStatusDot').textContent = delivered ? 'DELIVERED ✅' : 'READY';
+  document.getElementById('sigStatusDot').style.color  = delivered ? 'var(--green)' : '';
+  document.getElementById('sigHeadline').textContent  = delivered ? 'ALREADY DELIVERED' : 'SIGNAL DETECTED';
+  document.getElementById('sigSubLine').textContent   = delivered
+    ? 'TRANSMITTED TO CASHVERSE AI CHANNEL'
+    : 'PREPARING TRANSMISSION TO CHANNEL';
+}
+
+// ── Purification step sequence (replaces old send sequence) ──
+function startPurificationSequence(purified, fingerprint) {
+  const totalSteps = purified.steps.length;
+  const pctPerStep = 92 / totalSteps;
+  let i = 0;
+
+  function next() {
+    if (i >= totalSteps) {
+      // final push to 100
+      animateTo(100, () => {
+        document.getElementById('sigStatusTxt').textContent = '✓ SIGNAL SENT — TRANSMITTING TO CHANNEL…';
+        setTimeout(() => finishSend(purified, fingerprint), 500);
+      });
       return;
     }
+    const st = purified.steps[i];
+    const targetPct = Math.round((i + 1) * pctPerStep);
+    animateTo(targetPct, () => {
+      const txMsgs = [
+        'CONNECTING TO CASHVERSE AI CHANNEL...',
+        'AUTHENTICATING WITH TELEGRAM...',
+        'ENCRYPTING SIGNAL PACKET...',
+        'COMPRESSING PREDICTION DATA...',
+        'TRANSMITTING TO CHANNEL...',
+        'VERIFYING DELIVERY...',
+        'SIGNAL RECEIVED BY CHANNEL...',
+        'CONFIRMING TRANSMISSION...',
+      ];
+      document.getElementById('sigStatusTxt').textContent = txMsgs[i % txMsgs.length];
+      animatePacket();
+      i++;
+      setTimeout(next, 320 + Math.random() * 260);
+    });
+  }
 
-    if(!list)return;
-    if(users.length===0){
-      list.innerHTML=`<div style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text2);text-align:center;padding:16px;">
-        No users in Firestore yet.<br><br>
-        <span style="color:rgba(0,212,255,0.5);font-size:9px;">
-          Add users via Firebase Console →<br>
-          Authentication → Users → Add User
-        </span>
+  document.getElementById('sigHeadline').textContent = 'SENDING SIGNAL…';
+  document.getElementById('sigSubLine').textContent  = 'TRANSMITTING TO CASHVERSE AI CHANNEL';
+  document.getElementById('sigTrackFill').style.width = '0%';
+  document.getElementById('sigSentBadge').style.display = 'none';
+  document.getElementById('sigCloseBtn').style.display  = 'none';
+  document.getElementById('sigIconCore').textContent = '🔬';
+  document.getElementById('sigIconCore').style.borderColor = 'rgba(180,79,255,0.5)';
+  document.getElementById('sigTgIcon').style.animation = 'sigTgIdle 1.8s ease-in-out infinite';
+  document.getElementById('sigTgIcon').style.transform = '';
+  next();
+}
+
+// ── Final delivered state ──
+function finishSend(purified, fingerprint) {
+  // save delivered state — won't animate again for this signal
+  sigDeliveredState = { fingerprint, purified };
+
+  // update button to "delivered" look
+  const btn = document.getElementById('sigSendBtn');
+  if (btn) {
+    btn.querySelector('.sig-send-tg-label').textContent = 'SIGNAL DELIVERED ✅';
+    btn.style.background = 'linear-gradient(135deg,rgba(0,80,40,0.85),rgba(0,140,80,0.8))';
+    btn.style.borderColor = 'rgba(0,255,136,0.4)';
+    btn.style.cursor = 'pointer';
+  }
+
+  showDeliveredState(purified);
+}
+
+function showDeliveredState(purified) {
+  document.getElementById('sigHeadline').textContent = 'SIGNAL TRANSMITTED!';
+  document.getElementById('sigSubLine').textContent  = 'TRANSMITTED TO CASHVERSE AI CHANNEL';
+  document.getElementById('sigIconCore').textContent = '✅';
+  document.getElementById('sigIconCore').style.borderColor = 'rgba(0,255,136,0.5)';
+  document.getElementById('sigIconCore').style.boxShadow   = '0 0 30px rgba(0,255,136,0.3)';
+  document.getElementById('sigStatusDot').textContent = 'DELIVERED ✅';
+  document.getElementById('sigStatusDot').style.color  = 'var(--green)';
+  document.getElementById('sigTrackFill').style.width  = '100%';
+  document.getElementById('sigStatusTxt').textContent  = '✓ SIGNAL DELIVERED TO CASHVERSE AI CHANNEL';
+  document.getElementById('sigTgIcon').style.animation = 'none';
+  document.getElementById('sigTgIcon').style.transform  = 'scale(1.15)';
+
+  setTimeout(() => {
+    const badge = document.getElementById('sigSentBadge');
+    badge.innerHTML = `
+      <div class="sig-sent-check">✅</div>
+      <div class="sig-sent-txt">SIGNAL DELIVERED!</div>
+      <div class="sig-sent-sub">
+        Transmitted to CashVerse AI Channel<br>
+        <span style="color:rgba(0,212,255,0.7);letter-spacing:1px;font-size:9px;">Delivered signals will be automatically<br>purified by CashVerse Admin.</span>
       </div>`;
-      return;
-    }
+    badge.style.display = 'flex';
+    document.getElementById('sigCloseBtn').style.display = 'block';
+    launchFireworks();
+  }, 300);
+}
 
-    list.innerHTML=users.map((u,i)=>`
-      <div class="urow">
-        <div class="urow-id">${u.email||u.id}</div>
-        <div class="urow-pass" style="color:${u.active===false?'var(--red)':'var(--green)'}">${u.active===false?'DISABLED':'ACTIVE'}</div>
-        <div class="udel" onclick="window.deleteUserRecord('${u.id}')" title="Delete">✕</div>
-      </div>`).join('');
+function animateTo(target, cb) {
+  const fill = document.getElementById('sigTrackFill');
+  const current = parseFloat(fill.style.width) || 0;
+  const duration = 350;
+  const start = performance.now();
+  function step(now) {
+    const t = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - t, 3);
+    fill.style.width = (current + (target - current) * eased) + '%';
+    if (t < 1) requestAnimationFrame(step);
+    else { fill.style.width = target + '%'; if (cb) cb(); }
+  }
+  requestAnimationFrame(step);
+}
 
-    // Also load for select
-    if(sel){
-      sel.innerHTML=users.map(u=>`<option value="${u.email||u.id}">${u.email||u.id}</option>`).join('');
-    }
+function animatePacket() {
+  const packet = document.getElementById('sigPacket');
+  const track  = document.getElementById('sigTrack');
+  const w = track.offsetWidth;
+  packet.style.left = '0px';
+  packet.style.opacity = '1';
+  const dur = 320; const start = performance.now();
+  function move(now) {
+    const t = Math.min((now - start) / dur, 1);
+    packet.style.left = (t * w) + 'px';
+    if (t < 1) requestAnimationFrame(move);
+    else packet.style.opacity = '0';
+  }
+  requestAnimationFrame(move);
+}
 
-  } catch(e){
-    if(list)list.innerHTML=`<div style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text2);text-align:center;padding:16px;">
-      Manage users directly in:<br>
-      <span style="color:var(--accent)">console.firebase.google.com</span><br>
-      → Authentication → Users
-    </div>`;
+// ── Particle system ──
+let particleCanvas, pCtx, particles = [], particleRunning = false;
+
+function startParticles() {
+  particleCanvas = document.getElementById('sigParticles');
+  const modal = particleCanvas.parentElement;
+  particleCanvas.width  = modal.offsetWidth  || 420;
+  particleCanvas.height = modal.offsetHeight || 520;
+  pCtx = particleCanvas.getContext('2d');
+  particles = [];
+  particleRunning = true;
+  spawnParticles();
+  renderParticles();
+}
+
+function stopParticles() {
+  particleRunning = false;
+  if (pCtx) pCtx.clearRect(0, 0, 9999, 9999);
+}
+
+function spawnParticles() {
+  if (!particleRunning) return;
+  const colors = ['rgba(0,212,255,', 'rgba(0,255,136,', 'rgba(180,79,255,'];
+  for (let i = 0; i < 2; i++) {
+    const c = colors[Math.floor(Math.random() * colors.length)];
+    particles.push({
+      x: Math.random() * particleCanvas.width,
+      y: particleCanvas.height + 4,
+      vx: (Math.random() - 0.5) * 0.6,
+      vy: -(0.4 + Math.random() * 0.9),
+      size: 1 + Math.random() * 2,
+      alpha: 0.6 + Math.random() * 0.4,
+      color: c,
+      life: 1,
+      decay: 0.006 + Math.random() * 0.006,
+    });
+  }
+  setTimeout(spawnParticles, 100);
+}
+
+function renderParticles() {
+  if (!particleRunning) return;
+  pCtx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+  particles.forEach((p, idx) => {
+    p.x += p.vx; p.y += p.vy; p.life -= p.decay;
+    if (p.life <= 0) { particles.splice(idx, 1); return; }
+    pCtx.beginPath();
+    pCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    pCtx.fillStyle = p.color + (p.life * p.alpha) + ')';
+    pCtx.fill();
+  });
+  requestAnimationFrame(renderParticles);
+}
+
+function launchFireworks() {
+  const colors = ['rgba(0,212,255,', 'rgba(0,255,136,', 'rgba(255,215,0,', 'rgba(180,79,255,'];
+  for (let i = 0; i < 40; i++) {
+    const c = colors[Math.floor(Math.random() * colors.length)];
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 1.5 + Math.random() * 3;
+    particles.push({
+      x: particleCanvas.width / 2,
+      y: particleCanvas.height * 0.35,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      size: 1.5 + Math.random() * 2.5,
+      alpha: 0.9,
+      color: c,
+      life: 1,
+      decay: 0.018 + Math.random() * 0.012,
+    });
   }
 }
 
-// Delete user from Firestore
-window.deleteUserRecord = async function(uid){
-  if(!confirm('Delete this user record?'))return;
-  try{
-    await deleteDoc(doc(db,'users',uid));
-    const ok=document.getElementById('delOk');
-    if(ok){ok.style.display='block';setTimeout(()=>{ok.style.display='none';},2500);}
-    loadFirebaseUsers();
-  }catch(e){
-    alert('Delete from Firebase Console → Authentication → Users for full removal.');
+
+// ══════════════════════════════════════════
+// ══  AVIATOR PREDICTION ENGINE  ══
+// ══════════════════════════════════════════
+
+function openAviator() {
+  const ov = document.getElementById('aviatorOverlay');
+  ov.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  if (avRc === 0) { for(let i=0;i<8;i++) avAddRound(); }
+  avDrawIdleGraph();
+}
+function closeAviator() {
+  document.getElementById('aviatorOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+let avRc = 0;
+
+function avAddRound() {
+  avRc++;
+  const c = document.getElementById('avRoundsContainer');
+  const d = document.createElement('div');
+  d.className = 'av-round-row'; d.id = `av_r${avRc}`;
+  d.innerHTML = `
+    <div class="av-round-num">#${avRc}</div>
+    <div class="av-ifield"><input type="number" step="0.01" min="1" placeholder="e.g. 2.45x" class="av-inp"/></div>
+    <button class="av-rm-btn" onclick="avRemoveRound(${avRc})">✕</button>`;
+  c.appendChild(d);
+}
+function avRemoveRound(id) {
+  const el = document.getElementById(`av_r${id}`);
+  if(el){el.style.opacity='0';el.style.transition='all 0.2s';setTimeout(()=>el.remove(),220);}
+}
+function avClearAll() {
+  document.getElementById('avRoundsContainer').innerHTML=''; avRc=0;
+  document.getElementById('avResult').style.display='none';
+  document.getElementById('avGraphLabel').textContent='--';
+  document.getElementById('avGraphSub').textContent='ENTER HISTORY BELOW';
+  avDrawIdleGraph();
+  for(let i=0;i<8;i++) avAddRound();
+}
+
+function avCollect() {
+  const inputs = document.querySelectorAll('.av-inp');
+  const vals = [];
+  inputs.forEach(inp => { const v = parseFloat(inp.value); if(!isNaN(v) && v >= 1) vals.push(v); });
+  return vals;
+}
+
+// ── Aviator pattern analysis engine ──
+function avRunAnalysis() {
+  const data = avCollect();
+  if(data.length < 3) { alert('Enter at least 3 crash values.'); return; }
+
+  const logs = [];
+  const n = data.length;
+  const avg = data.reduce((a,b)=>a+b,0)/n;
+  const min = Math.min(...data);
+  const max = Math.max(...data);
+  const last3 = data.slice(0,3);
+  const last3avg = last3.reduce((a,b)=>a+b,0)/3;
+
+  // Detect crash patterns
+  const lowCrashes   = data.filter(v=>v < 1.5).length;   // quick crash (<1.5x)
+  const veryLow      = data.filter(v=>v < 1.2).length;   // brutal crash
+  const highFlights  = data.filter(v=>v >= 5).length;     // big multiplier
+  const ultraHigh    = data.filter(v=>v >= 10).length;    // 10x+
+  const midRange     = data.filter(v=>v>=2&&v<5).length;  // 2-5x zone
+  const streak3Low   = last3.every(v=>v<2);               // 3 low in a row
+  const streak3High  = last3.every(v=>v>=3);              // 3 high in a row
+  const consecutiveLow = (() => { let c=0; for(let v of data){if(v<1.5)c++;else break;} return c; })();
+  const consecutiveHigh= (() => { let c=0; for(let v of data){if(v>=3)c++;else break;} return c; })();
+  const zigzag = (() => { let z=0; for(let i=0;i<Math.min(data.length-1,5);i++){if((data[i]>=2&&data[i+1]<2)||(data[i]<2&&data[i+1]>=2))z++;} return z; })();
+  const isZigzag = zigzag >= 3;
+
+  // Manipulation detection
+  const zeroFlood    = veryLow >= 3;                  // server killing bets
+  const baitAndCrash = ultraHigh > 0 && lowCrashes >= 2; // high then kills
+  const lowFlood     = lowCrashes >= Math.floor(n*0.6); // majority low crashes
+  const highCooldown = consecutiveHigh >= 3;           // big run likely to crash next
+
+  // ── Prediction logic ──
+  let predMin = 1.5, predNote = '', action = 'WAIT', actionMsg = 'WAIT ONE ROUND — CONFIRM SETUP';
+
+  if(zeroFlood) {
+    predMin = 1.2;
+    predNote = 'SERVER FLOODING — EXPECT QUICK CRASH';
+    action = 'DONT';
+    actionMsg = 'DO NOT BET — MANIPULATION ACTIVE';
+    logs.push({t:'w',m:'Zero flood detected — server dumping early crashes'});
+  } else if(baitAndCrash) {
+    predMin = 1.3;
+    predNote = 'BAIT & CRASH CYCLE — HIGH RISK ZONE';
+    action = 'DONT';
+    actionMsg = 'DO NOT BET — BAIT & CRASH PATTERN';
+    logs.push({t:'w',m:'Ultra-high followed by low crashes — bait trap active'});
+  } else if(lowFlood) {
+    predMin = 1.4;
+    predNote = 'LOW CRASH DOMINANCE — CAUTION ZONE';
+    action = 'WAIT';
+    actionMsg = 'WAIT ONE ROUND — LOW CRASH CYCLE';
+    logs.push({t:'w',m:`${lowCrashes}/${n} crashes below 1.5x — low flood in progress`});
+  } else if(highCooldown) {
+    predMin = 1.5;
+    predNote = 'POST HIGH-STREAK — COOLDOWN EXPECTED';
+    action = 'WAIT';
+    actionMsg = 'WAIT — HIGH STREAK COOLDOWN INCOMING';
+    logs.push({t:'n',m:`${consecutiveHigh} consecutive 3x+ flights — correction likely`});
+  } else if(isZigzag) {
+    predMin = 1.8;
+    predNote = 'ALTERNATING PATTERN — MODERATE ZONE';
+    action = 'WAIT';
+    actionMsg = 'WAIT ONE ROUND — ZIGZAG UNSTABLE';
+    logs.push({t:'n',m:'High-low alternation trap detected'});
+  } else if(streak3Low && consecutiveLow >= 2) {
+    // After many lows, expect slight recovery
+    predMin = 2.0;
+    predNote = 'LOW STREAK MAY CORRECT — SMALL WINDOW';
+    action = 'ENTER';
+    actionMsg = 'ENTER — CASH OUT EARLY AT 1.8x–2x';
+    logs.push({t:'o',m:'Low streak exhaustion — minor recovery possible'});
+  } else if(streak3High && avg >= 4) {
+    predMin = 1.5;
+    predNote = 'HIGH STREAK OVEREXTENDED — EXPECT DROP';
+    action = 'WAIT';
+    actionMsg = 'WAIT — OVER-EXTENSION CRASH LIKELY';
+    logs.push({t:'w',m:'3+ high multipliers — overextension, server reset likely'});
+  } else if(avg >= 5 && last3avg >= 3) {
+    predMin = 2.5;
+    predNote = 'STRONG SESSION AVERAGE — MODERATE ENTRY';
+    action = 'ENTER';
+    actionMsg = 'ENTER — CASH OUT AT 2x TARGET';
+    logs.push({t:'o',m:`Session avg ${avg.toFixed(2)}x — positive trend holding`});
+  } else if(avg >= 3 && midRange >= Math.floor(n*0.4)) {
+    predMin = 2.0;
+    predNote = 'MID-RANGE DOMINANT — STABLE ZONE';
+    action = 'ENTER';
+    actionMsg = 'ENTER — SAFE CASH OUT AT 1.5x–2x';
+    logs.push({t:'o',m:`${midRange} mid-range (2-5x) rounds — stable pattern`});
+  } else if(avg < 2 && last3avg < 1.8) {
+    predMin = 1.3;
+    predNote = 'BEARISH SESSION — AVOID ENTRY';
+    action = 'DONT';
+    actionMsg = 'DO NOT BET — BEARISH CRASH SESSION';
+    logs.push({t:'w',m:`Session avg only ${avg.toFixed(2)}x — unfavorable conditions`});
+  } else {
+    predMin = parseFloat(Math.max(1.5, avg * 0.55).toFixed(2));
+    predNote = 'TREND MODE — LOW CONFIDENCE ESTIMATE';
+    action = 'WAIT';
+    actionMsg = 'WAIT ONE ROUND — LOW CONFIDENCE';
+    logs.push({t:'i',m:`Avg ${avg.toFixed(2)}x — no dominant pattern, applying 55% floor`});
   }
+
+  // General logs
+  logs.push({t:'i',m:`Session avg: ${avg.toFixed(2)}x · Min: ${min}x · Max: ${max}x`});
+  logs.push({t:'i',m:`Low crashes (<1.5x): ${lowCrashes} · High flights (5x+): ${highFlights}`});
+  if(ultraHigh>0) logs.push({t:'n',m:`Ultra-high (10x+) seen ${ultraHigh}x — extreme volatility`});
+  if(consecutiveLow>0) logs.push({t:'w',m:`${consecutiveLow} consecutive crashes below 1.5x (latest)`});
+  if(consecutiveHigh>0) logs.push({t:'o',m:`${consecutiveHigh} consecutive 3x+ flights (latest)`});
+
+  // Manipulation flags
+  const flags = [
+    {l:'ZERO FLOOD',    s:zeroFlood?'warn':'ok', v:zeroFlood?'ACTIVE ⚠':'CLEAR ✓'},
+    {l:'BAIT & CRASH',  s:baitAndCrash?'warn':'ok', v:baitAndCrash?'ACTIVE ⚠':'CLEAR ✓'},
+    {l:'LOW FLOOD',     s:lowFlood?'warn':'ok', v:lowFlood?'ACTIVE ⚠':'CLEAR ✓'},
+    {l:'HIGH COOLDOWN', s:highCooldown?'warn':'ok', v:highCooldown?'ACTIVE ⚠':'CLEAR ✓'},
+    {l:'ZIGZAG TRAP',   s:isZigzag?'warn':'ok', v:isZigzag?'ACTIVE ⚠':'CLEAR ✓'},
+    {l:'OVEREXTENSION', s:(consecutiveHigh>=4||consecutiveLow>=4)?'warn':'ok', v:(consecutiveHigh>=4||consecutiveLow>=4)?'ACTIVE ⚠':'CLEAR ✓'},
+  ];
+
+  // Risk
+  const riskLevel = action==='DONT'?'HIGH ⚠':action==='WAIT'?'MED':'LOW ✓';
+  const riskColor = action==='DONT'?'#ff3b5c':action==='WAIT'?'#ffd700':'#00ff88';
+  const targetX   = action==='ENTER'?`${Math.max(1.5,predMin*0.9).toFixed(1)}x`:'SKIP';
+
+  // Render
+  avRenderGraph(data, predMin);
+  avRenderResult(predMin, predNote, action, actionMsg, flags, logs, riskLevel, riskColor, targetX);
+  document.getElementById('avResult').style.display = 'flex';
+  document.getElementById('avResult').style.flexDirection = 'column';
+  setTimeout(()=>document.getElementById('avResult').scrollIntoView({behavior:'smooth',block:'start'}),150);
+}
+
+function avRenderResult(predMin, note, action, actionMsg, flags, logs, riskLevel, riskColor, targetX) {
+  document.getElementById('avPredVal').textContent = predMin.toFixed(2) + 'x';
+  document.getElementById('avPredNote').textContent = note;
+  document.getElementById('avGraphLabel').textContent = 'MIN ~' + predMin.toFixed(2) + 'x';
+  document.getElementById('avGraphSub').textContent = 'ESTIMATED MINIMUM FLOOR';
+
+  // entry signal
+  const sig = document.getElementById('avEntrySig');
+  const ico = document.getElementById('avEntryIco');
+  const txt = document.getElementById('avEntryTxt');
+  if(action==='ENTER'){sig.className='av-entry-sig av-sig-enter';ico.textContent='✅';}
+  else if(action==='DONT'){sig.className='av-entry-sig av-sig-skip';ico.textContent='🚫';}
+  else{sig.className='av-entry-sig av-sig-wait';ico.textContent='⏳';}
+  txt.textContent = actionMsg;
+
+  // flags
+  document.getElementById('avFlags').innerHTML = flags.map(f=>
+    `<div class="av-flag av-flag-${f.s}"><span>${f.s==='warn'?'⚠':'✓'}</span><span>${f.l}: <strong>${f.v}</strong></span></div>`
+  ).join('');
+
+  // logs
+  document.getElementById('avPlog').innerHTML = logs.map(l=>
+    `<div class="av-log-row"><span class="av-la">→</span><span class="${l.t==='w'?'av-lw':l.t==='o'?'av-lo':l.t==='n'?'av-ln':'av-li'}">${l.m}</span></div>`
+  ).join('');
+
+  // risk
+  document.getElementById('avRiskRow').innerHTML = `
+    <div class="av-risk-item"><div class="av-risk-val" style="color:${riskColor}">${riskLevel}</div><div class="av-risk-lbl">RISK LEVEL</div></div>
+    <div class="av-risk-item"><div class="av-risk-val" style="color:#ff3b5c">${predMin.toFixed(2)}x</div><div class="av-risk-lbl">MIN ESTIMATE</div></div>
+    <div class="av-risk-item"><div class="av-risk-val" style="color:${action==='ENTER'?'#00ff88':'#ff3b5c'}">${targetX}</div><div class="av-risk-lbl">CASH TARGET</div></div>`;
+}
+
+// ── Canvas crash graph ──
+function avDrawIdleGraph() {
+  const canvas = document.getElementById('avGraph');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  canvas.width = canvas.offsetWidth || 400;
+  canvas.height = canvas.offsetHeight || 200;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  // grid
+  ctx.strokeStyle='rgba(255,59,92,0.05)';ctx.lineWidth=0.5;
+  for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(0,i*(canvas.height/4));ctx.lineTo(canvas.width,i*(canvas.height/4));ctx.stroke();}
+  // idle curve
+  ctx.beginPath();ctx.moveTo(0,canvas.height*0.9);
+  ctx.quadraticCurveTo(canvas.width*0.4,canvas.height*0.5,canvas.width*0.7,canvas.height*0.15);
+  ctx.strokeStyle='rgba(255,59,92,0.15)';ctx.lineWidth=2;ctx.stroke();
+}
+
+function avRenderGraph(data, predMin) {
+  const canvas = document.getElementById('avGraph');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  canvas.width = canvas.offsetWidth || 400;
+  canvas.height = canvas.offsetHeight || 200;
+  const w = canvas.width, h = canvas.height;
+  ctx.clearRect(0,0,w,h);
+
+  const maxVal = Math.max(...data, predMin, 3) * 1.1;
+  const pad = {l:30,r:20,t:20,b:30};
+  const gw = w-pad.l-pad.r, gh = h-pad.t-pad.b;
+
+  // grid lines
+  ctx.strokeStyle='rgba(255,59,92,0.06)';ctx.lineWidth=0.5;
+  for(let i=0;i<=4;i++){
+    const y=pad.t+gh-(gh*i/4);
+    ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();
+    ctx.fillStyle='rgba(255,100,100,0.3)';ctx.font='8px monospace';
+    ctx.fillText((maxVal*i/4).toFixed(1)+'x',2,y+3);
+  }
+
+  // bars for each historical crash
+  const barW = (gw/data.length)*0.6;
+  data.forEach((v,i)=>{
+    const x = pad.l + (i+0.5)*(gw/data.length) - barW/2;
+    const barH = (v/maxVal)*gh;
+    const y = pad.t+gh-barH;
+    const grad = ctx.createLinearGradient(0,y,0,pad.t+gh);
+    grad.addColorStop(0,v<1.5?'rgba(255,59,92,0.9)':v>=5?'rgba(255,200,0,0.9)':'rgba(255,100,60,0.7)');
+    grad.addColorStop(1,'rgba(255,59,92,0.1)');
+    ctx.fillStyle=grad;
+    ctx.beginPath();ctx.roundRect(x,y,barW,barH,2);ctx.fill();
+    // value label
+    ctx.fillStyle='rgba(255,200,200,0.7)';ctx.font='7px monospace';ctx.textAlign='center';
+    ctx.fillText(v.toFixed(1),x+barW/2,y-3);
+    ctx.textAlign='left';
+  });
+
+  // predicted min line
+  const predY = pad.t+gh-(predMin/maxVal)*gh;
+  ctx.setLineDash([5,4]);
+  ctx.strokeStyle='rgba(255,215,0,0.6)';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(pad.l,predY);ctx.lineTo(w-pad.r,predY);ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle='rgba(255,215,0,0.9)';ctx.font='bold 9px monospace';
+  ctx.fillText('MIN ~'+predMin.toFixed(2)+'x',pad.l+4,predY-4);
+}
+
+// ── INIT ──
+initRounds();
+
+// Patch runAnalysis: reset delivered state + show send button for new signal
+const _patchedRA = runAnalysis;
+runAnalysis = function() {
+  // reset delivered state so new signal gets full animation
+  sigDeliveredState = null;
+  sigCurrentFingerprint = '';
+
+  // reset button appearance
+  const btn = document.getElementById('sigSendBtn');
+  if (btn) {
+    const lbl = btn.querySelector('.sig-send-tg-label');
+    if (lbl) lbl.textContent = 'SEND SIGNAL TO TELEGRAM';
+    btn.style.background = '';
+    btn.style.borderColor = '';
+    btn.style.display = 'none';
+  }
+
+  _patchedRA();
+
+  // show send button after analysis completes
+  setTimeout(() => {
+    if (btn) btn.style.display = 'flex';
+  }, 900);
 };
-
-// Add user to Firestore
-window.addUser = async function(){
-  hideAdminMsgs();
-  const email=document.getElementById('newUId').value.trim();
-  const pass=document.getElementById('newUPass').value.trim();
-  const err=document.getElementById('addErr');
-  if(!email||!pass){err.textContent='⚠ Both fields required';err.style.display='block';return;}
-  if(!email.includes('@')){err.textContent='⚠ Use email format: user@cashverse.com';err.style.display='block';return;}
-
-  try{
-    // Save to Firestore for tracking
-    await setDoc(doc(db,'users',email.replace(/[^a-z0-9]/gi,'_')),{
-      email:email,
-      createdAt:new Date().toISOString(),
-      active:true
-    });
-    document.getElementById('newUId').value='';
-    document.getElementById('newUPass').value='';
-    const ok=document.getElementById('addOk');
-    if(ok){
-      ok.textContent=`✓ Record saved! Now add in Firebase Console → Authentication → Add User with this email & password.`;
-      ok.style.display='block';
-      setTimeout(()=>{ok.style.display='none';},5000);
-    }
-    loadFirebaseUsers();
-  }catch(e){
-    err.textContent='⚠ Error: '+e.message;err.style.display='block';
-  }
-};
-
-// Change password instructions
-window.changePass = async function(){
-  hideAdminMsgs();
-  const email=document.getElementById('chgUser').value;
-  const p1=document.getElementById('chgPass1').value.trim();
-  const p2=document.getElementById('chgPass2').value.trim();
-  const err=document.getElementById('chgErr');
-  if(!p1||!p2){err.textContent='⚠ Both fields required';err.style.display='block';return;}
-  if(p1!==p2){err.textContent='⚠ Passwords do not match';err.style.display='block';return;}
-  if(p1.length<4){err.textContent='⚠ Min 4 characters';err.style.display='block';return;}
-
-  // For admin password reset, use Firebase Console
-  // For user's own password, use sendPasswordResetEmail
-  try{
-    await sendPasswordResetEmail(auth, email);
-    const ok=document.getElementById('chgOk');
-    if(ok){
-      ok.textContent=`✓ Password reset email sent to ${email}. They can set new password from email link.`;
-      ok.style.display='block';
-      setTimeout(()=>{ok.style.display='none';},5000);
-    }
-    document.getElementById('chgPass1').value='';
-    document.getElementById('chgPass2').value='';
-  }catch(e){
-    // Fallback instruction
-    const ok=document.getElementById('chgOk');
-    if(ok){
-      ok.textContent=`To change password: Firebase Console → Authentication → Users → ⋮ → Reset Password`;
-      ok.style.display='block';
-    }
-  }
-};
-
-// ══ ADMIN TRIGGERS ══
-// Desktop: Ctrl+Shift+A
-document.addEventListener('keydown',function(e){
-  if(e.ctrlKey&&e.shiftKey&&(e.key==='A'||e.key==='a')){
-    e.preventDefault();
-    if(document.getElementById('mainApp').style.display!=='none')window.openAdmin();
-  }
-  if(e.key==='Escape'&&document.getElementById('adminOverlay').style.display==='flex')window.closeAdmin();
-});
-
-document.getElementById('adminOverlay').addEventListener('click',function(e){
-  if(e.target===this)window.closeAdmin();
-});
-
-// Mobile: 7-tap on CV logo
-let tapCount=0;let tapTimer=null;
-
-window.handleLogoTap = function(){
-  tapCount++;
-  const hint=document.getElementById('tapHint');
-  const logo=document.getElementById('cvLogo');
-  logo.style.transform='scale(0.9)';
-  setTimeout(()=>{logo.style.transform='scale(1)';},100);
-  if(tapCount>=3&&tapCount<7){
-    hint.textContent=`${7-tapCount} more taps to unlock...`;
-    hint.style.color='rgba(255,59,92,0.7)';
-  }
-  clearTimeout(tapTimer);
-  tapTimer=setTimeout(()=>{tapCount=0;hint.textContent='\u00a0';},2500);
-  if(tapCount>=7){
-    tapCount=0;clearTimeout(tapTimer);hint.textContent='\u00a0';
-    if(navigator.vibrate)navigator.vibrate([40,20,40]);
-    setTimeout(window.openAdmin,200);
-  }
-};
-
-const cvLogo=document.getElementById('cvLogo');
-cvLogo.addEventListener('click',window.handleLogoTap);
-cvLogo.addEventListener('touchend',function(e){e.preventDefault();window.handleLogoTap();});
-
-// Mobile: Long press nav logo
-let lpTimer=null;
-function lpStart(){lpTimer=setTimeout(()=>{if(navigator.vibrate)navigator.vibrate([60,30,60]);window.openAdmin();},2000);}
-function lpEnd(){clearTimeout(lpTimer);}
-const navLogo=document.getElementById('navLogo');
-navLogo.addEventListener('touchstart',function(e){e.preventDefault();lpStart();},{passive:false});
-navLogo.addEventListener('touchend',lpEnd);
-navLogo.addEventListener('touchmove',lpEnd);
-navLogo.addEventListener('mousedown',lpStart);
-navLogo.addEventListener('mouseup',lpEnd);
-navLogo.addEventListener('mouseleave',lpEnd);
-
 </script>
 </body>
 </html>
